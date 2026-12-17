@@ -32,6 +32,7 @@
   import { MARKDOWN_COMMANDS } from './lib/editor/markdownCommands';
   import MarkdownPreview from './lib/markdown/MarkdownPreview.svelte';
   import SplitView from './lib/components/SplitView.svelte';
+  import HelpDialog from './lib/components/HelpDialog.svelte';
   import { HtmlExportService } from './lib/export';
   import {
     DEFAULT_PREFERENCES,
@@ -61,6 +62,7 @@
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
+  let helpOpen = $state(false);
   let quickOpenItems = $state<QuickOpenItem[]>([]);
   let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
@@ -101,6 +103,7 @@
   const bindings: KeyBinding[] = [
     { command: 'palette.show', key: 'Mod+Shift+P', context: 'window' },
     { command: 'palette.close', key: 'Escape', context: 'palette' },
+    { command: 'help.show', key: 'F1', context: 'window' },
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
@@ -292,6 +295,16 @@
     showInPalette: false,
     handler: () => {
       quickOpenOpen = false;
+    },
+  });
+  registry.register({
+    id: 'help.show',
+    title: 'Keyboard and Markdown Help',
+    category: 'Help',
+    handler: () => {
+      paletteOpen = false;
+      quickOpenOpen = false;
+      helpOpen = true;
     },
   });
   registry.register({
@@ -502,7 +515,13 @@
       prefs.keymapOverrides,
       (command) => registry.has(command),
     );
-    if (prefs.zenMode && !paletteOpen && !quickOpenOpen && !closeRequest) {
+    if (
+      prefs.zenMode &&
+      !paletteOpen &&
+      !quickOpenOpen &&
+      !helpOpen &&
+      !closeRequest
+    ) {
       return [
         ...overridden,
         { command: 'zen.exit', key: 'Escape', context: 'window' as const },
@@ -564,9 +583,11 @@
           ? 'quickOpen'
           : paletteOpen
             ? 'palette'
-            : closeRequest
+            : helpOpen
               ? 'dialog'
-              : 'window',
+              : closeRequest
+                ? 'dialog'
+                : 'window',
       onError: (error, commandId) => {
         console.error(`Command failed: ${commandId}`, error);
       },
@@ -776,6 +797,14 @@
     loading={quickOpenLoading}
     onselect={(item) => reportErrors(() => selectQuickOpenItem(item))}
     onclose={() => (quickOpenOpen = false)}
+  />
+{/if}
+
+{#if helpOpen}
+  <HelpDialog
+    {registry}
+    bindings={effectiveBindings}
+    onclose={() => (helpOpen = false)}
   />
 {/if}
 

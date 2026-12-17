@@ -133,6 +133,12 @@ describe('keybinding resolution', () => {
     expect(resolveKeybinding(event, bindings, 'window', 'macos')).toBeNull();
   });
 
+  it('does not fall back to window bindings inside modal dialogs', () => {
+    const event = keydown({ key: 'P', ctrlKey: true, shiftKey: true });
+
+    expect(resolveKeybinding(event, bindings, 'dialog', 'linux')).toBeNull();
+  });
+
   it('ignores already-prevented and composing events', () => {
     const prevented = keydown({ key: 'P', ctrlKey: true, shiftKey: true });
     prevented.preventDefault();

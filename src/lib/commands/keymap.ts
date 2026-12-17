@@ -120,7 +120,7 @@ export function resolveKeybinding(
   const contextual = candidates.find((binding) => binding.context === context);
   if (contextual) return contextual.command;
 
-  if (context !== 'window') {
+  if (context !== 'window' && context !== 'dialog') {
     const windowBinding = candidates.find(
       (binding) => binding.context === 'window',
     );
