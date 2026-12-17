@@ -89,4 +89,29 @@ describe('MDWriter application shell', () => {
 
     expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
   });
+
+  it('opens a recent document from Quick Open', async () => {
+    const platform = new MemoryPlatform({ '/notes/a.md': '# A' });
+    await platform.writeJson('recents', [
+      {
+        path: '/notes/a.md',
+        name: 'a.md',
+        kind: 'file',
+        lastOpenedAt: '2026-01-01T00:00:00.000Z',
+      },
+    ]);
+    render(App, { props: { platform } });
+
+    await fireEvent.keyDown(window, { key: 'p', ctrlKey: true });
+    expect(
+      await screen.findByRole('dialog', { name: 'Quick Open' }),
+    ).toBeTruthy();
+
+    const input = screen.getByRole('combobox', { name: 'Quick open files' });
+    await fireEvent.input(input, { target: { value: 'a.md' } });
+    await screen.findByRole('button', { name: /^a\.md/ });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
+  });
 });

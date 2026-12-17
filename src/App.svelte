@@ -22,6 +22,8 @@
   import { FileTreeService } from './lib/files/FileTreeService';
   import RecentsPanel from './lib/recents/RecentsPanel.svelte';
   import { RecentsService, type RecentEntry } from './lib/recents';
+  import QuickOpen from './lib/quickopen/QuickOpen.svelte';
+  import { QuickOpenService, type QuickOpenItem } from './lib/quickopen';
 
   interface Props {
     platform?: Platform;
@@ -33,10 +35,16 @@
   const fileService = $derived(new DocumentFileService(manager, platform));
   const fileTree = $derived(new FileTreeService(platform));
   const recents = $derived(new RecentsService(platform));
+  const quickOpenService = $derived(
+    new QuickOpenService(manager, recents, fileTree),
+  );
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let paletteOpen = $state(false);
+  let quickOpenOpen = $state(false);
+  let quickOpenItems = $state<QuickOpenItem[]>([]);
+  let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
   let sidebarView = $state<'files' | 'recents'>('files');
   let activeFolder = $state<string | null>(null);
@@ -51,6 +59,8 @@
   const bindings: KeyBinding[] = [
     { command: 'palette.show', key: 'Mod+Shift+P', context: 'window' },
     { command: 'palette.close', key: 'Escape', context: 'palette' },
+    { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
+    { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'file.new', key: 'Mod+N', context: 'window' },
     { command: 'file.open', key: 'Mod+O', context: 'window' },
     { command: 'folder.open', key: 'Mod+Shift+O', context: 'window' },
@@ -85,6 +95,42 @@
     sidebarOpen = true;
     sidebarView = 'files';
     await recents.addFolder(entry.path);
+  }
+
+  async function openQuickOpen(): Promise<void> {
+    paletteOpen = false;
+    quickOpenOpen = true;
+    quickOpenLoading = true;
+
+    try {
+      quickOpenItems = await quickOpenService.collect();
+    } catch (error) {
+      fileError = errorMessage(error);
+      quickOpenOpen = false;
+    } finally {
+      quickOpenLoading = false;
+    }
+  }
+
+  async function selectQuickOpenItem(item: QuickOpenItem): Promise<void> {
+    quickOpenOpen = false;
+
+    if (item.kind === 'tab' && item.documentId) {
+      manager.activate(item.documentId);
+      return;
+    }
+    if (!item.path) return;
+
+    if (item.kind === 'recent-folder') {
+      await fileTree.openPath(item.path);
+      activeFolder = item.path;
+      sidebarOpen = true;
+      sidebarView = 'files';
+      await recents.addFolder(item.path);
+      return;
+    }
+
+    await openDocumentPath(item.path);
   }
 
   async function reportErrors(action: () => Promise<unknown>): Promise<void> {
@@ -147,6 +193,7 @@
     category: 'Application',
     handler: () => {
       paletteOpen = true;
+      quickOpenOpen = false;
     },
   });
   registry.register({
@@ -157,6 +204,22 @@
     showInPalette: false,
     handler: () => {
       paletteOpen = false;
+    },
+  });
+  registry.register({
+    id: 'quickOpen.show',
+    title: 'Quick Open',
+    category: 'File',
+    handler: () => openQuickOpen(),
+  });
+  registry.register({
+    id: 'quickOpen.close',
+    title: 'Close Quick Open',
+    category: 'File',
+    contexts: ['quickOpen'],
+    showInPalette: false,
+    handler: () => {
+      quickOpenOpen = false;
     },
   });
   registry.register({
@@ -255,7 +318,8 @@
     const detachKeymap = attachKeymap(window, {
       registry,
       bindings,
-      getContext: () => (paletteOpen ? 'palette' : 'window'),
+      getContext: () =>
+        quickOpenOpen ? 'quickOpen' : paletteOpen ? 'palette' : 'window',
       onError: (error, commandId) => {
         console.error(`Command failed: ${commandId}`, error);
       },
@@ -389,6 +453,15 @@
 
 {#if paletteOpen}
   <CommandPalette {registry} {bindings} />
+{/if}
+
+{#if quickOpenOpen}
+  <QuickOpen
+    items={quickOpenItems}
+    loading={quickOpenLoading}
+    onselect={(item) => reportErrors(() => selectQuickOpenItem(item))}
+    onclose={() => (quickOpenOpen = false)}
+  />
 {/if}
 
 {#if closeRequest}
