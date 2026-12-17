@@ -13,6 +13,7 @@ import {
   sendNotification,
 } from '@tauri-apps/plugin-notification';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { LazyStore } from '@tauri-apps/plugin-store';
 import { invoke } from '@tauri-apps/api/core';
 import { join } from '@tauri-apps/api/path';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -54,6 +55,7 @@ class TauriWindowController implements WindowController {
 export class TauriPlatform implements Platform {
   readonly kind = 'tauri' as const;
   readonly window: WindowController = new TauriWindowController();
+  private readonly store = new LazyStore('settings.json', { autoSave: false });
 
   async openFileDialog(
     filters: FileDialogFilter[] = [],
@@ -141,6 +143,15 @@ export class TauriPlatform implements Platform {
   async openExternal(rawUrl: string): Promise<void> {
     const url = assertAllowedExternalUrl(rawUrl);
     await openUrl(url.toString());
+  }
+
+  async readJson<T>(key: string): Promise<T | undefined> {
+    return this.store.get<T>(key);
+  }
+
+  async writeJson<T>(key: string, value: T): Promise<void> {
+    await this.store.set(key, value);
+    await this.store.save();
   }
 }
 

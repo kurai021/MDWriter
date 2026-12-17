@@ -63,5 +63,7 @@ export interface Platform {
   moveToTrash(path: string): Promise<void>;
   notify(options: NotificationOptions): Promise<void>;
   openExternal(url: string): Promise<void>;
+  readJson<T>(key: string): Promise<T | undefined>;
+  writeJson<T>(key: string, value: T): Promise<void>;
   readonly window: WindowController;
 }

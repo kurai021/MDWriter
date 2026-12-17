@@ -46,6 +46,7 @@ export class MemoryPlatform implements Platform {
   readonly trashed: string[] = [];
   readonly directories = new Set<string>(['/']);
   private readonly files = new Map<string, Uint8Array>();
+  private readonly json = new Map<string, unknown>();
 
   constructor(initialFiles: Record<string, string | Uint8Array> = {}) {
     for (const [path, content] of Object.entries(initialFiles)) {
@@ -188,6 +189,14 @@ export class MemoryPlatform implements Platform {
 
   async openExternal(url: string): Promise<void> {
     this.openedExternal.push(url);
+  }
+
+  async readJson<T>(key: string): Promise<T | undefined> {
+    return this.json.get(key) as T | undefined;
+  }
+
+  async writeJson<T>(key: string, value: T): Promise<void> {
+    this.json.set(key, JSON.parse(JSON.stringify(value)) as T);
   }
 
   private ensureParentDirectories(path: string): void {
