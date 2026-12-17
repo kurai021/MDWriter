@@ -174,7 +174,7 @@
   }
 </script>
 
-<aside class="file-tree" aria-label="File explorer">
+<div class="file-tree" aria-label="File explorer">
   <div class="tree-header">
     <button type="button" class="root-button" onclick={onopenfolder}>
       {tree.root ? baseName(tree.root) : 'Open folder'}
@@ -268,7 +268,7 @@
   {:else}
     <p class="empty">Open a folder to browse your Markdown files.</p>
   {/if}
-</aside>
+</div>
 
 {#snippet treeNode(entry: DirectoryEntry, depth: number)}
   <div class="tree-node">

@@ -69,4 +69,24 @@ describe('MDWriter application shell', () => {
       ),
     );
   });
+
+  it('opens files from persisted recents', async () => {
+    const platform = new MemoryPlatform({ '/notes/a.md': '# A' });
+    await platform.writeJson('recents', [
+      {
+        path: '/notes/a.md',
+        name: 'a.md',
+        kind: 'file',
+        lastOpenedAt: '2026-01-01T00:00:00.000Z',
+      },
+    ]);
+    render(App, { props: { platform } });
+
+    await fireEvent.click(screen.getByRole('tab', { name: 'Recents' }));
+    await fireEvent.click(
+      await screen.findByRole('button', { name: /^a\.md/ }),
+    );
+
+    expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
+  });
 });

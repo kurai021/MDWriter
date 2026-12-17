@@ -20,6 +20,8 @@
   import type { Platform } from './lib/platform';
   import FileTree from './lib/files/FileTree.svelte';
   import { FileTreeService } from './lib/files/FileTreeService';
+  import RecentsPanel from './lib/recents/RecentsPanel.svelte';
+  import { RecentsService, type RecentEntry } from './lib/recents';
 
   interface Props {
     platform?: Platform;
@@ -30,11 +32,13 @@
   const manager = new DocumentManager();
   const fileService = $derived(new DocumentFileService(manager, platform));
   const fileTree = $derived(new FileTreeService(platform));
+  const recents = $derived(new RecentsService(platform));
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let paletteOpen = $state(false);
   let sidebarOpen = $state(true);
+  let sidebarView = $state<'files' | 'recents'>('files');
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
@@ -63,6 +67,24 @@
 
   function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
+  }
+
+  async function openDocumentPath(path: string): Promise<void> {
+    await fileService.openPath(path);
+    await recents.addFile(path);
+  }
+
+  async function openRecentEntry(entry: RecentEntry): Promise<void> {
+    if (entry.kind === 'file') {
+      await openDocumentPath(entry.path);
+      return;
+    }
+
+    await fileTree.openPath(entry.path);
+    activeFolder = entry.path;
+    sidebarOpen = true;
+    sidebarView = 'files';
+    await recents.addFolder(entry.path);
   }
 
   async function reportErrors(action: () => Promise<unknown>): Promise<void> {
@@ -149,7 +171,11 @@
     id: 'file.open',
     title: 'Open File…',
     category: 'File',
-    handler: () => reportErrors(() => fileService.openFile()),
+    handler: () =>
+      reportErrors(async () => {
+        const document = await fileService.openFile();
+        if (document?.path) await recents.addFile(document.path);
+      }),
   });
   registry.register({
     id: 'folder.open',
@@ -161,6 +187,8 @@
         if (path) {
           activeFolder = path;
           sidebarOpen = true;
+          sidebarView = 'files';
+          await recents.addFolder(path);
         }
       }),
   });
@@ -286,14 +314,47 @@
 
   <div class="workspace">
     {#if sidebarOpen}
-      <FileTree
-        service={fileTree}
-        onopenfile={(path) => reportErrors(() => fileService.openPath(path))}
-        onopenfolder={() => registry.execute('folder.open')}
-        onerror={(message) => (fileError = message)}
-        ondelete={(path) => manager.markMissingUnder(path)}
-        onrenamed={(oldPath, newPath) => manager.renamePath(oldPath, newPath)}
-      />
+      <aside class="sidebar">
+        <div class="sidebar-tabs" role="tablist" aria-label="Sidebar views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sidebarView === 'files'}
+            class:active={sidebarView === 'files'}
+            onclick={() => (sidebarView = 'files')}
+          >
+            Files
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sidebarView === 'recents'}
+            class:active={sidebarView === 'recents'}
+            onclick={() => (sidebarView = 'recents')}
+          >
+            Recents
+          </button>
+        </div>
+        <div class="sidebar-content">
+          {#if sidebarView === 'files'}
+            <FileTree
+              service={fileTree}
+              onopenfile={(path) => reportErrors(() => openDocumentPath(path))}
+              onopenfolder={() => registry.execute('folder.open')}
+              onerror={(message) => (fileError = message)}
+              ondelete={(path) => manager.markMissingUnder(path)}
+              onrenamed={(oldPath, newPath) =>
+                manager.renamePath(oldPath, newPath)}
+            />
+          {:else}
+            <RecentsPanel
+              service={recents}
+              onopen={(entry) => reportErrors(() => openRecentEntry(entry))}
+              onerror={(message) => (fileError = message)}
+            />
+          {/if}
+        </div>
+      </aside>
     {/if}
 
     <div class="editor-column">
@@ -354,9 +415,46 @@
     display: flex;
   }
 
-  .workspace :global(.file-tree) {
+  .sidebar {
     width: 17rem;
+    min-height: 0;
     flex: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-tabs button {
+    flex: 1;
+    padding: 0.45rem;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .sidebar-tabs button.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  .sidebar-content {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+  }
+
+  .sidebar-content :global(.file-tree),
+  .sidebar-content :global(.recents-panel) {
+    min-width: 0;
+    flex: 1;
   }
 
   .editor-column {
