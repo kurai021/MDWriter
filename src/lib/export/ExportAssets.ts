@@ -1,5 +1,5 @@
-import highlightCss from 'highlight.js/styles/github.css?inline';
-import katexCss from 'katex/dist/katex.min.css?inline';
+import highlightCssUrl from 'highlight.js/styles/github.css?url';
+import katexCssUrl from 'katex/dist/katex.min.css?url';
 import { EXPORT_BASE_CSS } from './exportStyles';
 
 const fontUrls = import.meta.glob(
@@ -13,9 +13,13 @@ const fontUrlByName = new Map<string, string>(
     url,
   ]),
 );
-const dataUrlCache = new Map<string, string>();
 
 export async function buildExportCss(needsKatex: boolean): Promise<string> {
+  const [highlightCss, katexCss] = await Promise.all([
+    fetchText(highlightCssUrl),
+    needsKatex ? fetchText(katexCssUrl) : Promise.resolve(''),
+  ]);
+
   let css = `${EXPORT_BASE_CSS}\n${highlightCss}`;
   if (!needsKatex) return css;
 
@@ -37,15 +41,16 @@ export async function buildExportCss(needsKatex: boolean): Promise<string> {
   return css;
 }
 
-async function assetToDataUrl(url: string): Promise<string> {
-  const cached = dataUrlCache.get(url);
-  if (cached) return cached;
-
+async function fetchText(url: string): Promise<string> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Could not load export asset: ${url}`);
-  const dataUrl = await blobToDataUrl(await response.blob());
-  dataUrlCache.set(url, dataUrl);
-  return dataUrl;
+  return response.text();
+}
+
+async function assetToDataUrl(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load export asset: ${url}`);
+  return blobToDataUrl(await response.blob());
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {

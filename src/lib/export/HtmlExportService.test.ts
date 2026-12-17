@@ -1,7 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DocumentManager } from '../documents';
 import { MemoryPlatform } from '../platform';
 import { HtmlExportService } from './HtmlExportService';
+
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response('.hljs { color: #202124; }')),
+  );
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('HtmlExportService', () => {
   it('exports a self-contained sanitized HTML document with embedded images', async () => {

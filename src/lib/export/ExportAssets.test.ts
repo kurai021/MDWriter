@@ -1,0 +1,41 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildExportCss } from './ExportAssets';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('ExportAssets', () => {
+  it('embeds KaTeX fonts as data URLs', async () => {
+    let cssCalls = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        cssCalls += 1;
+        if (cssCalls === 1) return new Response('.hljs { color: #202124; }');
+        if (cssCalls === 2) {
+          return new Response(
+            '@font-face { font-family: KaTeX_Main; src: url(fonts/KaTeX_Main-Regular.woff2) format("woff2"); }',
+          );
+        }
+        return new Response(new Uint8Array([1, 2, 3, 4]), { status: 200 });
+      }),
+    );
+
+    const css = await buildExportCss(true);
+
+    expect(css).toContain('@font-face');
+    expect(css).toContain('data:');
+    expect(css).not.toMatch(/url\(['"]?fonts\//);
+  });
+
+  it('omits KaTeX assets when the document has no math', async () => {
+    const fetchSpy = vi.fn(async () => new Response('.hljs {}'));
+    vi.stubGlobal('fetch', fetchSpy);
+
+    const css = await buildExportCss(false);
+
+    expect(css).not.toContain('@font-face');
+    expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+});
