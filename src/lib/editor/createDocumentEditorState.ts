@@ -1,7 +1,10 @@
 import { history, historyKeymap } from '@codemirror/commands';
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
+import { languages } from '@codemirror/language-data';
 import { EditorState, type Extension } from '@codemirror/state';
-import { EditorView, keymap } from '@codemirror/view';
+import { EditorView, highlightActiveLine, keymap } from '@codemirror/view';
 import type { LineEnding } from '../platform';
+import { markdownKeymap } from './markdownCommands';
 
 export interface DocumentEditorStateOptions {
   content: string;
@@ -14,7 +17,9 @@ export function createDocumentEditorState(
 ): EditorState {
   const extensions: Extension[] = [
     history(),
-    keymap.of([...historyKeymap]),
+    markdown({ base: markdownLanguage, codeLanguages: languages }),
+    highlightActiveLine(),
+    keymap.of([...markdownKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
     EditorView.contentAttributes.of({
       'aria-label': 'Markdown editor',

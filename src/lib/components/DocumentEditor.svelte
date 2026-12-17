@@ -1,14 +1,16 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import type { EditorView } from '@codemirror/view';
   import type { DocumentId, DocumentManager } from '../documents';
   import { DocumentEditorController } from '../editor/DocumentEditorController';
 
   interface Props {
     manager: DocumentManager;
     documentId: DocumentId;
+    oneditorview?: (view: EditorView | null) => void;
   }
 
-  let { manager, documentId }: Props = $props();
+  let { manager, documentId, oneditorview }: Props = $props();
   let host: HTMLDivElement;
   let controller: DocumentEditorController | undefined;
 
@@ -29,9 +31,13 @@
       onScrollChange: (id, scrollTop, scrollLeft) =>
         manager.setScroll(id, scrollTop, scrollLeft),
     });
+    oneditorview?.(controller.editorView);
     activate(documentId);
 
-    return () => controller?.destroy();
+    return () => {
+      oneditorview?.(null);
+      controller?.destroy();
+    };
   });
 
   $effect(() => {

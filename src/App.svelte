@@ -26,6 +26,8 @@
   import QuickOpen from './lib/quickopen/QuickOpen.svelte';
   import { QuickOpenService, type QuickOpenItem } from './lib/quickopen';
   import { RecoveryService } from './lib/recovery';
+  import { EditorCommandBridge } from './lib/editor/EditorCommandBridge';
+  import { MARKDOWN_COMMANDS } from './lib/editor/markdownCommands';
 
   interface Props {
     platform?: Platform;
@@ -40,6 +42,7 @@
   const quickOpenService = $derived(
     new QuickOpenService(manager, recents, fileTree),
   );
+  const editorCommands = new EditorCommandBridge();
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
@@ -91,6 +94,14 @@
     { command: 'tabs.previous', key: 'Ctrl+Shift+Tab', context: 'window' },
     { command: 'tabs.previous', key: 'Ctrl+PageUp', context: 'window' },
   ];
+
+  bindings.push(
+    ...MARKDOWN_COMMANDS.map((command) => ({
+      command: command.id,
+      key: command.defaultKey,
+      context: 'editor' as const,
+    })),
+  );
 
   function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
@@ -328,6 +339,18 @@
     handler: () => manager.activatePrevious(),
   });
 
+  for (const command of MARKDOWN_COMMANDS) {
+    registry.register({
+      id: command.id,
+      title: command.title,
+      category: 'Markdown',
+      contexts: ['editor'],
+      handler: () => {
+        editorCommands.run(command.id);
+      },
+    });
+  }
+
   onMount(() => {
     let restoring = true;
     let cancelled = false;
@@ -490,7 +513,11 @@
 
       <main class="editor-pane">
         {#if activeDocument}
-          <DocumentEditor {manager} documentId={activeDocument.id} />
+          <DocumentEditor
+            {manager}
+            documentId={activeDocument.id}
+            oneditorview={(view) => editorCommands.setView(view)}
+          />
         {:else}
           <div class="empty-state">
             <p>No open documents</p>
