@@ -3,6 +3,12 @@ import type { EditorState } from '@codemirror/state';
 import type { LineEnding, TextFileContent } from '../platform';
 import { createDocumentEditorState } from '../editor/createDocumentEditorState';
 import { editorContent } from '../editor/editorContent';
+import {
+  focusModeCompartment,
+  focusModeExtension,
+  typewriterModeCompartment,
+  typewriterModeExtension,
+} from '../editor/writingModes';
 import { isPathInside, joinPath } from '../files/paths';
 
 export type DocumentId = string;
@@ -68,6 +74,7 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   private readonly idFactory: () => DocumentId;
   private activeId: DocumentId | null = null;
   private untitledCounter = 0;
+  private writingModes = { focus: false, typewriter: false };
 
   constructor(options: DocumentManagerOptions = {}) {
     this.idFactory =
@@ -270,6 +277,32 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     this.syncStore();
   }
 
+  setWritingModes(modes: { focus?: boolean; typewriter?: boolean }): void {
+    const next = {
+      focus: modes.focus ?? this.writingModes.focus,
+      typewriter: modes.typewriter ?? this.writingModes.typewriter,
+    };
+    if (
+      next.focus === this.writingModes.focus &&
+      next.typewriter === this.writingModes.typewriter
+    ) {
+      return;
+    }
+
+    this.writingModes = next;
+    for (const record of this.records.values()) {
+      record.state = record.state.update({
+        effects: [
+          focusModeCompartment.reconfigure(focusModeExtension(next.focus)),
+          typewriterModeCompartment.reconfigure(
+            typewriterModeExtension(next.typewriter),
+          ),
+        ],
+      }).state;
+    }
+    this.syncStore();
+  }
+
   renamePath(oldPath: string, newPath: string): void {
     let changed = false;
 
@@ -311,6 +344,8 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     return createDocumentEditorState({
       content,
       lineEnding,
+      focusMode: this.writingModes.focus,
+      typewriterMode: this.writingModes.typewriter,
       onUpdate: (state) => {
         const record = this.records.get(id);
         if (!record) return;

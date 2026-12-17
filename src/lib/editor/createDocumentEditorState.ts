@@ -5,10 +5,18 @@ import { EditorState, type Extension } from '@codemirror/state';
 import { EditorView, highlightActiveLine, keymap } from '@codemirror/view';
 import type { LineEnding } from '../platform';
 import { markdownKeymap } from './markdownCommands';
+import {
+  focusModeCompartment,
+  focusModeExtension,
+  typewriterModeCompartment,
+  typewriterModeExtension,
+} from './writingModes';
 
 export interface DocumentEditorStateOptions {
   content: string;
   lineEnding: LineEnding;
+  focusMode?: boolean;
+  typewriterMode?: boolean;
   onUpdate?: (state: EditorState) => void;
 }
 
@@ -27,6 +35,10 @@ export function createDocumentEditorState(
     }),
     EditorState.tabSize.of(2),
     EditorState.lineSeparator.of(options.lineEnding === 'CRLF' ? '\r\n' : '\n'),
+    focusModeCompartment.of(focusModeExtension(options.focusMode ?? false)),
+    typewriterModeCompartment.of(
+      typewriterModeExtension(options.typewriterMode ?? false),
+    ),
   ];
 
   if (options.onUpdate) {

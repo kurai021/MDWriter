@@ -63,7 +63,13 @@
   .editor-host :global(.cm-scroller) {
     overflow: auto;
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: var(--editor-font-size, 16px);
     line-height: 1.65;
+  }
+
+  .editor-host :global(.cm-focus-dimmed) {
+    opacity: 0.38;
+    transition: opacity 120ms ease;
   }
 
   .editor-host :global(.cm-content) {

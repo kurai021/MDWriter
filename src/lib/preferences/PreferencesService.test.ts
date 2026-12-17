@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { MemoryPlatform } from '../platform';
+import { DEFAULT_PREFERENCES } from './Preferences';
+import { parsePreferences, PreferencesService } from './PreferencesService';
+
+describe('PreferencesService', () => {
+  it('loads defaults and persists updates', async () => {
+    const platform = new MemoryPlatform();
+    const service = new PreferencesService(platform);
+    await service.ready;
+
+    expect(service.getSnapshot()).toEqual(DEFAULT_PREFERENCES);
+    await service.update({ focusMode: true, splitRatio: 0.7, fontSize: 20 });
+
+    const reloaded = new PreferencesService(platform);
+    await reloaded.ready;
+    expect(reloaded.getSnapshot()).toMatchObject({
+      focusMode: true,
+      splitRatio: 0.7,
+      fontSize: 20,
+    });
+  });
+
+  it('validates and clamps malformed stored values', () => {
+    expect(
+      parsePreferences({
+        layout: 'invalid',
+        splitRatio: 5,
+        fontSize: -2,
+        theme: 'sepia',
+        keymapOverrides: [{ command: 'x' }, { command: 'y', key: 'Mod+Y' }],
+      }),
+    ).toMatchObject({
+      layout: 'split',
+      splitRatio: 0.8,
+      fontSize: 10,
+      theme: 'system',
+      keymapOverrides: [{ command: 'y', key: 'Mod+Y' }],
+    });
+  });
+});

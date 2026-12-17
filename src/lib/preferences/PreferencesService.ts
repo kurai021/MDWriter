@@ -1,0 +1,83 @@
+import { writable, type Readable } from 'svelte/store';
+import type { Platform } from '../platform';
+import { DEFAULT_PREFERENCES, type Preferences } from './Preferences';
+
+const STORAGE_KEY = 'preferences';
+
+export class PreferencesService implements Readable<Preferences> {
+  private readonly store = writable<Preferences>(DEFAULT_PREFERENCES);
+  private state: Preferences = DEFAULT_PREFERENCES;
+  readonly ready: Promise<void>;
+
+  constructor(private readonly platform: Platform) {
+    this.ready = this.load();
+  }
+
+  readonly subscribe = this.store.subscribe;
+
+  getSnapshot(): Preferences {
+    return this.state;
+  }
+
+  async update(patch: Partial<Preferences>): Promise<void> {
+    await this.ready;
+    this.setState({ ...this.state, ...patch });
+    await this.platform.writeJson(STORAGE_KEY, this.state);
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const stored = await this.platform.readJson<unknown>(STORAGE_KEY);
+      this.setState(parsePreferences(stored));
+    } catch {
+      this.setState(DEFAULT_PREFERENCES);
+    }
+  }
+
+  private setState(state: Preferences): void {
+    this.state = state;
+    this.store.set(state);
+  }
+}
+
+export function parsePreferences(value: unknown): Preferences {
+  if (typeof value !== 'object' || value === null) return DEFAULT_PREFERENCES;
+  const candidate = value as Partial<Preferences>;
+
+  return {
+    layout: candidate.layout === 'editor' ? 'editor' : 'split',
+    splitRatio: clamp(candidate.splitRatio, 0.2, 0.8, 0.5),
+    zenMode: candidate.zenMode === true,
+    focusMode: candidate.focusMode === true,
+    typewriterMode: candidate.typewriterMode === true,
+    fontSize: clamp(candidate.fontSize, 10, 32, 16),
+    theme:
+      candidate.theme === 'light' || candidate.theme === 'dark'
+        ? candidate.theme
+        : 'system',
+    keymapOverrides: Array.isArray(candidate.keymapOverrides)
+      ? candidate.keymapOverrides.filter(isKeymapOverride)
+      : [],
+  };
+}
+
+function clamp(
+  value: unknown,
+  minimum: number,
+  maximum: number,
+  fallback: number,
+): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(maximum, Math.max(minimum, value))
+    : fallback;
+}
+
+function isKeymapOverride(
+  value: unknown,
+): value is Preferences['keymapOverrides'][number] {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.command === 'string' && typeof candidate.key === 'string'
+  );
+}
