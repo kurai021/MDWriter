@@ -1,5 +1,6 @@
 import type {
   DirectoryEntry,
+  FileWatchEvent,
   NotificationOptions,
   Platform,
   SaveTextOptions,
@@ -62,6 +63,14 @@ export class MemoryPlatform implements Platform {
   readonly directories = new Set<string>(['/']);
   private readonly files = new Map<string, Uint8Array>();
   private readonly json = new Map<string, unknown>();
+  private readonly watchers = new Map<
+    string,
+    Set<(event: FileWatchEvent) => void>
+  >();
+
+  get watcherCount(): number {
+    return this.watchers.size;
+  }
 
   constructor(initialFiles: Record<string, string | Uint8Array> = {}) {
     for (const [path, content] of Object.entries(initialFiles)) {
@@ -212,6 +221,41 @@ export class MemoryPlatform implements Platform {
 
   async writeJson<T>(key: string, value: T): Promise<void> {
     this.json.set(key, JSON.parse(JSON.stringify(value)) as T);
+  }
+
+  async watch(
+    paths: string | string[],
+    onChange: (event: FileWatchEvent) => void,
+  ): Promise<() => void> {
+    const watchedPaths = Array.isArray(paths) ? paths : [paths];
+    for (const path of watchedPaths) {
+      const listeners = this.watchers.get(path) ?? new Set();
+      listeners.add(onChange);
+      this.watchers.set(path, listeners);
+    }
+
+    return () => {
+      for (const path of watchedPaths) {
+        const listeners = this.watchers.get(path);
+        listeners?.delete(onChange);
+        if (listeners?.size === 0) this.watchers.delete(path);
+      }
+    };
+  }
+
+  emitWatch(paths: string[]): void {
+    for (const [watchedPath, listeners] of this.watchers) {
+      if (
+        !paths.some(
+          (path) => path === watchedPath || isPathInside(watchedPath, path),
+        )
+      ) {
+        continue;
+      }
+      for (const listener of listeners) {
+        listener({ paths });
+      }
+    }
   }
 
   private ensureParentDirectories(path: string): void {

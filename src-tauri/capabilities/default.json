@@ -8,6 +8,8 @@
     "opener:default",
     "dialog:default",
     "fs:default",
+    "fs:allow-watch",
+    "fs:allow-unwatch",
     "notification:default",
     "store:default"
   ]

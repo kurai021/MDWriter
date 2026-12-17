@@ -5,6 +5,7 @@ import {
   readFile,
   readDir,
   rename,
+  watch,
   writeFile,
 } from '@tauri-apps/plugin-fs';
 import {
@@ -20,6 +21,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import type {
   DirectoryEntry,
   FileDialogFilter,
+  FileWatchEvent,
   NotificationOptions,
   Platform,
   SaveTextOptions,
@@ -163,6 +165,16 @@ export class TauriPlatform implements Platform {
   async writeJson<T>(key: string, value: T): Promise<void> {
     await this.store.set(key, value);
     await this.store.save();
+  }
+
+  async watch(
+    paths: string | string[],
+    onChange: (event: FileWatchEvent) => void,
+  ): Promise<() => void> {
+    return watch(paths, (event) => onChange({ paths: event.paths }), {
+      delayMs: 250,
+      recursive: false,
+    });
   }
 }
 

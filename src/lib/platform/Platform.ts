@@ -30,6 +30,10 @@ export interface NotificationOptions {
   body?: string;
 }
 
+export interface FileWatchEvent {
+  paths: string[];
+}
+
 export interface WindowController {
   minimize(): Promise<void>;
   toggleMaximize(): Promise<void>;
@@ -66,5 +70,9 @@ export interface Platform {
   openExternal(url: string): Promise<void>;
   readJson<T>(key: string): Promise<T | undefined>;
   writeJson<T>(key: string, value: T): Promise<void>;
+  watch(
+    paths: string | string[],
+    onChange: (event: FileWatchEvent) => void,
+  ): Promise<() => void>;
   readonly window: WindowController;
 }

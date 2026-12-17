@@ -2,6 +2,7 @@ export type {
   DirectoryEntry,
   FileDialogFilter,
   FileKind,
+  FileWatchEvent,
   LineEnding,
   NotificationOptions,
   Platform,

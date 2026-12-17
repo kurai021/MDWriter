@@ -19,6 +19,7 @@
   import { createPlatform } from './lib/platform/createPlatform';
   import type { Platform } from './lib/platform';
   import FileTree from './lib/files/FileTree.svelte';
+  import { ExternalChangeService } from './lib/files/ExternalChangeService';
   import { FileTreeService } from './lib/files/FileTreeService';
   import RecentsPanel from './lib/recents/RecentsPanel.svelte';
   import { RecentsService, type RecentEntry } from './lib/recents';
@@ -54,6 +55,13 @@
 
   const recovery = $derived(
     new RecoveryService(platform, {
+      onError: (error) => {
+        fileError = errorMessage(error);
+      },
+    }),
+  );
+  const externalChanges = $derived(
+    new ExternalChangeService(manager, platform, {
       onError: (error) => {
         fileError = errorMessage(error);
       },
@@ -355,6 +363,8 @@
       })
       .catch(reportRecoveryError);
 
+    void externalChanges.start().catch(reportRecoveryError);
+
     void (async () => {
       try {
         await recovery.restore(manager);
@@ -375,6 +385,7 @@
       detachClose?.();
       window.removeEventListener('beforeunload', flushRecovery);
       flushRecovery();
+      void externalChanges.stop();
     };
   });
 </script>
