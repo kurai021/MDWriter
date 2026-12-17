@@ -75,6 +75,13 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     return record ? this.toDocumentSnapshot(record) : undefined;
   }
 
+  findByPath(path: string): DocumentSnapshot | undefined {
+    const record = [...this.records.values()].find(
+      (candidate) => candidate.path === path,
+    );
+    return record ? this.toDocumentSnapshot(record) : undefined;
+  }
+
   getActiveDocument(): DocumentSnapshot | undefined {
     return this.activeId ? this.getDocument(this.activeId) : undefined;
   }

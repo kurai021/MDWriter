@@ -8,3 +8,9 @@ export {
   type DocumentSnapshot,
   type ExternalFileStatus,
 } from './DocumentManager';
+export {
+  DocumentFileService,
+  MARKDOWN_FILE_FILTER,
+  suggestedFileName,
+  type SaveResult,
+} from './DocumentFileService';
