@@ -3,6 +3,7 @@ import type { EditorState } from '@codemirror/state';
 import type { LineEnding, TextFileContent } from '../platform';
 import { createDocumentEditorState } from '../editor/createDocumentEditorState';
 import { editorContent } from '../editor/editorContent';
+import { isPathInside, joinPath } from '../files/paths';
 
 export type DocumentId = string;
 export type ExternalFileStatus = 'present' | 'changed' | 'missing';
@@ -232,13 +233,27 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
         record.path = newPath;
         record.name = fileNameFromPath(newPath);
         changed = true;
-      } else if (record.path.startsWith(`${oldPath}/`)) {
-        record.path = `${newPath}${record.path.slice(oldPath.length)}`;
+      } else if (isPathInside(oldPath, record.path)) {
+        const relative = record.path
+          .slice(oldPath.length)
+          .replace(/^[/\\]/, '');
+        record.path = joinPath(newPath, relative);
         record.name = fileNameFromPath(record.path);
         changed = true;
       }
     }
 
+    if (changed) this.syncStore();
+  }
+
+  markMissingUnder(path: string): void {
+    let changed = false;
+    for (const record of this.records.values()) {
+      if (record.path && isPathInside(path, record.path)) {
+        record.externalStatus = 'missing';
+        changed = true;
+      }
+    }
     if (changed) this.syncStore();
   }
 

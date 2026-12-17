@@ -18,6 +18,8 @@
   } from './lib/documents';
   import { createPlatform } from './lib/platform/createPlatform';
   import type { Platform } from './lib/platform';
+  import FileTree from './lib/files/FileTree.svelte';
+  import { FileTreeService } from './lib/files/FileTreeService';
 
   interface Props {
     platform?: Platform;
@@ -27,10 +29,12 @@
 
   const manager = new DocumentManager();
   const fileService = $derived(new DocumentFileService(manager, platform));
+  const fileTree = $derived(new FileTreeService(platform));
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let paletteOpen = $state(false);
+  let sidebarOpen = $state(true);
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
@@ -46,6 +50,7 @@
     { command: 'file.new', key: 'Mod+N', context: 'window' },
     { command: 'file.open', key: 'Mod+O', context: 'window' },
     { command: 'folder.open', key: 'Mod+Shift+O', context: 'window' },
+    { command: 'sidebar.toggle', key: 'Mod+Shift+B', context: 'window' },
     { command: 'file.save', key: 'Mod+S', context: 'window' },
     { command: 'file.saveAs', key: 'Mod+Shift+S', context: 'window' },
     { command: 'file.saveAll', key: 'Mod+Alt+S', context: 'window' },
@@ -152,8 +157,20 @@
     category: 'File',
     handler: () =>
       reportErrors(async () => {
-        activeFolder = await fileService.openFolder();
+        const path = await fileTree.openFolder();
+        if (path) {
+          activeFolder = path;
+          sidebarOpen = true;
+        }
       }),
+  });
+  registry.register({
+    id: 'sidebar.toggle',
+    title: 'Toggle File Tree',
+    category: 'View',
+    handler: () => {
+      sidebarOpen = !sidebarOpen;
+    },
   });
   registry.register({
     id: 'file.save',
@@ -267,26 +284,41 @@
     </div>
   {/if}
 
-  <TabBar
-    documents={snapshot.documents}
-    activeId={snapshot.activeId}
-    onactivate={(id) => manager.activate(id)}
-    onclose={closeDocument}
-    onnew={() => registry.execute('file.new')}
-  />
-
-  <main class="editor-pane">
-    {#if activeDocument}
-      <DocumentEditor {manager} documentId={activeDocument.id} />
-    {:else}
-      <div class="empty-state">
-        <p>No open documents</p>
-        <button type="button" onclick={() => registry.execute('file.new')}>
-          New document
-        </button>
-      </div>
+  <div class="workspace">
+    {#if sidebarOpen}
+      <FileTree
+        service={fileTree}
+        onopenfile={(path) => reportErrors(() => fileService.openPath(path))}
+        onopenfolder={() => registry.execute('folder.open')}
+        onerror={(message) => (fileError = message)}
+        ondelete={(path) => manager.markMissingUnder(path)}
+        onrenamed={(oldPath, newPath) => manager.renamePath(oldPath, newPath)}
+      />
     {/if}
-  </main>
+
+    <div class="editor-column">
+      <TabBar
+        documents={snapshot.documents}
+        activeId={snapshot.activeId}
+        onactivate={(id) => manager.activate(id)}
+        onclose={closeDocument}
+        onnew={() => registry.execute('file.new')}
+      />
+
+      <main class="editor-pane">
+        {#if activeDocument}
+          <DocumentEditor {manager} documentId={activeDocument.id} />
+        {:else}
+          <div class="empty-state">
+            <p>No open documents</p>
+            <button type="button" onclick={() => registry.execute('file.new')}>
+              New document
+            </button>
+          </div>
+        {/if}
+      </main>
+    </div>
+  </div>
 
   <footer class="statusbar" role="status">
     <span>{activeDocument?.dirty ? 'Unsaved changes' : 'Saved'}</span>
@@ -311,9 +343,28 @@
 <style>
   .app-frame {
     height: 100vh;
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+  }
+
+  .workspace {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+  }
+
+  .workspace :global(.file-tree) {
+    width: 17rem;
+    flex: none;
+  }
+
+  .editor-column {
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .topbar {
@@ -391,6 +442,7 @@
 
   .editor-pane {
     min-height: 0;
+    flex: 1;
     overflow: hidden;
   }
 
