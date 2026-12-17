@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img" aria-labelledby="title desc">
+  <title id="title">Local MDWriter fixture</title>
+  <desc id="desc">A simple offline SVG used to test relative image rendering.</desc>
+  <rect width="320" height="120" rx="8" fill="#2563eb"/>
+  <text x="160" y="68" text-anchor="middle" font-family="sans-serif" font-size="24" fill="white">MDWriter</text>
+</svg>
