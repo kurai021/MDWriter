@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "MDWriter",
   "version": "0.1.0",
-  "identifier": "com.mdwriter.app",
+  "identifier": "io.github.kurai021.mdwriter",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
