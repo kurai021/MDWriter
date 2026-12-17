@@ -21,6 +21,9 @@
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-dialog": "2.9.0",
     "@tauri-apps/plugin-fs": "2.8.0",
