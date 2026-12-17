@@ -44,6 +44,19 @@ export interface DocumentManagerOptions {
 
 export type CloseDocumentResult = 'closed' | 'dirty';
 
+export interface RestoreDocumentInput {
+  id: DocumentId;
+  name: string;
+  path: string | null;
+  content: string;
+  savedContent: string;
+  hasBom: boolean;
+  lineEnding: LineEnding;
+  scrollTop: number;
+  scrollLeft: number;
+  externalStatus: ExternalFileStatus;
+}
+
 let fallbackDocumentId = 0;
 
 export class DocumentManager implements Readable<DocumentManagerSnapshot> {
@@ -90,6 +103,10 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   getEditorState(id: DocumentId): EditorState {
     const record = this.requireRecord(id);
     return record.state;
+  }
+
+  getSavedContent(id: DocumentId): string {
+    return this.requireRecord(id).savedContent;
   }
 
   isDirty(id: DocumentId): boolean {
@@ -215,6 +232,35 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     record.hasBom = file.hasBom;
     record.lineEnding = file.lineEnding;
     record.externalStatus = 'present';
+    this.syncStore();
+  }
+
+  restoreDocument(input: RestoreDocumentInput): DocumentSnapshot {
+    if (this.records.has(input.id)) {
+      throw new Error(`Document already exists: ${input.id}`);
+    }
+
+    const record: DocumentRecord = {
+      id: input.id,
+      name: input.name,
+      path: input.path,
+      state: this.createState(input.id, input.content, input.lineEnding),
+      savedContent: input.savedContent,
+      hasBom: input.hasBom,
+      lineEnding: input.lineEnding,
+      externalStatus: input.externalStatus,
+      scrollTop: input.scrollTop,
+      scrollLeft: input.scrollLeft,
+    };
+
+    this.records.set(input.id, record);
+    if (!this.activeId) this.activeId = input.id;
+    this.syncStore();
+    return this.toDocumentSnapshot(record);
+  }
+
+  restoreActiveDocument(id: DocumentId | null): void {
+    this.activeId = id && this.records.has(id) ? id : null;
     this.syncStore();
   }
 

@@ -7,6 +7,7 @@ export {
   type DocumentManagerSnapshot,
   type DocumentSnapshot,
   type ExternalFileStatus,
+  type RestoreDocumentInput,
 } from './DocumentManager';
 export {
   DocumentFileService,
