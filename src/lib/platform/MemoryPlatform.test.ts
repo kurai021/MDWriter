@@ -51,4 +51,32 @@ describe('MemoryPlatform', () => {
     expect(platform.window.minimized).toBe(true);
     expect(platform.window.closed).toBe(true);
   });
+
+  it('lists, creates, renames, and trashes directory entries', async () => {
+    const platform = new MemoryPlatform({
+      '/notes/a.md': 'A',
+      '/notes/sub/b.md': 'B',
+    });
+
+    const initial = await platform.readDirectory('/notes');
+    expect(initial.map((entry) => [entry.name, entry.kind])).toEqual([
+      ['sub', 'directory'],
+      ['a.md', 'file'],
+    ]);
+
+    await platform.createDirectory('/notes/empty');
+    expect(
+      (await platform.readDirectory('/notes')).map((entry) => entry.name),
+    ).toContain('empty');
+
+    await platform.rename('/notes/a.md', '/notes/renamed.md');
+    expect(
+      (await platform.readDirectory('/notes')).map((entry) => entry.name),
+    ).toContain('renamed.md');
+
+    await platform.moveToTrash('/notes/sub');
+    expect(platform.trashed).toContain('/notes/sub');
+    expect(await platform.exists('/notes/sub')).toBe(false);
+    expect(await platform.exists('/notes/sub/b.md')).toBe(false);
+  });
 });

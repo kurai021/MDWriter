@@ -1,13 +1,23 @@
 import { open, save } from '@tauri-apps/plugin-dialog';
-import { readFile, writeFile } from '@tauri-apps/plugin-fs';
+import {
+  exists,
+  mkdir,
+  readFile,
+  readDir,
+  rename,
+  writeFile,
+} from '@tauri-apps/plugin-fs';
 import {
   isPermissionGranted,
   requestPermission,
   sendNotification,
 } from '@tauri-apps/plugin-notification';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { invoke } from '@tauri-apps/api/core';
+import { join } from '@tauri-apps/api/path';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import type {
+  DirectoryEntry,
   FileDialogFilter,
   NotificationOptions,
   Platform,
@@ -85,6 +95,39 @@ export class TauriPlatform implements Platform {
     await writeFile(path, encodeTextFile(content, options));
   }
 
+  async readDirectory(path: string): Promise<DirectoryEntry[]> {
+    const entries = await readDir(path);
+    const result: DirectoryEntry[] = await Promise.all(
+      entries.map(async (entry): Promise<DirectoryEntry> => ({
+        name: entry.name,
+        path: await join(path, entry.name),
+        kind: entry.isDirectory
+          ? 'directory'
+          : entry.isSymlink
+            ? 'symlink'
+            : 'file',
+      })),
+    );
+
+    return result.sort(compareEntries);
+  }
+
+  async createDirectory(path: string): Promise<void> {
+    await mkdir(path);
+  }
+
+  async rename(oldPath: string, newPath: string): Promise<void> {
+    await rename(oldPath, newPath);
+  }
+
+  async exists(path: string): Promise<boolean> {
+    return exists(path);
+  }
+
+  async moveToTrash(path: string): Promise<void> {
+    await invoke('move_to_trash', { path });
+  }
+
   async notify(options: NotificationOptions): Promise<void> {
     let granted = await isPermissionGranted();
     if (!granted) {
@@ -99,4 +142,10 @@ export class TauriPlatform implements Platform {
     const url = assertAllowedExternalUrl(rawUrl);
     await openUrl(url.toString());
   }
+}
+
+function compareEntries(left: DirectoryEntry, right: DirectoryEntry): number {
+  if (left.kind === 'directory' && right.kind !== 'directory') return -1;
+  if (left.kind !== 'directory' && right.kind === 'directory') return 1;
+  return left.name.localeCompare(right.name);
 }

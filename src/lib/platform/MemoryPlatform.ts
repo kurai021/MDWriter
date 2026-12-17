@@ -1,4 +1,5 @@
 import type {
+  DirectoryEntry,
   NotificationOptions,
   Platform,
   SaveTextOptions,
@@ -6,6 +7,7 @@ import type {
   WindowController,
 } from './Platform';
 import { decodeTextFile, encodeTextFile } from './textFile';
+import { baseName, isPathInside, joinPath, parentPath } from '../files/paths';
 
 export class MemoryWindowController implements WindowController {
   minimized = false;
@@ -41,6 +43,8 @@ export class MemoryPlatform implements Platform {
   readonly openFileQueue: Array<string | null> = [];
   readonly saveFileQueue: Array<string | null> = [];
   readonly openFolderQueue: Array<string | null> = [];
+  readonly trashed: string[] = [];
+  readonly directories = new Set<string>(['/']);
   private readonly files = new Map<string, Uint8Array>();
 
   constructor(initialFiles: Record<string, string | Uint8Array> = {}) {
@@ -51,6 +55,7 @@ export class MemoryPlatform implements Platform {
           ? new TextEncoder().encode(content)
           : content,
       );
+      this.ensureParentDirectories(path);
     }
   }
 
@@ -78,6 +83,103 @@ export class MemoryPlatform implements Platform {
     options: SaveTextOptions = {},
   ): Promise<void> {
     this.files.set(path, encodeTextFile(content, options));
+    this.ensureParentDirectories(path);
+  }
+
+  async readDirectory(path: string): Promise<DirectoryEntry[]> {
+    const normalized = normalizeDirectory(path);
+    if (!this.directories.has(normalized)) {
+      throw new Error(`Directory not found: ${path}`);
+    }
+
+    const entries = new Map<string, DirectoryEntry>();
+    for (const directory of this.directories) {
+      if (directory !== normalized && parentPath(directory) === normalized) {
+        entries.set(directory, {
+          name: baseName(directory),
+          path: directory,
+          kind: 'directory',
+        });
+      }
+    }
+    for (const filePath of this.files.keys()) {
+      if (parentPath(filePath) === normalized) {
+        entries.set(filePath, {
+          name: baseName(filePath),
+          path: filePath,
+          kind: 'file',
+        });
+      }
+    }
+
+    return [...entries.values()].sort(compareEntries);
+  }
+
+  async createDirectory(path: string): Promise<void> {
+    if (await this.exists(path))
+      throw new Error(`Path already exists: ${path}`);
+    if (!this.directories.has(parentPath(path))) {
+      throw new Error(`Parent directory not found: ${parentPath(path)}`);
+    }
+    this.directories.add(path);
+  }
+
+  async rename(oldPath: string, newPath: string): Promise<void> {
+    if (await this.exists(newPath))
+      throw new Error(`Path already exists: ${newPath}`);
+
+    if (this.files.has(oldPath)) {
+      const content = this.files.get(oldPath);
+      if (!content) throw new Error(`File not found: ${oldPath}`);
+      this.files.delete(oldPath);
+      this.files.set(newPath, content);
+      this.ensureParentDirectories(newPath);
+      return;
+    }
+
+    if (!this.directories.has(oldPath))
+      throw new Error(`Path not found: ${oldPath}`);
+
+    const directories = [...this.directories].filter(
+      (directory) => directory === oldPath || isPathInside(oldPath, directory),
+    );
+    for (const directory of directories) {
+      this.directories.delete(directory);
+    }
+    for (const directory of directories) {
+      const relative = directory.slice(oldPath.length).replace(/^[/\\]/, '');
+      this.directories.add(relative ? joinPath(newPath, relative) : newPath);
+    }
+
+    const files = [...this.files.keys()].filter((path) =>
+      isPathInside(oldPath, path),
+    );
+    for (const filePath of files) {
+      const content = this.files.get(filePath);
+      if (!content) continue;
+      const relative = filePath.slice(oldPath.length).replace(/^[/\\]/, '');
+      this.files.delete(filePath);
+      this.files.set(joinPath(newPath, relative), content);
+    }
+  }
+
+  async exists(path: string): Promise<boolean> {
+    return this.files.has(path) || this.directories.has(path);
+  }
+
+  async moveToTrash(path: string): Promise<void> {
+    if (!(await this.exists(path))) throw new Error(`Path not found: ${path}`);
+
+    this.trashed.push(path);
+    this.files.delete(path);
+    this.directories.delete(path);
+
+    for (const filePath of [...this.files.keys()]) {
+      if (isPathInside(path, filePath)) this.files.delete(filePath);
+    }
+    for (const directory of [...this.directories]) {
+      if (isPathInside(path, directory)) this.directories.delete(directory);
+    }
   }
 
   async notify(options: NotificationOptions): Promise<void> {
@@ -87,4 +189,25 @@ export class MemoryPlatform implements Platform {
   async openExternal(url: string): Promise<void> {
     this.openedExternal.push(url);
   }
+
+  private ensureParentDirectories(path: string): void {
+    let parent = parentPath(path);
+    while (parent && !this.directories.has(parent)) {
+      this.directories.add(parent);
+      const next = parentPath(parent);
+      if (next === parent) break;
+      parent = next;
+    }
+  }
+}
+
+function normalizeDirectory(path: string): string {
+  if (path === '/' || path === '\\') return path;
+  return path.replace(/[/\\]+$/, '');
+}
+
+function compareEntries(left: DirectoryEntry, right: DirectoryEntry): number {
+  if (left.kind === 'directory' && right.kind !== 'directory') return -1;
+  if (left.kind !== 'directory' && right.kind === 'directory') return 1;
+  return left.name.localeCompare(right.name);
 }

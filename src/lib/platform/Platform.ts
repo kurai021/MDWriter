@@ -17,6 +17,14 @@ export interface FileDialogFilter {
   extensions: string[];
 }
 
+export type FileKind = 'file' | 'directory' | 'symlink';
+
+export interface DirectoryEntry {
+  name: string;
+  path: string;
+  kind: FileKind;
+}
+
 export interface NotificationOptions {
   title: string;
   body?: string;
@@ -48,6 +56,11 @@ export interface Platform {
     content: string,
     options?: SaveTextOptions,
   ): Promise<void>;
+  readDirectory(path: string): Promise<DirectoryEntry[]>;
+  createDirectory(path: string): Promise<void>;
+  rename(oldPath: string, newPath: string): Promise<void>;
+  exists(path: string): Promise<boolean>;
+  moveToTrash(path: string): Promise<void>;
   notify(options: NotificationOptions): Promise<void>;
   openExternal(url: string): Promise<void>;
   readonly window: WindowController;

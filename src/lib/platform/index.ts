@@ -1,5 +1,7 @@
 export type {
+  DirectoryEntry,
   FileDialogFilter,
+  FileKind,
   LineEnding,
   NotificationOptions,
   Platform,
