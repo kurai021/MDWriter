@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import CommandPalette from './lib/components/CommandPalette.svelte';
+  import CloseDocumentDialog from './lib/components/CloseDocumentDialog.svelte';
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
   import {
@@ -10,16 +11,29 @@
     type KeyBinding,
   } from './lib/commands';
   import {
+    DocumentFileService,
     DocumentManager,
     type DocumentId,
     type DocumentManagerSnapshot,
   } from './lib/documents';
+  import { createPlatform } from './lib/platform/createPlatform';
+  import type { Platform } from './lib/platform';
+
+  interface Props {
+    platform?: Platform;
+  }
+
+  let { platform = createPlatform() }: Props = $props();
 
   const manager = new DocumentManager();
+  const fileService = $derived(new DocumentFileService(manager, platform));
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let paletteOpen = $state(false);
+  let activeFolder = $state<string | null>(null);
+  let fileError = $state('');
+  let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
 
   const activeDocument = $derived(
     snapshot.documents.find((document) => document.id === snapshot.activeId),
@@ -30,6 +44,11 @@
     { command: 'palette.show', key: 'Mod+Shift+P', context: 'window' },
     { command: 'palette.close', key: 'Escape', context: 'palette' },
     { command: 'file.new', key: 'Mod+N', context: 'window' },
+    { command: 'file.open', key: 'Mod+O', context: 'window' },
+    { command: 'folder.open', key: 'Mod+Shift+O', context: 'window' },
+    { command: 'file.save', key: 'Mod+S', context: 'window' },
+    { command: 'file.saveAs', key: 'Mod+Shift+S', context: 'window' },
+    { command: 'file.saveAll', key: 'Mod+Alt+S', context: 'window' },
     { command: 'tab.close', key: 'Mod+W', context: 'window' },
     { command: 'tabs.next', key: 'Ctrl+Tab', context: 'window' },
     { command: 'tabs.next', key: 'Ctrl+PageDown', context: 'window' },
@@ -37,20 +56,17 @@
     { command: 'tabs.previous', key: 'Ctrl+PageUp', context: 'window' },
   ];
 
-  function closeDocument(id: DocumentId): void {
-    const document = manager.getDocument(id);
-    if (!document) return;
+  function errorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+  }
 
-    if (manager.isDirty(id)) {
-      const discard = window.confirm(
-        `Discard unsaved changes to ${document.name}?`,
-      );
-      if (!discard) return;
-      manager.forceClose(id);
-      return;
+  async function reportErrors(action: () => Promise<unknown>): Promise<void> {
+    try {
+      await action();
+      fileError = '';
+    } catch (error) {
+      fileError = errorMessage(error);
     }
-
-    manager.close(id);
   }
 
   function commandDocumentId(args: unknown): DocumentId | null {
@@ -59,6 +75,43 @@
       return typeof id === 'string' ? id : null;
     }
     return snapshot.activeId;
+  }
+
+  function closeDocument(id: DocumentId): void {
+    const document = manager.getDocument(id);
+    if (!document) return;
+
+    if (manager.isDirty(id)) {
+      fileError = '';
+      closeRequest = { id, name: document.name };
+      return;
+    }
+
+    manager.close(id);
+  }
+
+  function discardAndClose(): void {
+    if (!closeRequest) return;
+    manager.forceClose(closeRequest.id);
+    closeRequest = null;
+  }
+
+  async function saveAndClose(): Promise<void> {
+    if (!closeRequest) return;
+    const request = closeRequest;
+
+    try {
+      const result = await fileService.save(request.id);
+      if (result === 'saved') {
+        manager.forceClose(request.id);
+        closeRequest = null;
+        fileError = '';
+      } else {
+        closeRequest = null;
+      }
+    } catch (error) {
+      fileError = errorMessage(error);
+    }
   }
 
   registry.register({
@@ -84,8 +137,49 @@
     title: 'New Document',
     category: 'File',
     handler: () => {
-      manager.createUntitled();
+      fileService.newDocument();
     },
+  });
+  registry.register({
+    id: 'file.open',
+    title: 'Open File…',
+    category: 'File',
+    handler: () => reportErrors(() => fileService.openFile()),
+  });
+  registry.register({
+    id: 'folder.open',
+    title: 'Open Folder…',
+    category: 'File',
+    handler: () =>
+      reportErrors(async () => {
+        activeFolder = await fileService.openFolder();
+      }),
+  });
+  registry.register({
+    id: 'file.save',
+    title: 'Save',
+    category: 'File',
+    handler: (args) =>
+      reportErrors(async () => {
+        const id = commandDocumentId(args);
+        if (id) await fileService.save(id);
+      }),
+  });
+  registry.register({
+    id: 'file.saveAs',
+    title: 'Save As…',
+    category: 'File',
+    handler: (args) =>
+      reportErrors(async () => {
+        const id = commandDocumentId(args);
+        if (id) await fileService.saveAs(id);
+      }),
+  });
+  registry.register({
+    id: 'file.saveAll',
+    title: 'Save All',
+    category: 'File',
+    handler: () => reportErrors(() => fileService.saveAll()),
   });
   registry.register({
     id: 'tab.close',
@@ -132,6 +226,21 @@
 <div class="app-frame">
   <header class="topbar">
     <span class="brand">MDWriter</span>
+    <button
+      type="button"
+      class="action"
+      onclick={() => registry.execute('file.open')}
+    >
+      Open
+    </button>
+    <button
+      type="button"
+      class="action"
+      disabled={!activeDocument}
+      onclick={() => registry.execute('file.save')}
+    >
+      Save
+    </button>
     <span class="document-title">
       {activeDocument?.name ?? 'No document'}{activeDocument?.dirty ? ' •' : ''}
     </span>
@@ -144,6 +253,19 @@
       <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
     </button>
   </header>
+
+  {#if fileError}
+    <div class="file-error" role="alert">
+      <span>{fileError}</span>
+      <button
+        type="button"
+        aria-label="Dismiss error"
+        onclick={() => (fileError = '')}
+      >
+        ×
+      </button>
+    </div>
+  {/if}
 
   <TabBar
     documents={snapshot.documents}
@@ -168,12 +290,22 @@
 
   <footer class="statusbar" role="status">
     <span>{activeDocument?.dirty ? 'Unsaved changes' : 'Saved'}</span>
-    <span>Markdown</span>
+    <span>{activeFolder ?? 'Markdown'}</span>
   </footer>
 </div>
 
 {#if paletteOpen}
   <CommandPalette {registry} {bindings} />
+{/if}
+
+{#if closeRequest}
+  <CloseDocumentDialog
+    documentName={closeRequest.name}
+    errorMessage={fileError}
+    oncancel={() => (closeRequest = null)}
+    ondiscard={discardAndClose}
+    onsave={saveAndClose}
+  />
 {/if}
 
 <style>
@@ -187,13 +319,14 @@
   .topbar {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.65rem;
     padding: 0.55rem 0.8rem;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
 
   .brand {
+    margin-right: 0.3rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -208,10 +341,11 @@
     white-space: nowrap;
   }
 
+  .action,
   .command-button {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
     padding: 0.3rem 0.45rem;
     color: var(--muted);
     background: transparent;
@@ -220,14 +354,39 @@
     cursor: pointer;
   }
 
+  .action:hover:not(:disabled),
   .command-button:hover {
     color: var(--text);
     background: var(--selection);
   }
 
+  .action:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
   kbd {
     font-family: inherit;
     font-size: 0.75rem;
+  }
+
+  .file-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0.8rem;
+    color: var(--error);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .file-error button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
   }
 
   .editor-pane {
@@ -261,5 +420,11 @@
     background: var(--surface);
     border-top: 1px solid var(--border);
     font-size: 0.75rem;
+  }
+
+  .statusbar span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>

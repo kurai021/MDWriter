@@ -7,6 +7,7 @@ import {
 } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import App from './App.svelte';
+import { MemoryPlatform } from './lib/platform';
 
 afterEach(() => cleanup());
 
@@ -44,5 +45,28 @@ describe('MDWriter application shell', () => {
 
     await fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('opens a file through the native service path', async () => {
+    const platform = new MemoryPlatform({ '/notes/a.md': '# A' });
+    platform.openFileQueue.push('/notes/a.md');
+    render(App, { props: { platform } });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
+  });
+
+  it('shows file errors in the application shell', async () => {
+    const platform = new MemoryPlatform();
+    platform.openFileQueue.push('/missing/a.md');
+    render(App, { props: { platform } });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('alert').textContent).toContain(
+        'Could not open /missing/a.md',
+      ),
+    );
   });
 });
