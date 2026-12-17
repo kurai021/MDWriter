@@ -49,7 +49,7 @@ Current automated checks:
 - `cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings`
 - `npm run tauri build` for the host architecture
 
-At the time of this status update, 116 frontend tests pass. A local ARM64
+At the time of this status update, 118 frontend tests pass. A local ARM64
 `AppImage` and `.deb` were generated successfully on Arch Linux ARM. CI is
 configured to build and upload both x86_64 and ARM64 artifacts on Ubuntu
 22.04 runners.
