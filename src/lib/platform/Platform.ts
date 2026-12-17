@@ -57,6 +57,7 @@ export interface Platform {
   openFolderDialog(): Promise<string | null>;
   readTextFile(path: string): Promise<TextFileContent>;
   readFile(path: string): Promise<Uint8Array>;
+  readAsset(path: string, documentPath: string): Promise<Uint8Array>;
   writeTextFile(
     path: string,
     content: string,

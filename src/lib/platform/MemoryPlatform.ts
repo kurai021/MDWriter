@@ -108,6 +108,10 @@ export class MemoryPlatform implements Platform {
     return new Uint8Array(bytes);
   }
 
+  async readAsset(path: string): Promise<Uint8Array> {
+    return this.readFile(path);
+  }
+
   async writeTextFile(
     path: string,
     content: string,

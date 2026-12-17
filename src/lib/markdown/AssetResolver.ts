@@ -46,7 +46,9 @@ export async function resolveImageSource(
   const path = resolveAssetPath(source, documentPath);
   if (!path) return null;
 
-  const bytes = await platform.readFile(path);
+  const bytes = documentPath
+    ? await platform.readAsset(path, documentPath)
+    : await platform.readFile(path);
   const copy = new Uint8Array(bytes);
   return URL.createObjectURL(
     new Blob([copy.buffer], { type: mimeTypeForPath(path) }),
@@ -69,7 +71,9 @@ export async function resolveImageAsDataUrl(
   const path = resolveAssetPath(source, documentPath);
   if (!path) return null;
 
-  const bytes = await platform.readFile(path);
+  const bytes = documentPath
+    ? await platform.readAsset(path, documentPath)
+    : await platform.readFile(path);
   const copy = new Uint8Array(bytes);
   return blobToDataUrl(
     new Blob([copy.buffer], { type: mimeTypeForPath(path) }),

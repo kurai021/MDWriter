@@ -41,6 +41,7 @@ describe('AssetResolver', () => {
     const platform = new MemoryPlatform({
       '/notes/assets/a.png': new Uint8Array([1, 2, 3]),
     });
+    const readAsset = vi.spyOn(platform, 'readAsset');
     const createObjectURL = vi.fn(() => 'blob:test-image');
     const original = URL.createObjectURL;
     URL.createObjectURL = createObjectURL;
@@ -49,6 +50,10 @@ describe('AssetResolver', () => {
       await expect(
         resolveImageSource('assets/a.png', '/notes/readme.md', platform),
       ).resolves.toBe('blob:test-image');
+      expect(readAsset).toHaveBeenCalledWith(
+        '/notes/assets/a.png',
+        '/notes/readme.md',
+      );
       expect(createObjectURL).toHaveBeenCalledOnce();
     } finally {
       URL.createObjectURL = original;

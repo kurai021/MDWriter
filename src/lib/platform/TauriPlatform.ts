@@ -79,20 +79,25 @@ export class TauriPlatform implements Platform {
       filters,
     });
 
-    return typeof selected === 'string' ? selected : null;
+    if (typeof selected !== 'string') return null;
+    await this.allowDocumentDirectory(selected);
+    return selected;
   }
 
-  saveFileDialog(
+  async saveFileDialog(
     defaultPath?: string,
     filters: FileDialogFilter[] = [],
   ): Promise<string | null> {
-    return save({ defaultPath, filters });
+    const selected = await save({ defaultPath, filters });
+    if (selected) await this.allowDocumentDirectory(selected);
+    return selected;
   }
 
   async openFolderDialog(): Promise<string | null> {
     const selected = await open({
       multiple: false,
       directory: true,
+      recursive: true,
     });
 
     return typeof selected === 'string' ? selected : null;
@@ -103,6 +108,11 @@ export class TauriPlatform implements Platform {
   }
 
   async readFile(path: string): Promise<Uint8Array> {
+    return readFile(path);
+  }
+
+  async readAsset(path: string, documentPath: string): Promise<Uint8Array> {
+    await invoke('allow_document_asset', { path, documentPath });
     return readFile(path);
   }
 
@@ -179,6 +189,10 @@ export class TauriPlatform implements Platform {
       delayMs: 250,
       recursive: false,
     });
+  }
+
+  private async allowDocumentDirectory(path: string): Promise<void> {
+    await invoke('allow_document_directory', { path });
   }
 }
 

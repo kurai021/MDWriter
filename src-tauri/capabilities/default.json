@@ -8,8 +8,14 @@
     "opener:default",
     "dialog:default",
     "fs:default",
+    "fs:allow-exists",
+    "fs:allow-mkdir",
+    "fs:allow-read-dir",
+    "fs:allow-read-file",
+    "fs:allow-rename",
     "fs:allow-watch",
     "fs:allow-unwatch",
+    "fs:allow-write-file",
     "notification:default",
     "store:default"
   ]
