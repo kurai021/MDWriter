@@ -14,6 +14,9 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-fs = "2.8.0"
+tauri-plugin-notification = "2.8.1"
 tauri-plugin-opener = "2"
 
 [profile.release]
