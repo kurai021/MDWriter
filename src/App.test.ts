@@ -114,4 +114,38 @@ describe('MDWriter application shell', () => {
 
     expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
   });
+
+  it('restores the previous session on startup', async () => {
+    const platform = new MemoryPlatform();
+    await platform.writeJson('recovery', {
+      version: 1,
+      savedAt: '2026-01-01T00:00:00.000Z',
+      activeId: 'recovered-doc',
+      documents: [
+        {
+          id: 'recovered-doc',
+          name: 'Recovered.md',
+          path: null,
+          content: 'recovered draft',
+          savedContent: '',
+          hasBom: false,
+          lineEnding: 'LF',
+          scrollTop: 0,
+          scrollLeft: 0,
+          externalStatus: 'present',
+        },
+      ],
+    });
+    render(App, { props: { platform } });
+
+    expect(
+      await screen.findByRole('tab', { name: /Recovered.md/ }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: /Untitled-1/ })).toBeNull();
+    await waitFor(() =>
+      expect(
+        screen.getByRole('textbox', { name: 'Markdown editor' }).textContent,
+      ).toContain('recovered draft'),
+    );
+  });
 });

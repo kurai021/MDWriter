@@ -24,6 +24,7 @@
   import { RecentsService, type RecentEntry } from './lib/recents';
   import QuickOpen from './lib/quickopen/QuickOpen.svelte';
   import { QuickOpenService, type QuickOpenItem } from './lib/quickopen';
+  import { RecoveryService } from './lib/recovery';
 
   interface Props {
     platform?: Platform;
@@ -50,6 +51,14 @@
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
+
+  const recovery = $derived(
+    new RecoveryService(platform, {
+      onError: (error) => {
+        fileError = errorMessage(error);
+      },
+    }),
+  );
 
   const activeDocument = $derived(
     snapshot.documents.find((document) => document.id === snapshot.activeId),
@@ -312,8 +321,20 @@
   });
 
   onMount(() => {
+    let restoring = true;
+    let cancelled = false;
+    let detachClose: (() => void) | undefined;
+
+    const reportRecoveryError = (error: unknown) => {
+      fileError = errorMessage(error);
+    };
+    const flushRecovery = () => {
+      void recovery.flush().catch(reportRecoveryError);
+    };
+
     const unsubscribe = manager.subscribe((value) => {
       snapshot = value;
+      if (!restoring) recovery.schedule(manager);
     });
     const detachKeymap = attachKeymap(window, {
       registry,
@@ -325,9 +346,35 @@
       },
     });
 
+    window.addEventListener('beforeunload', flushRecovery);
+    void platform.window
+      .onCloseRequested(() => recovery.flush())
+      .then((unlisten) => {
+        if (cancelled) unlisten();
+        else detachClose = unlisten;
+      })
+      .catch(reportRecoveryError);
+
+    void (async () => {
+      try {
+        await recovery.restore(manager);
+        if (manager.getSnapshot().documents.length === 0) {
+          manager.createUntitled();
+        }
+      } catch (error) {
+        reportRecoveryError(error);
+      } finally {
+        restoring = false;
+      }
+    })();
+
     return () => {
+      cancelled = true;
       unsubscribe();
       detachKeymap();
+      detachClose?.();
+      window.removeEventListener('beforeunload', flushRecovery);
+      flushRecovery();
     };
   });
 </script>

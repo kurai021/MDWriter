@@ -13,6 +13,7 @@ export class MemoryWindowController implements WindowController {
   minimized = false;
   maximized = false;
   closed = false;
+  private readonly closeHandlers = new Set<() => void | Promise<void>>();
 
   async minimize(): Promise<void> {
     this.minimized = true;
@@ -27,6 +28,20 @@ export class MemoryWindowController implements WindowController {
   }
 
   async close(): Promise<void> {
+    this.closed = true;
+  }
+
+  async onCloseRequested(
+    handler: () => void | Promise<void>,
+  ): Promise<() => void> {
+    this.closeHandlers.add(handler);
+    return () => this.closeHandlers.delete(handler);
+  }
+
+  async requestClose(): Promise<void> {
+    for (const handler of this.closeHandlers) {
+      await handler();
+    }
     this.closed = true;
   }
 }
