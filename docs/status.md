@@ -49,10 +49,26 @@ Current automated checks:
 - `cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings`
 - `npm run tauri build` for the host architecture
 
-At the time of this status update, 118 frontend tests pass. A local ARM64
-`AppImage` and `.deb` were generated successfully on Arch Linux ARM. CI is
-configured to build and upload both x86_64 and ARM64 artifacts on Ubuntu
-22.04 runners.
+At the time of this status update, 119 frontend tests and 2 Rust tests pass.
+Local ARM64 `AppImage` and `.deb` artifacts were generated on Arch Linux ARM.
+Native smoke tests were run against the release build and the AppImage under
+Hyprland/Wayland: direct file open, recursive folder browsing, nested relative
+image export, external file-change detection, and recents/scope restoration
+after restart. CI is configured to build and upload both x86_64 and ARM64
+artifacts on Ubuntu 22.04 runners.
+
+## Native permission notes
+
+- Dialog-granted filesystem scopes are persisted with
+  `tauri-plugin-persisted-scope`, so recents and recovery still work after a
+  restart.
+- Opening a file grants non-recursive access to its parent directory for
+  watching and sibling assets. Images referenced by Markdown are authorized
+  individually and must resolve inside the document directory.
+- Folder selection is recursive so lazy tree expansion and Quick Open can
+  traverse the selected folder.
+- The native capability set includes the filesystem commands used by the
+  platform adapter; a regression test prevents dropping write access again.
 
 ## Release caveats
 
