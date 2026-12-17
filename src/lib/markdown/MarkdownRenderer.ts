@@ -1,10 +1,29 @@
 import MarkdownIt from 'markdown-it';
-import markdownItKatex from '@vscode/markdown-it-katex';
-import * as emojiModule from 'markdown-it-emoji';
+import markdownItKatexModule from '@vscode/markdown-it-katex';
+import { full as emojiModule } from 'markdown-it-emoji';
 import hljs from 'highlight.js/lib/common';
 import DOMPurify from 'dompurify';
 
-const emoji = (emojiModule as unknown as { full: (md: unknown) => void }).full;
+function unwrapDefault<T>(module: unknown): T {
+  let current = module;
+  for (let depth = 0; depth < 3; depth += 1) {
+    if (typeof current === 'function') return current as T;
+    if (
+      typeof current !== 'object' ||
+      current === null ||
+      !('default' in current)
+    ) {
+      break;
+    }
+    current = (current as { default: unknown }).default;
+  }
+  return current as T;
+}
+
+const markdownItKatex = unwrapDefault<
+  (md: unknown, options?: Record<string, unknown>) => void
+>(markdownItKatexModule);
+const emoji = unwrapDefault<(md: unknown) => void>(emojiModule);
 
 const MERMAID_START =
   /^(?:sequenceDiagram|graph|flowchart|gantt|classDiagram|stateDiagram(?:-v2)?|erDiagram|journey|pie|gitGraph|mindmap|timeline|quadrantChart|xychart|sankey|block|packet|architecture|radar)\b/;
