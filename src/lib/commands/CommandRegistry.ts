@@ -18,6 +18,7 @@ export interface CommandDefinition {
   title: string;
   category?: string;
   contexts?: readonly CommandContext[];
+  showInPalette?: boolean;
   handler: CommandHandler;
 }
 

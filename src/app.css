@@ -14,6 +14,11 @@
   -webkit-font-smoothing: antialiased;
   --muted: #686b70;
   --accent: #087f5b;
+  --text: #202124;
+  --surface: #ffffff;
+  --border: #dedfd9;
+  --selection: #e7f3ed;
+  --error: #b42318;
 }
 
 * {
@@ -41,5 +46,10 @@ select {
     background: #171918;
     --muted: #a1a5a2;
     --accent: #58d6ad;
+    --text: #e8e8e6;
+    --surface: #202321;
+    --border: #363a37;
+    --selection: #24473b;
+    --error: #ff9b91;
   }
 }

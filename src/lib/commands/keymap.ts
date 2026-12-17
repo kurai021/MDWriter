@@ -122,3 +122,56 @@ export function resolveKeybinding(
 
   return null;
 }
+
+export function formatKeybinding(binding: string, targetOS: TargetOS): string {
+  const labels: Record<string, string> = {
+    mod: targetOS === 'macos' ? '⌘' : 'Ctrl',
+    ctrl: targetOS === 'macos' ? '⌃' : 'Ctrl',
+    cmd: targetOS === 'macos' ? '⌘' : 'Super',
+    meta: targetOS === 'macos' ? '⌘' : 'Super',
+    alt: targetOS === 'macos' ? '⌥' : 'Alt',
+    option: targetOS === 'macos' ? '⌥' : 'Alt',
+    shift: targetOS === 'macos' ? '⇧' : 'Shift',
+    escape: 'Esc',
+    left: '←',
+    right: '→',
+    up: '↑',
+    down: '↓',
+    arrowleft: '←',
+    arrowright: '→',
+    arrowup: '↑',
+    arrowdown: '↓',
+    ' ': 'Space',
+  };
+  const macModifierOrder: Record<string, number> = {
+    ctrl: 0,
+    control: 0,
+    alt: 1,
+    option: 1,
+    shift: 2,
+    mod: 3,
+    cmd: 3,
+    meta: 3,
+  };
+
+  const formatPart = (part: string) => {
+    const lower = part.toLowerCase();
+    if (labels[lower]) return labels[lower];
+    return part.length === 1 ? part.toUpperCase() : part;
+  };
+
+  const parts = binding.split('+').filter(Boolean);
+  const mainKey = parts.pop();
+  if (!mainKey) return '';
+
+  if (targetOS === 'macos') {
+    const modifiers = parts.sort(
+      (left, right) =>
+        (macModifierOrder[left.toLowerCase()] ?? 99) -
+        (macModifierOrder[right.toLowerCase()] ?? 99),
+    );
+    return [...modifiers.map(formatPart), formatPart(mainKey)].join('');
+  }
+
+  return [...parts.map(formatPart), formatPart(mainKey)].join('+');
+}

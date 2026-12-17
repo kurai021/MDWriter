@@ -9,6 +9,7 @@ export { attachKeymap, type KeymapAttachmentOptions } from './attachKeymap';
 export {
   detectTargetOS,
   eventMatchesKeybinding,
+  formatKeybinding,
   normalizeKeyName,
   parseKeybinding,
   resolveKeybinding,

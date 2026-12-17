@@ -1,10 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatKeybinding,
   eventMatchesKeybinding,
   parseKeybinding,
   resolveKeybinding,
   type KeyBinding,
 } from './keymap';
+
+describe('keybinding formatting', () => {
+  it('formats conventional shortcuts for Linux', () => {
+    expect(formatKeybinding('Mod+Shift+P', 'linux')).toBe('Ctrl+Shift+P');
+    expect(formatKeybinding('Mod+Alt+Left', 'linux')).toBe('Ctrl+Alt+←');
+  });
+
+  it('uses compact macOS symbols', () => {
+    expect(formatKeybinding('Mod+Shift+P', 'macos')).toBe('⇧⌘P');
+  });
+});
 
 function keydown(init: KeyboardEventInit): KeyboardEvent {
   return new KeyboardEvent('keydown', { cancelable: true, ...init });
