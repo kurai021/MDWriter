@@ -168,6 +168,7 @@
 
   async function openQuickOpen(): Promise<void> {
     paletteOpen = false;
+    helpOpen = false;
     quickOpenOpen = true;
     quickOpenLoading = true;
 
@@ -269,6 +270,7 @@
     handler: () => {
       paletteOpen = true;
       quickOpenOpen = false;
+      helpOpen = false;
     },
   });
   registry.register({
