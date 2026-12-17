@@ -16,6 +16,7 @@
   --accent: #087f5b;
   --text: #202124;
   --surface: #ffffff;
+  --editor-background: #ffffff;
   --border: #dedfd9;
   --selection: #e7f3ed;
   --error: #b42318;
@@ -48,6 +49,7 @@ select {
     --accent: #58d6ad;
     --text: #e8e8e6;
     --surface: #202321;
+    --editor-background: #171918;
     --border: #363a37;
     --selection: #24473b;
     --error: #ff9b91;

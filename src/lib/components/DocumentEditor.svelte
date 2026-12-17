@@ -1,0 +1,75 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { DocumentId, DocumentManager } from '../documents';
+  import { DocumentEditorController } from '../editor/DocumentEditorController';
+
+  interface Props {
+    manager: DocumentManager;
+    documentId: DocumentId;
+  }
+
+  let { manager, documentId }: Props = $props();
+  let host: HTMLDivElement;
+  let controller: DocumentEditorController | undefined;
+
+  function activate(id: DocumentId): void {
+    if (!controller) return;
+    const document = manager.getDocument(id);
+    if (!document) return;
+    controller.setDocument(
+      id,
+      manager.getEditorState(id),
+      document.scrollTop,
+      document.scrollLeft,
+    );
+  }
+
+  onMount(() => {
+    controller = new DocumentEditorController(host, {
+      onScrollChange: (id, scrollTop, scrollLeft) =>
+        manager.setScroll(id, scrollTop, scrollLeft),
+    });
+    activate(documentId);
+
+    return () => controller?.destroy();
+  });
+
+  $effect(() => {
+    const id = documentId;
+    activate(id);
+  });
+</script>
+
+<div class="editor-host" bind:this={host}></div>
+
+<style>
+  .editor-host {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .editor-host :global(.cm-editor) {
+    height: 100%;
+    color: var(--text);
+    background: var(--editor-background);
+  }
+
+  .editor-host :global(.cm-scroller) {
+    overflow: auto;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    line-height: 1.65;
+  }
+
+  .editor-host :global(.cm-content) {
+    max-width: 82ch;
+    margin: 0 auto;
+    padding: 2rem 2rem 35vh;
+    caret-color: var(--accent);
+  }
+
+  .editor-host :global(.cm-gutters) {
+    color: var(--muted);
+    background: var(--editor-background);
+    border-right-color: var(--border);
+  }
+</style>
