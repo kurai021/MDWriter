@@ -27,7 +27,10 @@
   import { QuickOpenService, type QuickOpenItem } from './lib/quickopen';
   import { RecoveryService } from './lib/recovery';
   import { EditorCommandBridge } from './lib/editor/EditorCommandBridge';
+  import { editorContent } from './lib/editor/editorContent';
   import { MARKDOWN_COMMANDS } from './lib/editor/markdownCommands';
+  import MarkdownPreview from './lib/markdown/MarkdownPreview.svelte';
+  import SplitView from './lib/components/SplitView.svelte';
 
   interface Props {
     platform?: Platform;
@@ -52,6 +55,8 @@
   let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
   let sidebarView = $state<'files' | 'recents'>('files');
+  let layout = $state<'split' | 'editor'>('split');
+  let splitRatio = $state(0.5);
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
@@ -74,6 +79,11 @@
   const activeDocument = $derived(
     snapshot.documents.find((document) => document.id === snapshot.activeId),
   );
+  const previewSource = $derived(
+    activeDocument
+      ? editorContent(manager.getEditorState(activeDocument.id))
+      : '',
+  );
 
   const registry = new CommandRegistry();
   const bindings: KeyBinding[] = [
@@ -81,6 +91,17 @@
     { command: 'palette.close', key: 'Escape', context: 'palette' },
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
+    { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
+    {
+      command: 'split.moveDividerLeft',
+      key: 'Mod+Alt+Left',
+      context: 'window',
+    },
+    {
+      command: 'split.moveDividerRight',
+      key: 'Mod+Alt+Right',
+      context: 'window',
+    },
     { command: 'file.new', key: 'Mod+N', context: 'window' },
     { command: 'file.open', key: 'Mod+O', context: 'window' },
     { command: 'folder.open', key: 'Mod+Shift+O', context: 'window' },
@@ -176,6 +197,10 @@
       return typeof id === 'string' ? id : null;
     }
     return snapshot.activeId;
+  }
+
+  function setSplitRatio(ratio: number): void {
+    splitRatio = Math.min(0.8, Math.max(0.2, ratio));
   }
 
   function closeDocument(id: DocumentId): void {
@@ -337,6 +362,27 @@
     title: 'Previous Document',
     category: 'Tabs',
     handler: () => manager.activatePrevious(),
+  });
+
+  registry.register({
+    id: 'view.togglePreview',
+    title: 'Toggle Preview',
+    category: 'View',
+    handler: () => {
+      layout = layout === 'split' ? 'editor' : 'split';
+    },
+  });
+  registry.register({
+    id: 'split.moveDividerLeft',
+    title: 'Give Editor More Space',
+    category: 'View',
+    handler: () => setSplitRatio(splitRatio - 0.025),
+  });
+  registry.register({
+    id: 'split.moveDividerRight',
+    title: 'Give Preview More Space',
+    category: 'View',
+    handler: () => setSplitRatio(splitRatio + 0.025),
   });
 
   for (const command of MARKDOWN_COMMANDS) {
@@ -513,11 +559,28 @@
 
       <main class="editor-pane">
         {#if activeDocument}
-          <DocumentEditor
-            {manager}
-            documentId={activeDocument.id}
-            oneditorview={(view) => editorCommands.setView(view)}
-          />
+          <SplitView
+            ratio={splitRatio}
+            showPreview={layout === 'split'}
+            onRatioChange={setSplitRatio}
+          >
+            {#snippet editor()}
+              <DocumentEditor
+                {manager}
+                documentId={activeDocument.id}
+                oneditorview={(view) => editorCommands.setView(view)}
+              />
+            {/snippet}
+            {#snippet preview()}
+              <MarkdownPreview
+                source={previewSource}
+                documentPath={activeDocument.path}
+                {platform}
+                onExternalLink={(url) =>
+                  reportErrors(() => platform.openExternal(url))}
+              />
+            {/snippet}
+          </SplitView>
         {:else}
           <div class="empty-state">
             <p>No open documents</p>

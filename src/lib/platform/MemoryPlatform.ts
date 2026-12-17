@@ -102,6 +102,12 @@ export class MemoryPlatform implements Platform {
     return decodeTextFile(path, bytes);
   }
 
+  async readFile(path: string): Promise<Uint8Array> {
+    const bytes = this.files.get(path);
+    if (!bytes) throw new Error(`File not found: ${path}`);
+    return new Uint8Array(bytes);
+  }
+
   async writeTextFile(
     path: string,
     content: string,

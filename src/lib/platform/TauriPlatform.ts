@@ -102,6 +102,10 @@ export class TauriPlatform implements Platform {
     return decodeTextFile(path, await readFile(path));
   }
 
+  async readFile(path: string): Promise<Uint8Array> {
+    return readFile(path);
+  }
+
   async writeTextFile(
     path: string,
     content: string,
