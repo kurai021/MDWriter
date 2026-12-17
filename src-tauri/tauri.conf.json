@@ -37,7 +37,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "category": "Office",
+    "category": "Productivity",
     "shortDescription": "Source-first Markdown editor",
     "longDescription": "A local, keyboard-first Markdown editor with a clean writing experience."
   }
