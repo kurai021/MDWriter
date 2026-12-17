@@ -1,4 +1,4 @@
-import type { CommandContext } from './CommandRegistry';
+import { COMMAND_CONTEXTS, type CommandContext } from './CommandRegistry';
 
 export type TargetOS = 'linux' | 'macos' | 'windows' | 'unknown';
 
@@ -6,6 +6,13 @@ export interface KeyBinding {
   command: string;
   key: string;
   context: CommandContext;
+  platform?: Exclude<TargetOS, 'unknown'>;
+}
+
+export interface KeymapOverride {
+  command: string;
+  key: string;
+  context?: CommandContext;
   platform?: Exclude<TargetOS, 'unknown'>;
 }
 
@@ -174,4 +181,40 @@ export function formatKeybinding(binding: string, targetOS: TargetOS): string {
   }
 
   return [...parts.map(formatPart), formatPart(mainKey)].join('+');
+}
+
+export function applyKeymapOverrides(
+  bindings: readonly KeyBinding[],
+  overrides: readonly KeymapOverride[],
+  isKnownCommand: (command: string) => boolean = () => false,
+): KeyBinding[] {
+  let result = [...bindings];
+
+  for (const override of overrides) {
+    if (!isKnownCommand(override.command)) continue;
+    if (!parseKeybinding(override.key, 'linux')) continue;
+
+    const existing = result.find(
+      (binding) => binding.command === override.command,
+    );
+    const context = override.context ?? existing?.context ?? 'window';
+    if (!COMMAND_CONTEXTS.includes(context)) continue;
+
+    result = result.filter(
+      (binding) =>
+        !(
+          binding.command === override.command &&
+          binding.context === context &&
+          (!override.platform || binding.platform === override.platform)
+        ),
+    );
+    result.push({
+      command: override.command,
+      key: override.key,
+      context,
+      platform: override.platform,
+    });
+  }
+
+  return result;
 }

@@ -8,7 +8,7 @@ import {
 
 export interface KeymapAttachmentOptions {
   registry: CommandRegistry;
-  bindings: readonly KeyBinding[];
+  bindings: readonly KeyBinding[] | (() => readonly KeyBinding[]);
   getContext: () => CommandContext;
   targetOS?: TargetOS;
   onError?: (error: unknown, commandId: string) => void;
@@ -27,9 +27,13 @@ export function attachKeymap(
 
   const listener = (event: Event) => {
     const keyboardEvent = event as KeyboardEvent;
+    const bindings =
+      typeof options.bindings === 'function'
+        ? options.bindings()
+        : options.bindings;
     const commandId = resolveKeybinding(
       keyboardEvent,
-      options.bindings,
+      bindings,
       options.getContext(),
       targetOS,
     );

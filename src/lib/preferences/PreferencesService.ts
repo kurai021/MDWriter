@@ -7,6 +7,8 @@ const STORAGE_KEY = 'preferences';
 export class PreferencesService implements Readable<Preferences> {
   private readonly store = writable<Preferences>(DEFAULT_PREFERENCES);
   private state: Preferences = DEFAULT_PREFERENCES;
+  private pending: Preferences | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
   readonly ready: Promise<void>;
 
   constructor(private readonly platform: Platform) {
@@ -22,7 +24,24 @@ export class PreferencesService implements Readable<Preferences> {
   async update(patch: Partial<Preferences>): Promise<void> {
     await this.ready;
     this.setState({ ...this.state, ...patch });
-    await this.platform.writeJson(STORAGE_KEY, this.state);
+    this.pending = this.state;
+
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      void this.flush();
+    }, 150);
+  }
+
+  async flush(): Promise<void> {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    const state = this.pending;
+    if (!state) return;
+    this.pending = null;
+    await this.platform.writeJson(STORAGE_KEY, state);
   }
 
   private async load(): Promise<void> {

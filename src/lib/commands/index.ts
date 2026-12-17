@@ -7,6 +7,7 @@ export {
 } from './CommandRegistry';
 export { attachKeymap, type KeymapAttachmentOptions } from './attachKeymap';
 export {
+  applyKeymapOverrides,
   detectTargetOS,
   eventMatchesKeybinding,
   formatKeybinding,
@@ -14,5 +15,6 @@ export {
   parseKeybinding,
   resolveKeybinding,
   type KeyBinding,
+  type KeymapOverride,
   type TargetOS,
 } from './keymap';

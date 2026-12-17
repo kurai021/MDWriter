@@ -53,6 +53,60 @@ export async function resolveImageSource(
   );
 }
 
+export async function resolveImageAsDataUrl(
+  source: string,
+  documentPath: string | null,
+  platform: Platform,
+): Promise<string | null> {
+  if (/^data:/i.test(source)) return source;
+  if (/^https?:/i.test(source)) {
+    const response = await fetch(source);
+    if (!response.ok)
+      throw new Error(`Image request failed: ${response.status}`);
+    return blobToDataUrl(await response.blob());
+  }
+
+  const path = resolveAssetPath(source, documentPath);
+  if (!path) return null;
+
+  const bytes = await platform.readFile(path);
+  const copy = new Uint8Array(bytes);
+  return blobToDataUrl(
+    new Blob([copy.buffer], { type: mimeTypeForPath(path) }),
+  );
+}
+
+export async function embedImages(
+  container: HTMLElement,
+  documentPath: string | null,
+  platform: Platform,
+): Promise<string[]> {
+  const errors: string[] = [];
+  const images = [...container.querySelectorAll<HTMLImageElement>('img[src]')];
+
+  await Promise.all(
+    images.map(async (image) => {
+      const source = image.getAttribute('src') ?? '';
+      if (!source || source.startsWith('data:')) return;
+
+      try {
+        const dataUrl = await resolveImageAsDataUrl(
+          source,
+          documentPath,
+          platform,
+        );
+        if (dataUrl) image.src = dataUrl;
+      } catch (error) {
+        errors.push(
+          `${source}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }),
+  );
+
+  return errors;
+}
+
 export async function resolvePreviewImages(
   container: HTMLElement,
   documentPath: string | null,
@@ -86,4 +140,14 @@ export async function resolvePreviewImages(
   );
 
   return objectUrls;
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () =>
+      reject(reader.error ?? new Error('Could not read image'));
+    reader.onload = () => resolve(String(reader.result));
+    reader.readAsDataURL(blob);
+  });
 }

@@ -11,6 +11,7 @@ describe('PreferencesService', () => {
 
     expect(service.getSnapshot()).toEqual(DEFAULT_PREFERENCES);
     await service.update({ focusMode: true, splitRatio: 0.7, fontSize: 20 });
+    await service.flush();
 
     const reloaded = new PreferencesService(platform);
     await reloaded.ready;

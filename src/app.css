@@ -55,3 +55,66 @@ select {
     --error: #ff9b91;
   }
 }
+
+html[data-theme='light'] {
+  color: #202124;
+  background: #fafaf8;
+  --muted: #686b70;
+  --accent: #087f5b;
+  --text: #202124;
+  --surface: #ffffff;
+  --editor-background: #ffffff;
+  --border: #dedfd9;
+  --selection: #e7f3ed;
+  --error: #b42318;
+}
+
+html[data-theme='dark'] {
+  color: #e8e8e6;
+  background: #171918;
+  --muted: #a1a5a2;
+  --accent: #58d6ad;
+  --text: #e8e8e6;
+  --surface: #202321;
+  --editor-background: #171918;
+  --border: #363a37;
+  --selection: #24473b;
+  --error: #ff9b91;
+}
+
+@media print {
+  .topbar,
+  .file-error,
+  .sidebar,
+  .statusbar,
+  .tabbar,
+  .split-view > .split-pane:first-child,
+  .split-view > .divider {
+    display: none !important;
+  }
+
+  .app-frame,
+  .workspace,
+  .editor-column,
+  .editor-pane,
+  .split-view {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .split-view {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .split-pane {
+    overflow: visible !important;
+  }
+
+  .preview {
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}

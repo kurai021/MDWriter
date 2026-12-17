@@ -115,6 +115,34 @@ describe('MDWriter application shell', () => {
     expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
   });
 
+  it('toggles preview and Zen mode without recreating the editor', async () => {
+    render(App);
+
+    expect(
+      screen.getByRole('document', { name: 'Markdown preview' }),
+    ).toBeTruthy();
+
+    await fireEvent.keyDown(window, {
+      key: 'V',
+      ctrlKey: true,
+      shiftKey: true,
+    });
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('document', { name: 'Markdown preview' }),
+      ).toBeNull(),
+    );
+
+    await fireEvent.keyDown(window, { key: 'z', ctrlKey: true, altKey: true });
+    await waitFor(() => expect(screen.queryByText('MDWriter')).toBeNull());
+    expect(
+      screen.getByRole('textbox', { name: 'Markdown editor' }),
+    ).toBeTruthy();
+
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.getByText('MDWriter')).toBeTruthy());
+  });
+
   it('restores the previous session on startup', async () => {
     const platform = new MemoryPlatform();
     await platform.writeJson('recovery', {

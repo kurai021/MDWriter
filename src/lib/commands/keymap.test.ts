@@ -1,11 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyKeymapOverrides,
   formatKeybinding,
   eventMatchesKeybinding,
   parseKeybinding,
   resolveKeybinding,
   type KeyBinding,
 } from './keymap';
+
+describe('keybinding overrides', () => {
+  it('replaces a command binding in the same context', () => {
+    const result = applyKeymapOverrides(
+      bindings,
+      [{ command: 'editor.bold', key: 'Mod+Shift+B' }],
+      (command) => command === 'editor.bold',
+    );
+
+    expect(
+      result.find((binding) => binding.command === 'editor.bold'),
+    ).toMatchObject({
+      key: 'Mod+Shift+B',
+      context: 'editor',
+    });
+    expect(result.some((binding) => binding.command === 'sidebar.toggle')).toBe(
+      true,
+    );
+  });
+
+  it('ignores unknown commands and malformed keys', () => {
+    const result = applyKeymapOverrides(bindings, [
+      { command: 'missing', key: 'Mod+M' },
+      { command: 'palette.show', key: 'Not+A+Key' },
+    ]);
+
+    expect(result).toEqual(bindings);
+  });
+});
 
 describe('keybinding formatting', () => {
   it('formats conventional shortcuts for Linux', () => {

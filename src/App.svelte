@@ -5,6 +5,7 @@
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
   import {
+    applyKeymapOverrides,
     attachKeymap,
     CommandRegistry,
     formatKeybinding,
@@ -31,6 +32,12 @@
   import { MARKDOWN_COMMANDS } from './lib/editor/markdownCommands';
   import MarkdownPreview from './lib/markdown/MarkdownPreview.svelte';
   import SplitView from './lib/components/SplitView.svelte';
+  import { HtmlExportService } from './lib/export';
+  import {
+    DEFAULT_PREFERENCES,
+    PreferencesService,
+    type Preferences,
+  } from './lib/preferences';
 
   interface Props {
     platform?: Platform;
@@ -46,17 +53,18 @@
     new QuickOpenService(manager, recents, fileTree),
   );
   const editorCommands = new EditorCommandBridge();
+  const preferencesService = $derived(new PreferencesService(platform));
+  const htmlExport = $derived(new HtmlExportService(platform));
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
+  let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
   let quickOpenItems = $state<QuickOpenItem[]>([]);
   let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
   let sidebarView = $state<'files' | 'recents'>('files');
-  let layout = $state<'split' | 'editor'>('split');
-  let splitRatio = $state(0.5);
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
@@ -85,6 +93,10 @@
       : '',
   );
 
+  const layout = $derived(prefs.layout);
+  const splitRatio = $derived(prefs.splitRatio);
+  const zenMode = $derived(prefs.zenMode);
+
   const registry = new CommandRegistry();
   const bindings: KeyBinding[] = [
     { command: 'palette.show', key: 'Mod+Shift+P', context: 'window' },
@@ -102,6 +114,11 @@
       key: 'Mod+Alt+Right',
       context: 'window',
     },
+    { command: 'view.toggleZen', key: 'Mod+Alt+Z', context: 'window' },
+    { command: 'focusMode.toggle', key: 'Mod+Alt+F', context: 'window' },
+    { command: 'typewriter.toggle', key: 'Mod+Alt+T', context: 'window' },
+    { command: 'font.increase', key: 'Mod+=', context: 'window' },
+    { command: 'font.decrease', key: 'Mod+-', context: 'window' },
     { command: 'file.new', key: 'Mod+N', context: 'window' },
     { command: 'file.open', key: 'Mod+O', context: 'window' },
     { command: 'folder.open', key: 'Mod+Shift+O', context: 'window' },
@@ -200,7 +217,9 @@
   }
 
   function setSplitRatio(ratio: number): void {
-    splitRatio = Math.min(0.8, Math.max(0.2, ratio));
+    const clamped = Math.min(0.8, Math.max(0.2, ratio));
+    prefs = { ...prefs, splitRatio: clamped };
+    void preferencesService.update({ splitRatio: clamped });
   }
 
   function closeDocument(id: DocumentId): void {
@@ -343,6 +362,30 @@
     handler: () => reportErrors(() => fileService.saveAll()),
   });
   registry.register({
+    id: 'export.html',
+    title: 'Export HTML…',
+    category: 'Export',
+    handler: (args) => {
+      const id = commandDocumentId(args);
+      if (!id) return;
+      const theme =
+        document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      void reportErrors(() => htmlExport.exportDocument(manager, id, theme));
+    },
+  });
+  registry.register({
+    id: 'file.print',
+    title: 'Print / Save as PDF',
+    category: 'Export',
+    handler: () => {
+      if (!activeDocument) return;
+      if (prefs.layout !== 'split') {
+        void preferencesService.update({ layout: 'split' });
+      }
+      window.setTimeout(() => window.print(), 250);
+    },
+  });
+  registry.register({
     id: 'tab.close',
     title: 'Close Document',
     category: 'Tabs',
@@ -369,7 +412,9 @@
     title: 'Toggle Preview',
     category: 'View',
     handler: () => {
-      layout = layout === 'split' ? 'editor' : 'split';
+      void preferencesService.update({
+        layout: prefs.layout === 'split' ? 'editor' : 'split',
+      });
     },
   });
   registry.register({
@@ -385,6 +430,60 @@
     handler: () => setSplitRatio(splitRatio + 0.025),
   });
 
+  registry.register({
+    id: 'view.toggleZen',
+    title: 'Toggle Zen Mode',
+    category: 'View',
+    handler: () => {
+      void preferencesService.update({ zenMode: !prefs.zenMode });
+    },
+  });
+  registry.register({
+    id: 'zen.exit',
+    title: 'Exit Zen Mode',
+    category: 'View',
+    showInPalette: false,
+    handler: () => {
+      if (prefs.zenMode) void preferencesService.update({ zenMode: false });
+    },
+  });
+  registry.register({
+    id: 'focusMode.toggle',
+    title: 'Toggle Focus Mode',
+    category: 'View',
+    handler: () => {
+      void preferencesService.update({ focusMode: !prefs.focusMode });
+    },
+  });
+  registry.register({
+    id: 'typewriter.toggle',
+    title: 'Toggle Typewriter Mode',
+    category: 'View',
+    handler: () => {
+      void preferencesService.update({ typewriterMode: !prefs.typewriterMode });
+    },
+  });
+  registry.register({
+    id: 'font.increase',
+    title: 'Increase Font Size',
+    category: 'View',
+    handler: () => {
+      void preferencesService.update({
+        fontSize: Math.min(32, prefs.fontSize + 1),
+      });
+    },
+  });
+  registry.register({
+    id: 'font.decrease',
+    title: 'Decrease Font Size',
+    category: 'View',
+    handler: () => {
+      void preferencesService.update({
+        fontSize: Math.max(10, prefs.fontSize - 1),
+      });
+    },
+  });
+
   for (const command of MARKDOWN_COMMANDS) {
     registry.register({
       id: command.id,
@@ -395,6 +494,44 @@
         editorCommands.run(command.id);
       },
     });
+  }
+
+  const effectiveBindings = $derived.by(() => {
+    const overridden = applyKeymapOverrides(
+      bindings,
+      prefs.keymapOverrides,
+      (command) => registry.has(command),
+    );
+    if (prefs.zenMode && !paletteOpen && !quickOpenOpen && !closeRequest) {
+      return [
+        ...overridden,
+        { command: 'zen.exit', key: 'Escape', context: 'window' as const },
+      ];
+    }
+    return overridden;
+  });
+
+  $effect(() => {
+    manager.setWritingModes({
+      focus: prefs.focusMode,
+      typewriter: prefs.typewriterMode,
+    });
+  });
+
+  $effect(() => {
+    applyTheme();
+    document.documentElement.style.setProperty(
+      '--editor-font-size',
+      `${prefs.fontSize}px`,
+    );
+  });
+
+  function applyTheme(): void {
+    const systemDark = window.matchMedia?.(
+      '(prefers-color-scheme: dark)',
+    ).matches;
+    document.documentElement.dataset.theme =
+      prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme;
   }
 
   onMount(() => {
@@ -408,22 +545,40 @@
     const flushRecovery = () => {
       void recovery.flush().catch(reportRecoveryError);
     };
+    const flushPreferences = () => {
+      void preferencesService.flush().catch(reportRecoveryError);
+    };
 
     const unsubscribe = manager.subscribe((value) => {
       snapshot = value;
       if (!restoring) recovery.schedule(manager);
     });
+    const unsubscribePrefs = preferencesService.subscribe((value) => {
+      prefs = value;
+    });
     const detachKeymap = attachKeymap(window, {
       registry,
-      bindings,
+      bindings: () => effectiveBindings,
       getContext: () =>
-        quickOpenOpen ? 'quickOpen' : paletteOpen ? 'palette' : 'window',
+        quickOpenOpen
+          ? 'quickOpen'
+          : paletteOpen
+            ? 'palette'
+            : closeRequest
+              ? 'dialog'
+              : 'window',
       onError: (error, commandId) => {
         console.error(`Command failed: ${commandId}`, error);
       },
     });
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const handleMediaChange = () => {
+      if (prefs.theme === 'system') applyTheme();
+    };
+    media?.addEventListener?.('change', handleMediaChange);
 
     window.addEventListener('beforeunload', flushRecovery);
+    window.addEventListener('beforeunload', flushPreferences);
     void platform.window
       .onCloseRequested(() => recovery.flush())
       .then((unlisten) => {
@@ -450,45 +605,53 @@
     return () => {
       cancelled = true;
       unsubscribe();
+      unsubscribePrefs();
       detachKeymap();
       detachClose?.();
+      media?.removeEventListener?.('change', handleMediaChange);
       window.removeEventListener('beforeunload', flushRecovery);
+      window.removeEventListener('beforeunload', flushPreferences);
       flushRecovery();
+      flushPreferences();
       void externalChanges.stop();
     };
   });
 </script>
 
 <div class="app-frame">
-  <header class="topbar">
-    <span class="brand">MDWriter</span>
-    <button
-      type="button"
-      class="action"
-      onclick={() => registry.execute('file.open')}
-    >
-      Open
-    </button>
-    <button
-      type="button"
-      class="action"
-      disabled={!activeDocument}
-      onclick={() => registry.execute('file.save')}
-    >
-      Save
-    </button>
-    <span class="document-title">
-      {activeDocument?.name ?? 'No document'}{activeDocument?.dirty ? ' •' : ''}
-    </span>
-    <button
-      type="button"
-      class="command-button"
-      onclick={() => registry.execute('palette.show')}
-    >
-      <span>Commands</span>
-      <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
-    </button>
-  </header>
+  {#if !zenMode}
+    <header class="topbar">
+      <span class="brand">MDWriter</span>
+      <button
+        type="button"
+        class="action"
+        onclick={() => registry.execute('file.open')}
+      >
+        Open
+      </button>
+      <button
+        type="button"
+        class="action"
+        disabled={!activeDocument}
+        onclick={() => registry.execute('file.save')}
+      >
+        Save
+      </button>
+      <span class="document-title">
+        {activeDocument?.name ?? 'No document'}{activeDocument?.dirty
+          ? ' •'
+          : ''}
+      </span>
+      <button
+        type="button"
+        class="command-button"
+        onclick={() => registry.execute('palette.show')}
+      >
+        <span>Commands</span>
+        <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
+      </button>
+    </header>
+  {/if}
 
   {#if fileError}
     <div class="file-error" role="alert">
@@ -504,7 +667,7 @@
   {/if}
 
   <div class="workspace">
-    {#if sidebarOpen}
+    {#if sidebarOpen && !zenMode}
       <aside class="sidebar">
         <div class="sidebar-tabs" role="tablist" aria-label="Sidebar views">
           <button
@@ -549,13 +712,15 @@
     {/if}
 
     <div class="editor-column">
-      <TabBar
-        documents={snapshot.documents}
-        activeId={snapshot.activeId}
-        onactivate={(id) => manager.activate(id)}
-        onclose={closeDocument}
-        onnew={() => registry.execute('file.new')}
-      />
+      {#if !zenMode}
+        <TabBar
+          documents={snapshot.documents}
+          activeId={snapshot.activeId}
+          onactivate={(id) => manager.activate(id)}
+          onclose={closeDocument}
+          onnew={() => registry.execute('file.new')}
+        />
+      {/if}
 
       <main class="editor-pane">
         {#if activeDocument}
@@ -593,14 +758,16 @@
     </div>
   </div>
 
-  <footer class="statusbar" role="status">
-    <span>{activeDocument?.dirty ? 'Unsaved changes' : 'Saved'}</span>
-    <span>{activeFolder ?? 'Markdown'}</span>
-  </footer>
+  {#if !zenMode}
+    <footer class="statusbar" role="status">
+      <span>{activeDocument?.dirty ? 'Unsaved changes' : 'Saved'}</span>
+      <span>{activeFolder ?? 'Markdown'}</span>
+    </footer>
+  {/if}
 </div>
 
 {#if paletteOpen}
-  <CommandPalette {registry} {bindings} />
+  <CommandPalette {registry} bindings={effectiveBindings} />
 {/if}
 
 {#if quickOpenOpen}
