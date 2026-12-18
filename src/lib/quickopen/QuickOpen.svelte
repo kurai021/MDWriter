@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { fuzzyFilter, type QuickOpenItem } from './index';
+  import { scrollListIndexIntoContainer } from '../components/scrollContainer';
 
   interface Props {
     items: readonly QuickOpenItem[];
@@ -12,6 +13,7 @@
   let { items, loading = false, onselect, onclose }: Props = $props();
   let dialog: HTMLDialogElement;
   let input: HTMLInputElement;
+  let results = $state<HTMLUListElement>();
   let query = $state('');
   let selectedIndex = $state(0);
 
@@ -21,6 +23,17 @@
 
   $effect(() => {
     if (selectedIndex >= filtered.length) selectedIndex = 0;
+  });
+
+  $effect(() => {
+    const index = selectedIndex;
+    const count = filtered.length;
+    if (count === 0) return;
+    void tick().then(() => {
+      if (index === selectedIndex) {
+        scrollListIndexIntoContainer(results, index);
+      }
+    });
   });
 
   onMount(() => {
@@ -95,7 +108,12 @@
     <kbd>Esc</kbd>
   </div>
 
-  <ul id="quick-open-results" class="results" aria-label="Documents">
+  <ul
+    id="quick-open-results"
+    class="results"
+    aria-label="Documents"
+    bind:this={results}
+  >
     {#if loading}
       <li class="empty">Loading documents…</li>
     {:else}
@@ -103,6 +121,7 @@
         <li>
           <button
             type="button"
+            data-list-index={index}
             class:selected={index === selectedIndex}
             tabindex="-1"
             onmouseenter={() => (selectedIndex = index)}

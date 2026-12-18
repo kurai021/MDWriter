@@ -4,6 +4,7 @@
   import type { FileTreeState } from './FileTreeService';
   import { FileTreeService } from './FileTreeService';
   import { baseName, parentPath } from './paths';
+  import { scrollChildIntoContainer } from '../components/scrollContainer';
 
   interface Props {
     service: FileTreeService;
@@ -170,7 +171,10 @@
     const direction = event.key === 'ArrowDown' ? 1 : -1;
     const next =
       nodes[(currentIndex + direction + nodes.length) % nodes.length];
-    next?.focus();
+    if (next) {
+      next.focus({ preventScroll: true });
+      scrollChildIntoContainer(container, next);
+    }
   }
 </script>
 

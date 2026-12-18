@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import type { DocumentId, DocumentSnapshot } from '../documents';
+  import { scrollChildIntoContainer } from './scrollContainer';
 
   interface Props {
     documents: readonly DocumentSnapshot[];
@@ -10,6 +12,20 @@
   }
 
   let { documents, activeId, onactivate, onclose, onnew }: Props = $props();
+  let tabs = $state<HTMLDivElement>();
+
+  $effect(() => {
+    const id = activeId;
+    const count = documents.length;
+    if (count === 0) return;
+    void tick().then(() => {
+      if (id !== activeId || !tabs) return;
+      const activeTab = tabs.querySelector<HTMLElement>(
+        '[data-active-tab="true"]',
+      );
+      if (activeTab) scrollChildIntoContainer(tabs, activeTab);
+    });
+  });
 
   function onTabKeydown(event: KeyboardEvent, index: number): void {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -21,7 +37,7 @@
 </script>
 
 <div class="tabbar" role="tablist" aria-label="Open documents">
-  <div class="tabs">
+  <div class="tabs" bind:this={tabs}>
     {#each documents as document, index (document.id)}
       <div class="tab" class:active={document.id === activeId}>
         <button
@@ -30,6 +46,7 @@
           class="tab-label"
           aria-selected={document.id === activeId}
           tabindex={document.id === activeId ? 0 : -1}
+          data-active-tab={document.id === activeId ? 'true' : undefined}
           onclick={() => onactivate(document.id)}
           onkeydown={(event) => onTabKeydown(event, index)}
         >

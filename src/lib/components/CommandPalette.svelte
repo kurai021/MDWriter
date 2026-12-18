@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import type {
     CommandDefinition,
     CommandRegistry,
@@ -9,6 +9,7 @@
     type KeyBinding,
     type TargetOS,
   } from '../commands/keymap';
+  import { scrollListIndexIntoContainer } from './scrollContainer';
 
   interface Props {
     registry: CommandRegistry;
@@ -20,6 +21,7 @@
 
   let dialog: HTMLDialogElement;
   let input: HTMLInputElement;
+  let results = $state<HTMLUListElement>();
   let query = $state('');
   let selectedIndex = $state(0);
   let errorMessage = $state('');
@@ -42,6 +44,17 @@
       dialog.setAttribute('open', '');
     }
     input.focus();
+  });
+
+  $effect(() => {
+    const index = selectedIndex;
+    const count = visibleCommands.length;
+    if (count === 0) return;
+    void tick().then(() => {
+      if (index === selectedIndex) {
+        scrollListIndexIntoContainer(results, index);
+      }
+    });
   });
 
   function shortcutFor(command: CommandDefinition): string {
@@ -131,11 +144,17 @@
     <p class="error" role="alert">{errorMessage}</p>
   {/if}
 
-  <ul id="command-results" class="results" aria-label="Commands">
+  <ul
+    id="command-results"
+    class="results"
+    aria-label="Commands"
+    bind:this={results}
+  >
     {#each visibleCommands as command, index (command.id)}
       <li>
         <button
           id={`command-option-${index}`}
+          data-list-index={index}
           type="button"
           class:selected={index === selectedIndex}
           tabindex="-1"
