@@ -56,15 +56,15 @@
 
   .editor-host :global(.cm-editor) {
     height: 100%;
-    color: var(--text);
-    background: var(--editor-background);
+    color: var(--text-primary);
+    background: var(--surface-workspace);
   }
 
   .editor-host :global(.cm-scroller) {
     overflow: auto;
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-family: var(--font-editor);
     font-size: var(--editor-font-size, 16px);
-    line-height: 1.65;
+    line-height: 1.7;
   }
 
   .editor-host :global(.cm-focus-dimmed) {
@@ -73,7 +73,7 @@
   }
 
   .editor-host :global(.cm-cursor) {
-    border-left-color: var(--text);
+    border-left-color: var(--text-primary);
   }
 
   .editor-host :global(.cm-activeLine),
@@ -90,12 +90,12 @@
     max-width: 82ch;
     margin: 0 auto;
     padding: 2rem 2rem 50vh;
-    caret-color: var(--accent);
+    caret-color: var(--text-primary);
   }
 
   .editor-host :global(.cm-gutters) {
-    color: var(--muted);
-    background: var(--editor-background);
-    border-right-color: var(--border);
+    color: var(--text-muted);
+    background: var(--surface-workspace);
+    border-right-color: var(--border-subtle);
   }
 </style>

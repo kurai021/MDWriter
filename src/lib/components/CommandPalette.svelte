@@ -185,15 +185,16 @@
     margin: 12vh auto auto;
     padding: 0;
     overflow: hidden;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+    color: var(--text-primary);
+    background: var(--surface-floating);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-floating);
+    box-shadow: var(--shadow-palette);
+    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
   }
 
   .command-palette::backdrop {
-    background: rgb(0 0 0 / 28%);
+    background: var(--scrim);
   }
 
   .search-row {
@@ -201,7 +202,8 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
   input {
@@ -211,6 +213,7 @@
     background: transparent;
     border: 0;
     outline: 0;
+    caret-color: var(--text-primary);
     font-size: 1rem;
   }
 
@@ -229,16 +232,21 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.65rem 0.75rem;
-    color: inherit;
+    color: var(--text-primary);
     text-align: left;
     background: transparent;
     border: 0;
-    border-radius: 0.4rem;
+    border-radius: 7px;
     cursor: pointer;
+    transition: background 100ms ease;
+  }
+
+  .results button:hover {
+    background: var(--state-hover);
   }
 
   .results button.selected {
-    background: var(--selection);
+    background: var(--state-active);
   }
 
   .command-title {
@@ -249,12 +257,12 @@
   }
 
   .category {
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   kbd {
     flex: none;
-    color: var(--muted);
+    color: var(--text-muted);
     font-family: inherit;
     font-size: 0.75rem;
   }
@@ -263,7 +271,7 @@
   .error {
     margin: 0;
     padding: 0.85rem 1rem;
-    color: var(--muted);
+    color: var(--text-secondary);
   }
 
   .error {

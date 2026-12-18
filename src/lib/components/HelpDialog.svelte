@@ -109,15 +109,16 @@
     width: min(52rem, calc(100vw - 2rem));
     max-height: min(42rem, calc(100vh - 4rem));
     padding: 0;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.65rem;
-    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+    color: var(--text-primary);
+    background: var(--surface-floating);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-floating);
+    box-shadow: var(--shadow-floating);
+    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
   }
 
   .help-dialog::backdrop {
-    background: rgb(0 0 0 / 28%);
+    background: var(--scrim);
   }
 
   header {
@@ -125,7 +126,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
   h2 {
@@ -134,10 +136,14 @@
   }
 
   header button {
-    color: var(--muted);
+    color: var(--text-secondary);
     background: transparent;
     border: 0;
     cursor: pointer;
+  }
+
+  header button:hover {
+    color: var(--text-primary);
   }
 
   .help-content {
@@ -163,7 +169,7 @@
   th,
   td {
     padding: 0.3rem 0.25rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
     text-align: left;
     vertical-align: top;
   }
@@ -173,12 +179,12 @@
   }
 
   .category {
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   code,
   kbd {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-family: var(--font-editor);
     font-size: 0.75rem;
   }
 

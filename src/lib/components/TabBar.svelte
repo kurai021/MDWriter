@@ -81,8 +81,10 @@
     min-width: 0;
     display: flex;
     align-items: stretch;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background: var(--surface-chrome);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-chrome);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
   }
 
   .tabs {
@@ -96,11 +98,11 @@
     min-width: 0;
     display: flex;
     align-items: center;
-    border-right: 1px solid var(--border);
+    border-right: 1px solid var(--border-subtle);
   }
 
   .tab.active {
-    background: var(--editor-background);
+    background: var(--surface-workspace);
   }
 
   .tab-label {
@@ -109,14 +111,15 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.55rem 0.35rem 0.55rem 0.8rem;
-    color: var(--muted);
+    color: var(--text-secondary);
     background: transparent;
     border: 0;
     cursor: pointer;
+    transition: color 120ms ease;
   }
 
   .tab.active .tab-label {
-    color: var(--text);
+    color: var(--text-primary);
   }
 
   .name {
@@ -127,7 +130,7 @@
   }
 
   .dirty {
-    color: var(--accent);
+    color: var(--text-primary);
     font-size: 0.65rem;
   }
 
@@ -135,7 +138,7 @@
   .new-tab {
     flex: none;
     padding: 0 0.45rem;
-    color: var(--muted);
+    color: var(--text-muted);
     background: transparent;
     border: 0;
     cursor: pointer;
@@ -143,7 +146,8 @@
 
   .close:hover,
   .new-tab:hover {
-    color: var(--text);
+    color: var(--text-primary);
+    background: var(--state-hover);
   }
 
   .new-tab {

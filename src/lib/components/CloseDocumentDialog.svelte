@@ -77,15 +77,16 @@
   .close-dialog {
     width: min(28rem, calc(100vw - 2rem));
     padding: 1.25rem;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.65rem;
-    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 28%);
+    color: var(--text-primary);
+    background: var(--surface-floating);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-floating);
+    box-shadow: var(--shadow-floating);
+    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
   }
 
   .close-dialog::backdrop {
-    background: rgb(0 0 0 / 28%);
+    background: var(--scrim);
   }
 
   h2 {
@@ -95,7 +96,7 @@
 
   p {
     margin: 0 0 1rem;
-    color: var(--muted);
+    color: var(--text-secondary);
     line-height: 1.5;
   }
 
@@ -111,19 +112,24 @@
 
   .actions button {
     padding: 0.45rem 0.75rem;
-    color: var(--text);
+    color: var(--text-primary);
     background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 0.35rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
     cursor: pointer;
+    transition:
+      background 120ms ease,
+      border-color 120ms ease;
   }
 
   .actions button:hover:not(:disabled) {
-    background: var(--selection);
+    background: var(--state-hover);
+    border-color: var(--border-strong);
   }
 
   .actions .save {
-    color: var(--accent);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
   }
 
   .actions .discard {

@@ -104,8 +104,8 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    color: var(--text);
-    background: var(--surface);
+    color: var(--text-primary);
+    background: transparent;
     font-size: 0.85rem;
   }
 
@@ -114,25 +114,25 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.45rem 0.55rem;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
     font-weight: 650;
   }
 
   .recents-header button,
   .confirm button {
     padding: 0.2rem 0.35rem;
-    color: var(--muted);
+    color: var(--text-secondary);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-control);
     cursor: pointer;
   }
 
   .recents-header button:hover,
   .confirm button:hover {
-    color: var(--text);
-    background: var(--selection);
+    color: var(--text-primary);
+    background: var(--state-hover);
   }
 
   .recent-list {
@@ -156,7 +156,7 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 0.55rem;
-    color: var(--text);
+    color: var(--text-primary);
     background: transparent;
     border: 0;
     text-align: left;
@@ -164,13 +164,13 @@
   }
 
   .recent-item:hover {
-    background: var(--selection);
+    background: var(--state-hover);
   }
 
   .kind {
     width: 0.8rem;
     flex: none;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   .details {
@@ -186,14 +186,14 @@
   }
 
   .path {
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.72rem;
   }
 
   .remove {
     flex: none;
     padding: 0 0.45rem;
-    color: var(--muted);
+    color: var(--text-muted);
     background: transparent;
     border: 0;
     cursor: pointer;
@@ -207,11 +207,11 @@
   .confirm {
     margin: 0;
     padding: 0.7rem;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   .confirm {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .confirm p {

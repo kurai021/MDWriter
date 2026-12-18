@@ -95,19 +95,22 @@
     min-height: 0;
     display: grid;
     overflow: hidden;
+    background: transparent;
   }
 
   .split-pane {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
+    background: transparent;
   }
 
   .divider {
     position: relative;
     z-index: 1;
     width: 6px;
-    background: var(--border);
+    background: var(--border-subtle);
+    box-shadow: inset 1px 0 0 var(--glass-highlight);
     cursor: col-resize;
     outline: none;
     border: 0;
@@ -115,6 +118,6 @@
 
   .divider:hover,
   .divider:focus-visible {
-    background: var(--accent);
+    background: var(--border-strong);
   }
 </style>

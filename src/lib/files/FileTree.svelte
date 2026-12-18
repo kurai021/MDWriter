@@ -311,9 +311,9 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    color: var(--text);
-    background: var(--surface);
-    border-right: 1px solid var(--border);
+    color: var(--text-primary);
+    background: transparent;
+    border-right: 0;
     font-size: 0.85rem;
   }
 
@@ -326,25 +326,25 @@
   }
 
   .tree-header {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .tree-header button,
   .tree-actions button,
   .inline-buttons button {
     padding: 0.25rem 0.4rem;
-    color: var(--muted);
+    color: var(--text-secondary);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 0.3rem;
+    border-radius: var(--radius-control);
     cursor: pointer;
   }
 
   .tree-header button:hover,
   .tree-actions button:hover:not(:disabled),
   .inline-buttons button:hover {
-    color: var(--text);
-    background: var(--selection);
+    color: var(--text-primary);
+    background: var(--state-hover);
   }
 
   .root-button {
@@ -359,7 +359,7 @@
 
   .tree-actions {
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .tree-actions button:disabled {
@@ -383,7 +383,7 @@
     padding-top: 0.25rem;
     padding-right: 0.4rem;
     padding-bottom: 0.25rem;
-    color: var(--text);
+    color: var(--text-primary);
     background: transparent;
     border: 0;
     text-align: left;
@@ -392,13 +392,18 @@
 
   .tree-entry:hover,
   .tree-entry.selected {
-    background: var(--selection);
+    background: var(--state-hover);
+  }
+
+  .tree-entry.selected {
+    background: var(--state-active);
+    box-shadow: inset 2px 0 0 var(--text-primary);
   }
 
   .chevron {
     width: 0.8rem;
     flex: none;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   .entry-name {
@@ -410,9 +415,9 @@
   .inline-action {
     margin: 0.4rem;
     padding: 0.5rem;
-    background: var(--editor-background);
-    border: 1px solid var(--border);
-    border-radius: 0.35rem;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
   }
 
   .inline-action label {
@@ -423,10 +428,10 @@
   .inline-action input {
     width: 100%;
     padding: 0.3rem;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    color: var(--text-primary);
+    background: var(--surface-workspace);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
   }
 
   .inline-buttons {
@@ -438,7 +443,7 @@
   .inline-error,
   .empty {
     margin: 0.4rem;
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.8rem;
   }
 
