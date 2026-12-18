@@ -979,6 +979,8 @@
   }
 
   .topbar {
+    position: relative;
+    z-index: 20;
     display: flex;
     align-items: center;
     gap: 0.65rem;
