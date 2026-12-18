@@ -761,19 +761,19 @@ html[data-theme='light'] .editor-host::after {
 }
 
 /* CodeMirror and the rendered document must reveal the paper beneath them. */
-html[data-theme='light'] .editor-host :global(.cm-editor),
-html[data-theme='light'] .editor-host :global(.cm-gutters),
+html[data-theme='light'] .editor-host .cm-editor,
+html[data-theme='light'] .editor-host .cm-gutters,
 html[data-theme='light'] .preview-shell .preview {
   position: relative;
   z-index: 1;
   background: transparent;
 }
 
-html[data-theme='light'] .editor-host :global(.cm-editor) {
+html[data-theme='light'] .editor-host .cm-editor {
   color: var(--text-primary);
 }
 
-html[data-theme='light'] .editor-host :global(.cm-gutters) {
+html[data-theme='light'] .editor-host .cm-gutters {
   border-right-color: rgb(107 79 46 / 12%);
 }
 
@@ -786,35 +786,35 @@ html[data-theme='light'] .preview-shell .preview {
   color: var(--text-primary);
 }
 
-html[data-theme='light'] .preview-shell .preview :global(h1),
-html[data-theme='light'] .preview-shell .preview :global(h2),
-html[data-theme='light'] .preview-shell .preview :global(h3),
-html[data-theme='light'] .preview-shell .preview :global(h4),
-html[data-theme='light'] .preview-shell .preview :global(h5),
-html[data-theme='light'] .preview-shell .preview :global(h6) {
+html[data-theme='light'] .preview-shell .preview h1,
+html[data-theme='light'] .preview-shell .preview h2,
+html[data-theme='light'] .preview-shell .preview h3,
+html[data-theme='light'] .preview-shell .preview h4,
+html[data-theme='light'] .preview-shell .preview h5,
+html[data-theme='light'] .preview-shell .preview h6 {
   font-family: var(--font-reading);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: #342b20;
 }
 
-html[data-theme='light'] .preview-shell .preview :global(h1) {
+html[data-theme='light'] .preview-shell .preview h1 {
   padding-bottom: 0.45em;
   border-bottom: 1px solid rgb(119 88 52 / 18%);
 }
 
-html[data-theme='light'] .preview-shell .preview :global(blockquote) {
+html[data-theme='light'] .preview-shell .preview blockquote {
   border-left-color: rgb(142 94 57 / 38%);
   font-style: italic;
 }
 
-html[data-theme='light'] .preview-shell .preview :global(pre) {
+html[data-theme='light'] .preview-shell .preview pre {
   background: rgb(124 94 56 / 6%);
   border-color: rgb(113 86 53 / 13%);
   box-shadow: inset 0 1px 2px rgb(103 77 47 / 4%);
 }
 
-html[data-theme='light'] .preview-shell .preview :global(:not(pre) > code) {
+html[data-theme='light'] .preview-shell .preview :not(pre) > code {
   background: rgb(119 91 55 / 8%);
 }
 
