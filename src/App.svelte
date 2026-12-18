@@ -4,6 +4,7 @@
   import CloseDocumentDialog from './lib/components/CloseDocumentDialog.svelte';
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
+  import ThemeSelector from './lib/components/ThemeSelector.svelte';
   import {
     applyKeymapOverrides,
     attachKeymap,
@@ -173,16 +174,6 @@
 
   function toggleSyntaxColors(): void {
     void preferencesService.update({ syntaxColors: !prefs.syntaxColors });
-  }
-
-  function onThemeChange(event: Event): void {
-    const value =
-      event.currentTarget instanceof HTMLSelectElement
-        ? event.currentTarget.value
-        : 'system';
-    if (value === 'system' || value === 'light' || value === 'dark') {
-      setTheme(value);
-    }
   }
 
   function setWritingMode(mode: WritingMode): void {
@@ -737,17 +728,10 @@
           ? ' •'
           : ''}
       </span>
-      <select
-        class="theme-select"
-        aria-label="Theme"
-        title="Theme (Ctrl+Shift+L toggles light/dark)"
+      <ThemeSelector
         value={prefs.theme}
-        onchange={onThemeChange}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
+        onchange={setTheme}
+      />
       <button
         type="button"
         class="command-button"
@@ -1050,21 +1034,6 @@
   .action:disabled {
     cursor: default;
     opacity: 0.5;
-  }
-
-  .theme-select {
-    padding: 0.3rem 0.4rem;
-    color: var(--text-secondary);
-    background: transparent;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control);
-    cursor: pointer;
-  }
-
-  .theme-select:hover {
-    color: var(--text-primary);
-    background: var(--state-hover);
-    border-color: var(--border-strong);
   }
 
   kbd {

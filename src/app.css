@@ -681,82 +681,67 @@ html[data-theme='light'] .preview-shell::before {
   content: '';
 }
 
-/* Coffee rings: deliberately incomplete and offset, like a cup lifted from paper. */
+/* A cup ring, not a perfect stamp: offset pigment, a broken edge, tiny splashes.
+   It lives in the preview's outer margin and stays clear of the reading column. */
 html[data-theme='light'] .preview-shell::after {
   position: absolute;
   z-index: 0;
-  top: 0;
-  right: 0;
-  width: min(230px, 34%);
-  height: 190px;
+  top: 48%;
+  right: clamp(1.75rem, 4.8vw, 5rem);
+  width: 164px;
+  height: 134px;
   pointer-events: none;
+  transform: rotate(-17deg);
   background:
     radial-gradient(
-      ellipse 108px 69px at 96% 14%,
-      transparent 57%,
-      var(--paper-coffee) 59%,
-      rgb(125 83 43 / 7%) 61.5%,
-      transparent 67%
-    ),
-    radial-gradient(
-      ellipse 119px 77px at 94% 16%,
-      transparent 55%,
-      rgb(125 83 43 / 8%) 58%,
-      transparent 65%
-    ),
-    radial-gradient(
-      ellipse 148px 96px at 94% 15%,
-      var(--paper-coffee-soft) 0%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 7px 4px at 81% 36%,
-      rgb(125 83 43 / 9%),
+      ellipse 5px 3px at 18% 67%,
+      rgb(119 77 43 / 15%) 0,
       transparent 100%
     ),
     radial-gradient(
-      ellipse 5px 3px at 89% 43%,
-      rgb(125 83 43 / 7%),
+      ellipse 4px 3px at 25% 76%,
+      rgb(119 77 43 / 11%) 0,
       transparent 100%
-    );
-  opacity: 0.9;
-  content: '';
-}
-
-/* A second, smaller trace at the foot of the source page balances the composition. */
-html[data-theme='light'] .editor-host::after {
-  position: absolute;
-  z-index: 0;
-  bottom: 0;
-  left: 0;
-  width: min(180px, 28%);
-  height: 132px;
-  pointer-events: none;
-  background:
+    ),
     radial-gradient(
-      ellipse 79px 51px at 3% 96%,
-      transparent 58%,
-      rgb(125 83 43 / 10%) 60%,
-      rgb(125 83 43 / 5%) 62%,
+      ellipse 3px 2px at 78% 27%,
+      rgb(119 77 43 / 13%) 0,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 11px 5px at 83% 73%,
+      rgb(132 88 49 / 8%) 0,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 68px 48px at 51% 51%,
+      transparent 0 53%,
+      rgb(125 83 43 / 5%) 55%,
+      rgb(125 83 43 / 16%) 58%,
+      rgb(125 83 43 / 8%) 61%,
       transparent 68%
     ),
     radial-gradient(
-      ellipse 88px 58px at 4% 94%,
-      transparent 56%,
-      rgb(125 83 43 / 6%) 59%,
+      ellipse 62px 44px at 49% 49%,
+      transparent 0 55%,
+      rgb(125 83 43 / 7%) 57%,
+      rgb(125 83 43 / 12%) 59%,
       transparent 66%
     ),
     radial-gradient(
-      ellipse 105px 68px at 4% 94%,
-      rgb(143 106 63 / 3%),
-      transparent 75%
+      ellipse 73px 53px at 53% 54%,
+      transparent 0 61%,
+      rgb(125 83 43 / 5%) 64%,
+      transparent 72%
     ),
     radial-gradient(
-      ellipse 5px 3px at 14% 77%,
-      rgb(128 86 43 / 8%),
-      transparent 100%
+      ellipse 84px 61px at 51% 52%,
+      rgb(125 83 43 / 3.5%) 0,
+      transparent 78%
     );
-  opacity: 0.82;
+  opacity: 0.78;
+  filter: blur(0.35px);
+  mix-blend-mode: multiply;
   content: '';
 }
 
@@ -910,11 +895,9 @@ html[data-theme='light'] .preview-shell .preview th {
 
 @media (max-width: 720px) {
   html[data-theme='light'] .preview-shell::after {
-    opacity: 0.52;
-  }
-
-  html[data-theme='light'] .editor-host::after {
-    opacity: 0.48;
+    opacity: 0.38;
+    transform: scale(0.82) rotate(-17deg);
+    transform-origin: top right;
   }
 }
 
