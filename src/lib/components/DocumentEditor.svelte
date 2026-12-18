@@ -72,10 +72,24 @@
     transition: opacity 120ms ease;
   }
 
+  .editor-host :global(.cm-cursor) {
+    border-left-color: var(--text);
+  }
+
+  .editor-host :global(.cm-activeLine),
+  .editor-host :global(.cm-activeLineGutter) {
+    background: var(--active-line);
+  }
+
+  .editor-host :global(.cm-selectionBackground),
+  .editor-host :global(.cm-content ::selection) {
+    background: var(--selection);
+  }
+
   .editor-host :global(.cm-content) {
     max-width: 82ch;
     margin: 0 auto;
-    padding: 2rem 2rem 35vh;
+    padding: 2rem 2rem 50vh;
     caret-color: var(--accent);
   }
 

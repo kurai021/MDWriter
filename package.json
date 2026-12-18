@@ -28,6 +28,7 @@
     "@codemirror/search": "6.7.3",
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
+    "@lezer/highlight": "1.2.5",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-dialog": "2.9.0",
     "@tauri-apps/plugin-fs": "2.8.0",

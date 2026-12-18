@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import 'katex/dist/katex.min.css';
-  import 'highlight.js/styles/github.css';
+  import highlightLightUrl from 'highlight.js/styles/github.css?url';
+  import highlightDarkUrl from 'highlight.js/styles/github-dark.css?url';
   import type { Platform } from '../platform';
   import {
     renderMarkdown,
@@ -26,15 +27,33 @@
   let objectUrls: string[] = [];
 
   onMount(() => {
-    const query = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!query) return;
-
-    theme = query.matches ? 'dark' : 'light';
-    const listener = (event: MediaQueryListEvent) => {
-      theme = event.matches ? 'dark' : 'light';
+    const applyDocumentTheme = () => {
+      const applied = document.documentElement.dataset.theme;
+      theme =
+        applied === 'dark' || applied === 'light'
+          ? applied
+          : window.matchMedia?.('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
     };
-    query.addEventListener?.('change', listener);
-    return () => query.removeEventListener?.('change', listener);
+
+    applyDocumentTheme();
+    const observer =
+      typeof MutationObserver === 'function'
+        ? new MutationObserver(applyDocumentTheme)
+        : null;
+    observer?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
+    const query = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const listener = () => applyDocumentTheme();
+    query?.addEventListener?.('change', listener);
+    return () => {
+      observer?.disconnect();
+      query?.removeEventListener?.('change', listener);
+    };
   });
 
   $effect(() => {
@@ -116,6 +135,13 @@
     }
   }
 </script>
+
+<svelte:head>
+  <link
+    rel="stylesheet"
+    href={theme === 'dark' ? highlightDarkUrl : highlightLightUrl}
+  />
+</svelte:head>
 
 <div class="preview-shell">
   {#if rendering}

@@ -5,6 +5,7 @@ import { EditorState, type Extension } from '@codemirror/state';
 import { EditorView, highlightActiveLine, keymap } from '@codemirror/view';
 import type { LineEnding } from '../platform';
 import { markdownKeymap } from './markdownCommands';
+import { editorTheme } from './editorTheme';
 import {
   focusModeCompartment,
   focusModeExtension,
@@ -26,6 +27,7 @@ export function createDocumentEditorState(
   const extensions: Extension[] = [
     history(),
     markdown({ base: markdownLanguage, codeLanguages: languages }),
+    editorTheme,
     highlightActiveLine(),
     keymap.of([...markdownKeymap, ...historyKeymap]),
     EditorView.lineWrapping,
