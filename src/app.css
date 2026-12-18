@@ -1,14 +1,25 @@
 :root,
 html[data-theme='light'] {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
   color: var(--text-primary);
   background: var(--canvas);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --font-ui:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
   --font-editor: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
   --radius-control: 6px;
   --radius-code: 8px;
   --radius-floating: 14px;
@@ -43,9 +54,18 @@ html[data-theme='light'] {
   --active-line: rgb(33 34 31 / 3.5%);
   --error: #a44338;
 
-  --shadow-chrome: inset 0 1px 0 rgb(255 255 255 / 82%), inset 0 -1px 0 rgb(31 32 29 / 4%), 0 10px 28px rgb(44 42 36 / 6%);
-  --shadow-floating: 0 24px 64px rgb(44 42 36 / 18%), inset 0 1px 0 rgb(255 255 255 / 94%), inset 1px 0 0 rgb(255 255 255 / 42%);
-  --shadow-palette: 0 32px 88px rgb(44 42 36 / 22%), inset 0 1px 0 rgb(255 255 255 / 96%), inset 1px 0 0 rgb(255 255 255 / 48%);
+  --shadow-chrome:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    inset 0 -1px 0 rgb(31 32 29 / 4%),
+    0 10px 28px rgb(44 42 36 / 6%);
+  --shadow-floating:
+    0 24px 64px rgb(44 42 36 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 94%),
+    inset 1px 0 0 rgb(255 255 255 / 42%);
+  --shadow-palette:
+    0 32px 88px rgb(44 42 36 / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 96%),
+    inset 1px 0 0 rgb(255 255 255 / 48%);
   --scrim: rgb(27 27 25 / 16%);
   --focus-ring: rgb(31 32 29 / 48%);
 
@@ -64,24 +84,72 @@ html[data-theme='light'] {
   --syntax-string: #555750;
 }
 
-* { box-sizing: border-box; }
-html, body, #app { min-width: 320px; min-height: 100%; margin: 0; }
-html { background: var(--canvas); }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--canvas);
+}
 
 body {
   background:
-    radial-gradient(ellipse 72rem 44rem at 12% -14%, var(--ambient-highlight), transparent 72%),
-    radial-gradient(ellipse 58rem 48rem at 94% 112%, var(--ambient-shadow), transparent 72%),
-    radial-gradient(ellipse 46rem 34rem at 56% 34%, var(--ambient-midlight), transparent 78%),
+    radial-gradient(
+      ellipse 72rem 44rem at 12% -14%,
+      var(--ambient-highlight),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 58rem 48rem at 94% 112%,
+      var(--ambient-shadow),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46rem 34rem at 56% 34%,
+      var(--ambient-midlight),
+      transparent 78%
+    ),
     var(--canvas);
 }
 
-button, input, textarea, select { font: inherit; }
-:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-::selection { background: var(--selection); }
-* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
   background-clip: content-box;
@@ -90,7 +158,9 @@ button, input, textarea, select { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
@@ -103,10 +173,12 @@ button, input, textarea, select { font: inherit; }
     color: var(--text-primary);
     background: var(--canvas);
     color-scheme: dark;
+
     --canvas: #0e0f11;
     --ambient-highlight: rgb(255 255 255 / 11%);
     --ambient-shadow: rgb(255 255 255 / 3.5%);
     --ambient-midlight: rgb(255 255 255 / 4.5%);
+
     --surface-workspace: rgb(20 21 22 / 98.5%);
     --surface-preview: rgb(23 24 25 / 98.5%);
     --surface-chrome-fallback: rgb(25 26 28 / 86%);
@@ -114,11 +186,13 @@ button, input, textarea, select { font: inherit; }
     --surface-chrome: rgb(25 26 28 / 68%);
     --surface-floating: rgb(29 30 32 / 77%);
     --surface-inset: rgb(255 255 255 / 4.5%);
+
     --border-subtle: rgb(255 255 255 / 8%);
     --border-strong: rgb(255 255 255 / 14%);
     --glass-highlight: rgb(255 255 255 / 15%);
     --glass-edge: rgb(255 255 255 / 24%);
     --glass-sheen: rgb(255 255 255 / 7%);
+
     --text-primary: #e8e9e6;
     --text-secondary: #a6a8a3;
     --text-muted: #848782;
@@ -127,17 +201,29 @@ button, input, textarea, select { font: inherit; }
     --selection: rgb(255 255 255 / 10%);
     --active-line: rgb(255 255 255 / 3.5%);
     --error: #e2a39b;
-    --shadow-chrome: inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 -1px 0 rgb(0 0 0 / 14%), 0 10px 30px rgb(0 0 0 / 20%);
-    --shadow-floating: 0 26px 78px rgb(0 0 0 / 54%), inset 0 1px 0 rgb(255 255 255 / 16%), inset 1px 0 0 rgb(255 255 255 / 5%);
-    --shadow-palette: 0 34px 100px rgb(0 0 0 / 66%), inset 0 1px 0 rgb(255 255 255 / 18%), inset 1px 0 0 rgb(255 255 255 / 6%);
+
+    --shadow-chrome:
+      inset 0 1px 0 rgb(255 255 255 / 9%),
+      inset 0 -1px 0 rgb(0 0 0 / 14%),
+      0 10px 30px rgb(0 0 0 / 20%);
+    --shadow-floating:
+      0 26px 78px rgb(0 0 0 / 54%),
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      inset 1px 0 0 rgb(255 255 255 / 5%);
+    --shadow-palette:
+      0 34px 100px rgb(0 0 0 / 66%),
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      inset 1px 0 0 rgb(255 255 255 / 6%);
     --scrim: rgb(0 0 0 / 24%);
     --focus-ring: rgb(255 255 255 / 45%);
+
     --text: var(--text-primary);
     --muted: var(--text-secondary);
     --accent: var(--text-primary);
     --surface: var(--surface-workspace);
     --editor-background: var(--surface-workspace);
     --border: var(--border-subtle);
+
     --syntax-heading: #e8e9e6;
     --syntax-link: #c4c6c1;
     --syntax-code: #c4c6c1;
@@ -151,10 +237,12 @@ html[data-theme='dark'] {
   color: var(--text-primary);
   background: var(--canvas);
   color-scheme: dark;
+
   --canvas: #0e0f11;
   --ambient-highlight: rgb(255 255 255 / 11%);
   --ambient-shadow: rgb(255 255 255 / 3.5%);
   --ambient-midlight: rgb(255 255 255 / 4.5%);
+
   --surface-workspace: rgb(20 21 22 / 98.5%);
   --surface-preview: rgb(23 24 25 / 98.5%);
   --surface-chrome-fallback: rgb(25 26 28 / 86%);
@@ -162,11 +250,13 @@ html[data-theme='dark'] {
   --surface-chrome: rgb(25 26 28 / 68%);
   --surface-floating: rgb(29 30 32 / 77%);
   --surface-inset: rgb(255 255 255 / 4.5%);
+
   --border-subtle: rgb(255 255 255 / 8%);
   --border-strong: rgb(255 255 255 / 14%);
   --glass-highlight: rgb(255 255 255 / 15%);
   --glass-edge: rgb(255 255 255 / 24%);
   --glass-sheen: rgb(255 255 255 / 7%);
+
   --text-primary: #e8e9e6;
   --text-secondary: #a6a8a3;
   --text-muted: #848782;
@@ -175,17 +265,29 @@ html[data-theme='dark'] {
   --selection: rgb(255 255 255 / 10%);
   --active-line: rgb(255 255 255 / 3.5%);
   --error: #e2a39b;
-  --shadow-chrome: inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 -1px 0 rgb(0 0 0 / 14%), 0 10px 30px rgb(0 0 0 / 20%);
-  --shadow-floating: 0 26px 78px rgb(0 0 0 / 54%), inset 0 1px 0 rgb(255 255 255 / 16%), inset 1px 0 0 rgb(255 255 255 / 5%);
-  --shadow-palette: 0 34px 100px rgb(0 0 0 / 66%), inset 0 1px 0 rgb(255 255 255 / 18%), inset 1px 0 0 rgb(255 255 255 / 6%);
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    inset 0 -1px 0 rgb(0 0 0 / 14%),
+    0 10px 30px rgb(0 0 0 / 20%);
+  --shadow-floating:
+    0 26px 78px rgb(0 0 0 / 54%),
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    inset 1px 0 0 rgb(255 255 255 / 5%);
+  --shadow-palette:
+    0 34px 100px rgb(0 0 0 / 66%),
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    inset 1px 0 0 rgb(255 255 255 / 6%);
   --scrim: rgb(0 0 0 / 24%);
   --focus-ring: rgb(255 255 255 / 45%);
+
   --text: var(--text-primary);
   --muted: var(--text-secondary);
   --accent: var(--text-primary);
   --surface: var(--surface-workspace);
   --editor-background: var(--surface-workspace);
   --border: var(--border-subtle);
+
   --syntax-heading: #e8e9e6;
   --syntax-link: #c4c6c1;
   --syntax-code: #c4c6c1;
@@ -194,8 +296,12 @@ html[data-theme='dark'] {
   --syntax-string: #a6a8a3;
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root, html[data-theme='light'], html[data-theme='dark'] {
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root,
+  html[data-theme='light'],
+  html[data-theme='dark'] {
     --surface-chrome: var(--surface-chrome-fallback);
     --surface-floating: var(--surface-floating-fallback);
   }
@@ -213,17 +319,34 @@ html[data-theme='dark'] {
 }
 
 @media print {
-  .topbar, .file-error, .sidebar, .statusbar, .tabbar,
-  .split-view > .split-pane:first-child, .split-view > .divider {
+  .topbar,
+  .file-error,
+  .sidebar,
+  .statusbar,
+  .tabbar,
+  .split-view > .split-pane:first-child,
+  .split-view > .divider {
     display: none !important;
   }
-  .app-frame, .workspace, .editor-column, .editor-pane, .split-view {
+
+  .app-frame,
+  .workspace,
+  .editor-column,
+  .editor-pane,
+  .split-view {
     display: block !important;
     height: auto !important;
     overflow: visible !important;
   }
-  .split-view { grid-template-columns: minmax(0, 1fr) !important; }
-  .split-pane { overflow: visible !important; }
+
+  .split-view {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .split-pane {
+    overflow: visible !important;
+  }
+
   .preview {
     max-width: none !important;
     height: auto !important;
