@@ -32,8 +32,8 @@ html[data-theme='light'] {
   --ambient-highlight: rgb(255 255 255 / 58%);
   --ambient-shadow: rgb(70 66 58 / 4.5%);
 
-  --surface-workspace: rgb(250 249 246 / 98.5%);
-  --surface-preview: rgb(248 246 241 / 98.5%);
+  --surface-workspace: rgb(250 249 246 / 86%);
+  --surface-preview: rgb(248 246 241 / 83%);
   --surface-chrome-fallback: rgb(248 247 243 / 94%);
   --surface-floating-fallback: rgb(253 252 249 / 96%);
   --surface-chrome: rgb(248 247 243 / 34%);
@@ -121,6 +121,74 @@ body {
       transparent 70%
     ),
     var(--canvas);
+}
+
+html[data-theme='light'] body {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(
+      ellipse 82rem 58rem at 24% 12%,
+      rgb(255 251 238 / 28%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 56rem 44rem at 92% 92%,
+      rgb(151 117 75 / 3.5%),
+      transparent 76%
+    ),
+    var(--canvas);
+  background-attachment: fixed;
+}
+
+/* A washi-like fiber field. Kept behind the application chrome and workspaces. */
+html[data-theme='light'] body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68 .11' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.28'/%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  content: '';
+}
+
+/* Very faint coffee rings at the paper's edges, never under the text column. */
+html[data-theme='light'] body::after {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 176px 118px at 100% 0%,
+      transparent 57%,
+      rgb(126 91 52 / 5.5%) 59%,
+      rgb(126 91 52 / 2.2%) 62%,
+      transparent 67%
+    ),
+    radial-gradient(
+      ellipse 94px 62px at 98% 2%,
+      rgb(126 91 52 / 2.2%) 0%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 138px 94px at 0% 100%,
+      transparent 57%,
+      rgb(126 91 52 / 4.2%) 59%,
+      rgb(126 91 52 / 1.8%) 62%,
+      transparent 68%
+    );
+  opacity: 0.8;
+  content: '';
+}
+
+/* Light-only translucent paper surfaces; dark mode keeps its existing graphite. */
+html[data-theme='light'] .editor-host .cm-editor,
+html[data-theme='light'] .preview-shell {
+  -webkit-backdrop-filter: blur(1.4px) saturate(104%);
+  backdrop-filter: blur(1.4px) saturate(104%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 46%);
 }
 
 button,
