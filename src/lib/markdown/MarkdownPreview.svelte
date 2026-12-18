@@ -144,6 +144,10 @@
 </script>
 
 <div class="preview-shell">
+  <div class="paper-coffee-stain" aria-hidden="true">
+    <span class="paper-coffee-stain__ring"></span>
+    <span class="paper-coffee-stain__splash"></span>
+  </div>
   {#if rendering}
     <span class="render-status" aria-live="polite">Rendering…</span>
   {/if}
