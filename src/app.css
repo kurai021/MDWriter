@@ -681,75 +681,49 @@ html[data-theme='light'] .preview-shell::before {
   content: '';
 }
 
-/* Coffee stain inspired by Alvaro Montoro's broken-ring + splash technique. */
-html[data-theme='light'] .paper-coffee-stain {
+html[data-theme='light'] .decoration {
   position: absolute;
-  z-index: 0;
-  top: 43%;
-  right: clamp(2.25rem, 5vw, 5rem);
-  width: 196px;
-  height: 148px;
-  pointer-events: none;
-  opacity: 0.34;
-  background: transparent;
-  mix-blend-mode: multiply;
-  -webkit-mask:
-    radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%),
-    radial-gradient(#0004, #0000) 10% 25% / 17% 21%,
-    radial-gradient(#0006, #0000) 30% 30% / 20% 20%,
-    radial-gradient(#000c, #0000),
-    radial-gradient(farthest-side, #0000 80%, #000);
-  -webkit-mask-repeat: no-repeat;
-  mask:
-    radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%),
-    radial-gradient(#0004, #0000) 10% 25% / 17% 21%,
-    radial-gradient(#0006, #0000) 30% 30% / 20% 20%,
-    radial-gradient(#000c, #0000),
-    radial-gradient(farthest-side, #0000 80%, #000);
-  mask-repeat: no-repeat;
+  width: 400px;
+  top: 4%;
+  left: 55%;
+}
+
+html[data-theme='light'] .stain {
+  position: relative;
+  opacity: 0.35;
+  filter: sepia(200%) brightness(360%) contrast(130%) hue-rotate(-15deg) grayscale(20%);
+  background: #eee;
+  mix-blend-mode: darken;
+  -webkit-mask: radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%), radial-gradient(#0004, #0000) 10% 25% / 17% 21%, radial-gradient(#0006, #0000) 30% 30% / 20% 20%, radial-gradient(#000c, #0000), radial-gradient(farthest-side, #0000 80%, #000);
+}
+
+
+/* Coffee stain inspired by Alvaro Montoro's broken-ring + splash technique. */
+html[data-theme='light'] .stain .paper-coffee-stain {
+  top: 15px;
+  left: 40%;
+  transform: translate(-50%, -5%);
+  position: relative;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 20%, #00f 10%, #0000 0), radial-gradient(circle at 81% 40%, #00f 6%, #0000 0), radial-gradient(circle at 20% 20%, #00f 6%, #0000 0), #fff;
+  box-shadow: inset 5vmin -0.75vmin 0 -2.75vmin #006, inset -1vmin -1vmin blue, inset -1.5vmin 2.5vmin blue, 1vmin 2vmin blue, -1vmin 2vmin 0 -1vmin blue, 0 0 0 16vmin #fff;
+  filter: blur(1.5vmin) contrast(500);
 }
 
 /* Several offset shadows form a broken crescent, not a mathematically clean ring. */
-html[data-theme='light'] .paper-coffee-stain__ring {
-  position: absolute;
-  top: 50%;
-  left: 49%;
-  width: 77%;
-  height: 78%;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  border-radius: 48% 52% 46% 54% / 51% 45% 55% 49%;
-  background:
-    radial-gradient(ellipse 5px 4px at 72% 19%, rgb(91 54 34 / 52%), transparent 100%),
-    radial-gradient(ellipse 4px 3px at 81% 42%, rgb(91 54 34 / 38%), transparent 100%),
-    radial-gradient(ellipse 5px 3px at 22% 27%, rgb(91 54 34 / 32%), transparent 100%),
-    radial-gradient(ellipse 4px 3px at 35% 83%, rgb(91 54 34 / 25%), transparent 100%);
-  box-shadow:
-    inset 13px -4px 0 -10px rgb(91 54 34 / 74%),
-    inset -8px -10px 3px -7px rgb(105 68 45 / 67%),
-    inset -13px 17px 0 -10px rgb(91 54 34 / 56%),
-    8px 12px 3px -9px rgb(91 54 34 / 76%),
-    -10px 15px 1px -9px rgb(105 68 45 / 62%),
-    3px -12px 2px -10px rgb(105 68 45 / 40%);
-  filter: blur(5px) contrast(24);
-}
-
-/* A small broken splash touches the ring, with a few uneven droplets. */
-html[data-theme='light'] .paper-coffee-stain__splash {
-  position: absolute;
-  top: 7%;
+html[data-theme='light'] .stain .paper-coffee-splash {
+  bottom: 300px;
   left: 68%;
-  width: 37px;
-  height: 37px;
+  position: relative;
+  width: 12vmin;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(#00f 0 3%, #0000 0 11%), repeating-conic-gradient(#0000 0 5%, #00f 0 7%) 50% / 60% 60%, repeating-conic-gradient(#0000 0 7%, #00f 0 9%) 50% / 70% 70%, repeating-conic-gradient(#0000 0 11%, #00f 0 13%) 50% / 80% 80%, radial-gradient(#00f 22%, #0000 0), #fff;
+  filter: blur(0.78vmin) contrast(50) drop-shadow(0 0 0.75vmin #f008);
+  box-shadow: 0 0 0 6vmin #fff;
+  mix-blend-mode: darken;
   border-radius: 50%;
-  background:
-    repeating-conic-gradient(rgb(91 54 34 / 70%) 0 3%, transparent 0 11%),
-    repeating-conic-gradient(transparent 0 5%, rgb(91 54 34 / 62%) 0 7%) 50% / 60% 60%,
-    repeating-conic-gradient(transparent 0 7%, rgb(91 54 34 / 55%) 0 9%) 50% / 70% 70%,
-    repeating-conic-gradient(transparent 0 11%, rgb(91 54 34 / 52%) 0 13%) 50% / 80% 80%,
-    radial-gradient(rgb(91 54 34 / 72%) 22%, transparent 0);
-  background-repeat: no-repeat;
-  filter: blur(3px) contrast(26);
-  mix-blend-mode: multiply;
 }
 
 /* CodeMirror and the rendered document must reveal the paper beneath them. */
