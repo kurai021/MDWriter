@@ -681,66 +681,49 @@ html[data-theme='light'] .preview-shell::before {
   content: '';
 }
 
-/* A cup ring, not a perfect stamp: offset pigment, a broken edge, tiny splashes.
-   It lives in the preview's outer margin and stays clear of the reading column. */
+/* Coffee cup trace: pigment gathers unevenly around an elliptical contact ring. */
 html[data-theme='light'] .preview-shell::after {
   position: absolute;
   z-index: 0;
   top: 48%;
-  right: clamp(1.75rem, 4.8vw, 5rem);
-  width: 164px;
-  height: 134px;
+  right: clamp(2rem, 5vw, 5rem);
+  width: 224px;
+  height: 178px;
   pointer-events: none;
-  transform: rotate(-17deg);
-  background:
-    radial-gradient(
-      ellipse 5px 3px at 18% 67%,
-      rgb(119 77 43 / 15%) 0,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 4px 3px at 25% 76%,
-      rgb(119 77 43 / 11%) 0,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 3px 2px at 78% 27%,
-      rgb(119 77 43 / 13%) 0,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 11px 5px at 83% 73%,
-      rgb(132 88 49 / 8%) 0,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 68px 48px at 51% 51%,
-      transparent 0 53%,
-      rgb(125 83 43 / 5%) 55%,
-      rgb(125 83 43 / 16%) 58%,
-      rgb(125 83 43 / 8%) 61%,
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 62px 44px at 49% 49%,
-      transparent 0 55%,
-      rgb(125 83 43 / 7%) 57%,
-      rgb(125 83 43 / 12%) 59%,
-      transparent 66%
-    ),
-    radial-gradient(
-      ellipse 73px 53px at 53% 54%,
-      transparent 0 61%,
-      rgb(125 83 43 / 5%) 64%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 84px 61px at 51% 52%,
-      rgb(125 83 43 / 3.5%) 0,
-      transparent 78%
-    );
+  transform: rotate(-13deg);
+  background: conic-gradient(
+    from -24deg at 50% 50%,
+    transparent 0 7%,
+    rgb(99 65 43 / 6%) 8%,
+    rgb(99 65 43 / 20%) 10% 12%,
+    rgb(99 65 43 / 9%) 14%,
+    transparent 17% 27%,
+    rgb(99 65 43 / 6%) 28%,
+    rgb(99 65 43 / 16%) 30% 34%,
+    rgb(99 65 43 / 8%) 36%,
+    transparent 40% 61%,
+    rgb(99 65 43 / 7%) 63%,
+    rgb(99 65 43 / 23%) 66% 69%,
+    rgb(99 65 43 / 10%) 72%,
+    transparent 76% 87%,
+    rgb(99 65 43 / 6%) 89%,
+    rgb(99 65 43 / 17%) 92% 94%,
+    transparent 97% 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 51% 44% at 49% 51%,
+    transparent 0 54%,
+    #000 58% 67%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 51% 44% at 49% 51%,
+    transparent 0 54%,
+    #000 58% 67%,
+    transparent 72%
+  );
+  filter: blur(0.65px);
   opacity: 0.78;
-  filter: blur(0.35px);
   mix-blend-mode: multiply;
   content: '';
 }
