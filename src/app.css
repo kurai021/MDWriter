@@ -23,32 +23,28 @@ html[data-theme='light'] {
   --radius-control: 6px;
   --radius-code: 8px;
   --radius-floating: 14px;
-  --blur-chrome: 30px;
-  --blur-floating: 40px;
-  --glass-grain-opacity: 0.12;
-  --glass-reflection: rgb(255 255 255 / 58%);
-  --glass-top-light: rgb(255 255 255 / 34%);
-  --glass-bottom-shade: rgb(35 34 30 / 8%);
-  --glass-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.52'/%3E%3C/svg%3E");
+  --blur-chrome: 22px;
+  --blur-floating: 28px;
+  --glass-top-light: rgb(255 255 255 / 48%);
+  --glass-bottom-shade: rgb(35 34 30 / 3%);
 
   --canvas: #e7e5e0;
-  --ambient-highlight: rgb(255 255 255 / 82%);
-  --ambient-shadow: rgb(57 53 46 / 7%);
-  --ambient-midlight: rgb(255 255 255 / 34%);
+  --ambient-highlight: rgb(255 255 255 / 58%);
+  --ambient-shadow: rgb(70 66 58 / 4.5%);
 
   --surface-workspace: rgb(250 249 246 / 98.5%);
   --surface-preview: rgb(248 246 241 / 98.5%);
-  --surface-chrome-fallback: rgb(248 247 243 / 86%);
-  --surface-floating-fallback: rgb(253 252 249 / 90%);
-  --surface-chrome: rgb(248 247 243 / 56%);
-  --surface-floating: rgb(253 252 249 / 68%);
+  --surface-chrome-fallback: rgb(248 247 243 / 94%);
+  --surface-floating-fallback: rgb(253 252 249 / 96%);
+  --surface-chrome: rgb(248 247 243 / 34%);
+  --surface-floating: rgb(253 252 249 / 48%);
+  --surface-tab-active: rgb(250 249 246 / 62%);
   --surface-inset: rgb(33 34 31 / 4.5%);
 
   --border-subtle: rgb(31 32 29 / 10%);
   --border-strong: rgb(31 32 29 / 17%);
-  --glass-highlight: rgb(255 255 255 / 92%);
-  --glass-edge: rgb(255 255 255 / 74%);
-  --glass-sheen: rgb(255 255 255 / 38%);
+  --glass-highlight: rgb(255 255 255 / 72%);
+  --glass-edge: rgb(255 255 255 / 34%);
 
   --text-primary: #242522;
   --text-secondary: #5b5d58;
@@ -60,18 +56,15 @@ html[data-theme='light'] {
   --error: #a44338;
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(255 255 255 / 82%),
-    inset 0 -1px 0 rgb(31 32 29 / 4%),
-    0 10px 28px rgb(44 42 36 / 6%);
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 5px 18px rgb(44 42 36 / 4%);
   --shadow-floating:
-    0 24px 64px rgb(44 42 36 / 18%),
-    inset 0 1px 0 rgb(255 255 255 / 94%),
-    inset 1px 0 0 rgb(255 255 255 / 42%);
+    0 16px 44px rgb(44 42 36 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 76%);
   --shadow-palette:
-    0 32px 88px rgb(44 42 36 / 22%),
-    inset 0 1px 0 rgb(255 255 255 / 96%),
-    inset 1px 0 0 rgb(255 255 255 / 48%);
-  --scrim: rgb(27 27 25 / 11%);
+    0 22px 58px rgb(44 42 36 / 15%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
+  --scrim: rgb(27 27 25 / 8%);
   --focus-ring: rgb(31 32 29 / 48%);
 
   --text: var(--text-primary);
@@ -111,32 +104,18 @@ html {
 }
 
 body {
-  position: relative;
-  background: var(--canvas);
-}
-
-body::before,
-body::after {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-}
-
-body::before {
   background:
-    linear-gradient(116deg, transparent 0 30%, var(--ambient-midlight) 43%, transparent 61%),
-    radial-gradient(ellipse 58rem 22rem at 16% -8%, var(--ambient-highlight), transparent 74%),
-    radial-gradient(ellipse 54rem 26rem at 100% 108%, var(--ambient-shadow), transparent 76%),
+    radial-gradient(
+      1200px 720px at 16% -12%,
+      var(--ambient-highlight),
+      transparent 68%
+    ),
+    radial-gradient(
+      1000px 760px at 94% 112%,
+      var(--ambient-shadow),
+      transparent 70%
+    ),
     var(--canvas);
-}
-
-body::after {
-  background-image: var(--glass-grain-image);
-  background-size: 220px 220px;
-  opacity: 0.035;
-  mix-blend-mode: soft-light;
 }
 
 button,
@@ -193,28 +172,25 @@ select {
     background: var(--canvas);
     color-scheme: dark;
 
-    --canvas: #0e0f11;
-    --ambient-highlight: rgb(255 255 255 / 11%);
-    --ambient-shadow: rgb(255 255 255 / 3.5%);
-    --ambient-midlight: rgb(255 255 255 / 8%);
-    --glass-grain-opacity: 0.15;
-    --glass-reflection: rgb(255 255 255 / 24%);
-    --glass-top-light: rgb(255 255 255 / 17%);
-    --glass-bottom-shade: rgb(0 0 0 / 16%);
+    --canvas: #0e0f10;
+    --ambient-highlight: rgb(255 255 255 / 3.5%);
+    --ambient-shadow: rgb(0 0 0 / 20%);
+    --glass-top-light: rgb(255 255 255 / 12%);
+    --glass-bottom-shade: rgb(0 0 0 / 5%);
 
     --surface-workspace: rgb(20 21 22 / 98.5%);
     --surface-preview: rgb(23 24 25 / 98.5%);
-    --surface-chrome-fallback: rgb(25 26 28 / 86%);
-    --surface-floating-fallback: rgb(29 30 32 / 90%);
-    --surface-chrome: rgb(25 26 28 / 54%);
-    --surface-floating: rgb(29 30 32 / 62%);
+    --surface-chrome-fallback: rgb(25 26 27 / 94%);
+    --surface-floating-fallback: rgb(29 30 31 / 96%);
+    --surface-chrome: rgb(25 26 27 / 32%);
+    --surface-floating: rgb(29 30 31 / 44%);
+    --surface-tab-active: rgb(255 255 255 / 7%);
     --surface-inset: rgb(255 255 255 / 4.5%);
 
     --border-subtle: rgb(255 255 255 / 8%);
     --border-strong: rgb(255 255 255 / 14%);
-    --glass-highlight: rgb(255 255 255 / 15%);
-    --glass-edge: rgb(255 255 255 / 24%);
-    --glass-sheen: rgb(255 255 255 / 7%);
+    --glass-highlight: rgb(255 255 255 / 18%);
+    --glass-edge: rgb(255 255 255 / 22%);
 
     --text-primary: #e8e9e6;
     --text-secondary: #a6a8a3;
@@ -226,18 +202,15 @@ select {
     --error: #e2a39b;
 
     --shadow-chrome:
-      inset 0 1px 0 rgb(255 255 255 / 9%),
-      inset 0 -1px 0 rgb(0 0 0 / 14%),
-      0 10px 30px rgb(0 0 0 / 20%);
+      inset 0 1px 0 rgb(255 255 255 / 12%),
+      0 5px 18px rgb(0 0 0 / 14%);
     --shadow-floating:
-      0 26px 78px rgb(0 0 0 / 54%),
-      inset 0 1px 0 rgb(255 255 255 / 16%),
-      inset 1px 0 0 rgb(255 255 255 / 5%);
+      0 18px 48px rgb(0 0 0 / 32%),
+      inset 0 1px 0 rgb(255 255 255 / 18%);
     --shadow-palette:
-      0 34px 100px rgb(0 0 0 / 66%),
-      inset 0 1px 0 rgb(255 255 255 / 18%),
-      inset 1px 0 0 rgb(255 255 255 / 6%);
-    --scrim: rgb(0 0 0 / 15%);
+      0 24px 60px rgb(0 0 0 / 38%),
+      inset 0 1px 0 rgb(255 255 255 / 20%);
+    --scrim: rgb(0 0 0 / 10%);
     --focus-ring: rgb(255 255 255 / 45%);
 
     --text: var(--text-primary);
@@ -261,28 +234,25 @@ html[data-theme='dark'] {
   background: var(--canvas);
   color-scheme: dark;
 
-  --canvas: #0e0f11;
-  --ambient-highlight: rgb(255 255 255 / 11%);
-  --ambient-shadow: rgb(255 255 255 / 3.5%);
-  --ambient-midlight: rgb(255 255 255 / 8%);
-  --glass-grain-opacity: 0.15;
-  --glass-reflection: rgb(255 255 255 / 24%);
-  --glass-top-light: rgb(255 255 255 / 17%);
-  --glass-bottom-shade: rgb(0 0 0 / 16%);
+  --canvas: #0e0f10;
+  --ambient-highlight: rgb(255 255 255 / 3.5%);
+  --ambient-shadow: rgb(0 0 0 / 20%);
+  --glass-top-light: rgb(255 255 255 / 12%);
+  --glass-bottom-shade: rgb(0 0 0 / 5%);
 
   --surface-workspace: rgb(20 21 22 / 98.5%);
   --surface-preview: rgb(23 24 25 / 98.5%);
-  --surface-chrome-fallback: rgb(25 26 28 / 86%);
-  --surface-floating-fallback: rgb(29 30 32 / 90%);
-  --surface-chrome: rgb(25 26 28 / 54%);
-  --surface-floating: rgb(29 30 32 / 62%);
+  --surface-chrome-fallback: rgb(25 26 27 / 94%);
+  --surface-floating-fallback: rgb(29 30 31 / 96%);
+  --surface-chrome: rgb(25 26 27 / 32%);
+  --surface-floating: rgb(29 30 31 / 44%);
+  --surface-tab-active: rgb(255 255 255 / 7%);
   --surface-inset: rgb(255 255 255 / 4.5%);
 
   --border-subtle: rgb(255 255 255 / 8%);
   --border-strong: rgb(255 255 255 / 14%);
-  --glass-highlight: rgb(255 255 255 / 15%);
-  --glass-edge: rgb(255 255 255 / 24%);
-  --glass-sheen: rgb(255 255 255 / 7%);
+  --glass-highlight: rgb(255 255 255 / 18%);
+  --glass-edge: rgb(255 255 255 / 22%);
 
   --text-primary: #e8e9e6;
   --text-secondary: #a6a8a3;
@@ -294,18 +264,15 @@ html[data-theme='dark'] {
   --error: #e2a39b;
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(255 255 255 / 9%),
-    inset 0 -1px 0 rgb(0 0 0 / 14%),
-    0 10px 30px rgb(0 0 0 / 20%);
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 5px 18px rgb(0 0 0 / 14%);
   --shadow-floating:
-    0 26px 78px rgb(0 0 0 / 54%),
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 1px 0 0 rgb(255 255 255 / 5%);
+    0 18px 48px rgb(0 0 0 / 32%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
   --shadow-palette:
-    0 34px 100px rgb(0 0 0 / 66%),
-    inset 0 1px 0 rgb(255 255 255 / 18%),
-    inset 1px 0 0 rgb(255 255 255 / 6%);
-  --scrim: rgb(0 0 0 / 15%);
+    0 24px 60px rgb(0 0 0 / 38%),
+    inset 0 1px 0 rgb(255 255 255 / 20%);
+  --scrim: rgb(0 0 0 / 10%);
   --focus-ring: rgb(255 255 255 / 45%);
 
   --text: var(--text-primary);
@@ -334,7 +301,7 @@ html[data-theme='dark'] {
   }
 }
 
-/* Glass material: directional specular reflection plus fine etched grain. */
+/* Restrained glass finish: a fine illuminated rim, not a painted overlay. */
 :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error) {
   position: relative;
   isolation: isolate;
@@ -346,34 +313,21 @@ html[data-theme='dark'] {
 }
 
 :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog)::before,
-:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog)::after {
+  .command-palette, .quick-open, .help-dialog, .close-dialog)::before {
   position: absolute;
   z-index: 0;
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  content: '';
-}
-
-:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog)::before {
-  background:
-    linear-gradient(116deg, transparent 0 12%, var(--glass-reflection) 25%, transparent 48%),
-    linear-gradient(180deg, var(--glass-top-light), transparent 34%, var(--glass-bottom-shade));
+  background: linear-gradient(
+    180deg,
+    var(--glass-top-light) 0,
+    transparent 22%
+  );
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     inset 0 0 0 1px var(--glass-edge);
-  opacity: 0.72;
-}
-
-:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog)::after {
-  background-image: var(--glass-grain-image);
-  background-size: 180px 180px;
-  opacity: var(--glass-grain-opacity);
-  mix-blend-mode: soft-light;
+  content: '';
 }
 
 :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
