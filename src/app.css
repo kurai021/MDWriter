@@ -691,9 +691,8 @@ html[data-theme='light'] .paper-coffee-stain {
   height: 148px;
   pointer-events: none;
   opacity: 0.34;
-  background: #876247;
+  background: transparent;
   mix-blend-mode: multiply;
-  filter: sepia(48%) saturate(76%) brightness(108%);
   -webkit-mask:
     radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%),
     radial-gradient(#0004, #0000) 10% 25% / 17% 21%,
