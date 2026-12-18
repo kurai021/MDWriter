@@ -110,11 +110,15 @@
     max-height: min(42rem, calc(100vh - 4rem));
     padding: 0;
     color: var(--text-primary);
-    background: var(--surface-floating);
-    border: 1px solid var(--border-strong);
+    background:
+      linear-gradient(145deg, var(--glass-sheen), transparent 54%),
+      var(--surface-floating);
+    background-clip: padding-box;
+    border: 1px solid var(--glass-edge);
     border-radius: var(--radius-floating);
     box-shadow: var(--shadow-floating);
-    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+    backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   }
 
   .help-dialog::backdrop {

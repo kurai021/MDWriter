@@ -81,10 +81,13 @@
     min-width: 0;
     display: flex;
     align-items: stretch;
-    background: var(--surface-chrome);
+    background:
+      linear-gradient(105deg, var(--glass-sheen), transparent 58%),
+      var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
 
   .tabs {
@@ -103,6 +106,7 @@
 
   .tab.active {
     background: var(--surface-workspace);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
 
   .tab-label {

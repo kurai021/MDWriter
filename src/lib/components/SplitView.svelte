@@ -109,8 +109,10 @@
     position: relative;
     z-index: 1;
     width: 6px;
-    background: var(--border-subtle);
-    box-shadow: inset 1px 0 0 var(--glass-highlight);
+    background: transparent;
+    box-shadow:
+      inset 1px 0 0 var(--border-subtle),
+      inset 2px 0 0 var(--glass-highlight);
     cursor: col-resize;
     outline: none;
     border: 0;
@@ -118,6 +120,7 @@
 
   .divider:hover,
   .divider:focus-visible {
-    background: var(--border-strong);
+    background: var(--state-hover);
+    box-shadow: inset 1px 0 0 var(--border-strong);
   }
 </style>

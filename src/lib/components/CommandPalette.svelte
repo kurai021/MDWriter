@@ -186,11 +186,15 @@
     padding: 0;
     overflow: hidden;
     color: var(--text-primary);
-    background: var(--surface-floating);
+    background:
+      linear-gradient(145deg, var(--glass-sheen), transparent 54%),
+      var(--surface-floating);
+    background-clip: padding-box;
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-floating);
     box-shadow: var(--shadow-palette);
-    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+    backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   }
 
   .command-palette::backdrop {

@@ -927,12 +927,15 @@
     flex: none;
     display: flex;
     flex-direction: column;
-    background: var(--surface-chrome);
+    background:
+      linear-gradient(155deg, var(--glass-sheen), transparent 62%),
+      var(--surface-chrome);
     border-right: 1px solid var(--border-subtle);
     box-shadow:
       var(--shadow-chrome),
       inset -1px 0 0 var(--glass-highlight);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
 
   .sidebar-tabs {
@@ -985,10 +988,13 @@
     gap: 0.65rem;
     min-height: 44px;
     padding: 0.55rem 0.85rem;
-    background: var(--surface-chrome);
+    background:
+      linear-gradient(105deg, var(--glass-sheen), transparent 62%),
+      var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
 
   .brand {
@@ -1063,9 +1069,12 @@
     gap: 1rem;
     padding: 0.45rem 0.8rem;
     color: var(--error);
-    background: var(--surface-chrome);
+    background:
+      linear-gradient(105deg, var(--glass-sheen), transparent 62%),
+      var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     font-size: 0.85rem;
   }
 
@@ -1106,10 +1115,13 @@
     min-height: 28px;
     padding: 0.3rem 0.7rem;
     color: var(--text-secondary);
-    background: var(--surface-chrome);
+    background:
+      linear-gradient(0deg, var(--glass-sheen), transparent 72%),
+      var(--surface-chrome);
     border-top: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(100%);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     font-size: 0.72rem;
   }
 
