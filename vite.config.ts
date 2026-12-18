@@ -29,4 +29,8 @@ export default defineConfig({
     setupFiles: ['src/tests/setup.ts'],
     include: ['src/**/*.{test,spec}.ts'],
   },
+  build: {
+    // Keep both standard and WebKit-prefixed glass effects in production CSS.
+    cssTarget: ['chrome120', 'safari16'],
+  },
 });
