@@ -1,4 +1,4 @@
-export const HIGHLIGHT_MONOCHROME_CSS = `
+export const HIGHLIGHT_SYNTAX_CSS = `
 .hljs {
   color: var(--text-primary);
   background: transparent;
@@ -21,28 +21,46 @@ export const HIGHLIGHT_MONOCHROME_CSS = `
 }
 
 .hljs-title,
-.hljs-section {
-  color: var(--syntax-heading);
+.hljs-section,
+.hljs-function .hljs-title {
+  color: var(--syntax-function);
   font-weight: 650;
 }
 
 .hljs-string,
-.hljs-attr,
-.hljs-attribute,
-.hljs-template-variable,
-.hljs-variable,
+.hljs-template-tag,
+.hljs-template-variable {
+  color: var(--syntax-string);
+}
+
+.hljs-number,
+.hljs-literal,
 .hljs-symbol,
 .hljs-bullet,
-.hljs-number,
 .hljs-regexp {
-  color: var(--syntax-string);
+  color: var(--syntax-number);
 }
 
 .hljs-built_in,
 .hljs-type,
-.hljs-class .hljs-title,
+.hljs-class .hljs-title {
+  color: var(--syntax-type);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: var(--syntax-property);
+}
+
+.hljs-variable,
 .hljs-params {
-  color: var(--syntax-code);
+  color: var(--text-primary);
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--syntax-punctuation);
 }
 
 .hljs-meta {

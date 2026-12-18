@@ -1,5 +1,5 @@
 import katexCssUrl from 'katex/dist/katex.min.css?url';
-import { HIGHLIGHT_MONOCHROME_CSS } from '../markdown/highlightMonochrome';
+import { HIGHLIGHT_SYNTAX_CSS } from '../markdown/highlightMonochrome';
 import { EXPORT_BASE_CSS } from './exportStyles';
 
 const fontUrls = import.meta.glob(
@@ -14,10 +14,29 @@ const fontUrlByName = new Map<string, string>(
   ]),
 );
 
-export async function buildExportCss(needsKatex: boolean): Promise<string> {
+const EXPORT_SYNTAX_COLORS = `
+:root {
+  --syntax-heading: #735b96;
+  --syntax-link: #366d90;
+  --syntax-code: #47776e;
+  --syntax-list: #987540;
+  --syntax-keyword: #865b7f;
+  --syntax-string: #5c7b50;
+  --syntax-number: #98683b;
+  --syntax-function: #376f94;
+  --syntax-type: #4d776e;
+  --syntax-property: #8a7048;
+  --syntax-punctuation: #77766f;
+}
+`;
+
+export async function buildExportCss(
+  needsKatex: boolean,
+  syntaxColors = true,
+): Promise<string> {
   const katexCss = needsKatex ? await fetchText(katexCssUrl) : '';
 
-  let css = `${EXPORT_BASE_CSS}\n${HIGHLIGHT_MONOCHROME_CSS}`;
+  let css = `${EXPORT_BASE_CSS}\n${syntaxColors ? EXPORT_SYNTAX_COLORS : ''}\n${HIGHLIGHT_SYNTAX_CSS}`;
   if (!needsKatex) return css;
 
   let mathCss = katexCss;

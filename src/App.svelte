@@ -113,6 +113,7 @@
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
     { command: 'theme.toggle', key: 'Mod+Shift+L', context: 'window' },
+    { command: 'syntax.toggleColors', key: 'Mod+Alt+Shift+C', context: 'window' },
     {
       command: 'split.moveDividerLeft',
       key: 'Mod+Alt+Left',
@@ -168,6 +169,10 @@
 
   function toggleTheme(): void {
     setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function toggleSyntaxColors(): void {
+    void preferencesService.update({ syntaxColors: !prefs.syntaxColors });
   }
 
   function onThemeChange(event: Event): void {
@@ -441,7 +446,9 @@
       if (!id) return;
       const theme =
         document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      void reportErrors(() => htmlExport.exportDocument(manager, id, theme));
+      void reportErrors(() =>
+        htmlExport.exportDocument(manager, id, theme, prefs.syntaxColors),
+      );
     },
   });
   registry.register({
@@ -535,6 +542,12 @@
     handler: toggleTheme,
   });
   registry.register({
+    id: 'syntax.toggleColors',
+    title: 'Toggle Syntax Colors',
+    category: 'View',
+    handler: toggleSyntaxColors,
+  });
+  registry.register({
     id: 'font.increase',
     title: 'Increase Font Size',
     category: 'View',
@@ -610,6 +623,7 @@
     const theme =
       prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme;
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.syntaxColors = String(prefs.syntaxColors);
     document.documentElement.style.colorScheme = theme;
   }
 

@@ -79,6 +79,7 @@ export function parsePreferences(value: unknown): Preferences {
       candidate.theme === 'light' || candidate.theme === 'dark'
         ? candidate.theme
         : 'system',
+    syntaxColors: candidate.syntaxColors !== false,
     keymapOverrides: Array.isArray(candidate.keymapOverrides)
       ? candidate.keymapOverrides.filter(isKeymapOverride)
       : [],

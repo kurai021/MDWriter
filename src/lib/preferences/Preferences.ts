@@ -18,6 +18,7 @@ export interface Preferences {
   typewriterMode: boolean;
   fontSize: number;
   theme: ThemePreference;
+  syntaxColors: boolean;
   keymapOverrides: KeymapOverride[];
 }
 
@@ -57,5 +58,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   typewriterMode: false,
   fontSize: 16,
   theme: 'system',
+  syntaxColors: true,
   keymapOverrides: [],
 };

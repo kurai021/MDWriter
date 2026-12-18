@@ -13,6 +13,7 @@ export class HtmlExportService {
     documents: DocumentManager,
     id: string,
     theme: 'light' | 'dark' = 'light',
+    syntaxColors = true,
   ): Promise<ExportResult> {
     const documentSnapshot = documents.getDocument(id);
     if (!documentSnapshot) throw new Error(`Unknown document: ${id}`);
@@ -33,7 +34,7 @@ export class HtmlExportService {
         throw new Error(`Could not embed images: ${imageErrors.join('; ')}`);
       }
 
-      const css = await buildExportCss(rendered.includes('katex'));
+      const css = await buildExportCss(rendered.includes('katex'), syntaxColors);
       const html = buildHtmlDocument(
         documentSnapshot.name,
         host.innerHTML,

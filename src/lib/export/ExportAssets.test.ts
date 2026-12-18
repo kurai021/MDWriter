@@ -28,7 +28,16 @@ describe('ExportAssets', () => {
     expect(css).not.toMatch(/url\(['"]?fonts\//);
     expect(css).toContain('.hljs-keyword');
     expect(css).toContain('var(--syntax-keyword)');
+    expect(css).toContain('--syntax-function: #376f94');
     expect(css).not.toContain('#087f5b');
+  });
+
+  it('keeps exported code monochrome when syntax colors are disabled', async () => {
+    const css = await buildExportCss(false, false);
+
+    expect(css).toContain('.hljs-keyword');
+    expect(css).toContain('var(--syntax-keyword)');
+    expect(css).not.toContain('--syntax-function: #376f94');
   });
 
   it('omits KaTeX assets when the document has no math', async () => {

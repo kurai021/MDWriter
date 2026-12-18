@@ -10,7 +10,12 @@ describe('PreferencesService', () => {
     await service.ready;
 
     expect(service.getSnapshot()).toEqual(DEFAULT_PREFERENCES);
-    await service.update({ focusMode: true, splitRatio: 0.7, fontSize: 20 });
+    await service.update({
+      focusMode: true,
+      splitRatio: 0.7,
+      fontSize: 20,
+      syntaxColors: false,
+    });
     await service.flush();
 
     const reloaded = new PreferencesService(platform);
@@ -19,6 +24,7 @@ describe('PreferencesService', () => {
       focusMode: true,
       splitRatio: 0.7,
       fontSize: 20,
+      syntaxColors: false,
     });
   });
 
@@ -29,6 +35,7 @@ describe('PreferencesService', () => {
         splitRatio: 5,
         fontSize: -2,
         theme: 'sepia',
+        syntaxColors: 'enabled',
         keymapOverrides: [{ command: 'x' }, { command: 'y', key: 'Mod+Y' }],
       }),
     ).toMatchObject({
@@ -36,8 +43,14 @@ describe('PreferencesService', () => {
       splitRatio: 0.8,
       fontSize: 10,
       theme: 'system',
+      syntaxColors: true,
       keymapOverrides: [{ command: 'y', key: 'Mod+Y' }],
     });
+  });
+
+  it('accepts explicit syntax color preferences', () => {
+    expect(parsePreferences({ syntaxColors: false }).syntaxColors).toBe(false);
+    expect(parsePreferences({ syntaxColors: true }).syntaxColors).toBe(true);
   });
 
   it('keeps only one writing mode active', async () => {

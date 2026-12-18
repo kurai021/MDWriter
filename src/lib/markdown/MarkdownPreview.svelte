@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import 'katex/dist/katex.min.css';
-  import { HIGHLIGHT_MONOCHROME_CSS } from './highlightMonochrome';
+  import { HIGHLIGHT_SYNTAX_CSS } from './highlightMonochrome';
   import type { Platform } from '../platform';
   import {
     renderMarkdown,
@@ -27,8 +27,8 @@
 
   onMount(() => {
     const style = document.createElement('style');
-    style.dataset.mdwriterHighlight = 'monochrome';
-    style.textContent = HIGHLIGHT_MONOCHROME_CSS;
+    style.dataset.mdwriterHighlight = 'syntax';
+    style.textContent = HIGHLIGHT_SYNTAX_CSS;
     document.head.append(style);
     return () => style.remove();
   });

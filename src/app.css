@@ -80,6 +80,11 @@ html[data-theme='light'] {
   --syntax-list: #555750;
   --syntax-keyword: #333530;
   --syntax-string: #555750;
+  --syntax-number: var(--syntax-string);
+  --syntax-function: var(--syntax-code);
+  --syntax-type: var(--syntax-code);
+  --syntax-property: var(--syntax-code);
+  --syntax-punctuation: var(--text-secondary);
 }
 
 * {
@@ -226,6 +231,11 @@ select {
     --syntax-list: #a6a8a3;
     --syntax-keyword: #d4d6d1;
     --syntax-string: #a6a8a3;
+    --syntax-number: var(--syntax-string);
+    --syntax-function: var(--syntax-code);
+    --syntax-type: var(--syntax-code);
+    --syntax-property: var(--syntax-code);
+    --syntax-punctuation: var(--text-secondary);
   }
 }
 
@@ -288,6 +298,11 @@ html[data-theme='dark'] {
   --syntax-list: #a6a8a3;
   --syntax-keyword: #d4d6d1;
   --syntax-string: #a6a8a3;
+  --syntax-number: var(--syntax-string);
+  --syntax-function: var(--syntax-code);
+  --syntax-type: var(--syntax-code);
+  --syntax-property: var(--syntax-code);
+  --syntax-punctuation: var(--text-secondary);
 }
 
 @supports not (
@@ -334,6 +349,35 @@ html[data-theme='dark'] {
   .command-palette, .quick-open, .help-dialog, .close-dialog) > * {
   position: relative;
   z-index: 1;
+}
+
+/* Optional low-chroma syntax colors. Without the attribute, syntax remains monochrome. */
+html[data-theme='light'][data-syntax-colors='true'] {
+  --syntax-heading: #735b96;
+  --syntax-link: #366d90;
+  --syntax-code: #47776e;
+  --syntax-list: #987540;
+  --syntax-keyword: #865b7f;
+  --syntax-string: #5c7b50;
+  --syntax-number: #98683b;
+  --syntax-function: #376f94;
+  --syntax-type: #4d776e;
+  --syntax-property: #8a7048;
+  --syntax-punctuation: #77766f;
+}
+
+html[data-theme='dark'][data-syntax-colors='true'] {
+  --syntax-heading: #c3ade6;
+  --syntax-link: #93c7e7;
+  --syntax-code: #9bcfc3;
+  --syntax-list: #d6b77d;
+  --syntax-keyword: #d3a5c9;
+  --syntax-string: #b2d195;
+  --syntax-number: #e4b984;
+  --syntax-function: #9bc8e8;
+  --syntax-type: #a0cec3;
+  --syntax-property: #d8c596;
+  --syntax-punctuation: #b3b5af;
 }
 
 @media (forced-colors: active) {
