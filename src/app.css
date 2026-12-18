@@ -923,3 +923,281 @@ html[data-theme='light'] .preview-shell .preview th {
     display: none !important;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   METEORITE — dark theme
+   A restrained Widmanstätten-inspired iron/nickel surface, CSS-generated.
+   The light theme's washi paper remains completely independent.
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] {
+  --canvas: #101010;
+  --surface-workspace: #191919;
+  --surface-preview: #212121;
+  --surface-chrome: rgb(25 25 25 / 92%);
+  --surface-chrome-fallback: #191919;
+  --surface-floating: rgb(41 41 41 / 96%);
+  --surface-floating-fallback: #292929;
+  --surface-tab-active: #292929;
+  --surface-inset: rgb(16 16 16 / 38%);
+
+  --border-subtle: rgb(74 74 74 / 34%);
+  --border-strong: rgb(74 74 74 / 58%);
+  --glass-highlight: rgb(74 74 74 / 25%);
+  --glass-edge: rgb(58 58 58 / 42%);
+  --glass-sheen: rgb(74 74 74 / 9%);
+  --glass-reflection: rgb(74 74 74 / 22%);
+  --glass-top-light: rgb(74 74 74 / 13%);
+  --glass-bottom-shade: rgb(16 16 16 / 12%);
+
+  --text-primary: #e5e5e5;
+  --text-secondary: #b7b7b7;
+  --text-muted: #858585;
+  --state-hover: rgb(74 74 74 / 18%);
+  --state-active: rgb(74 74 74 / 25%);
+  --selection: rgb(74 74 74 / 35%);
+  --active-line: rgb(58 58 58 / 28%);
+  --focus-ring: rgb(154 154 154 / 62%);
+  --error: #d69b92;
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(74 74 74 / 20%),
+    inset 0 -1px 0 rgb(16 16 16 / 55%),
+    0 5px 18px rgb(0 0 0 / 30%);
+  --shadow-floating:
+    0 18px 48px rgb(0 0 0 / 48%),
+    inset 0 1px 0 rgb(74 74 74 / 26%);
+  --shadow-palette:
+    0 24px 64px rgb(0 0 0 / 58%),
+    inset 0 1px 0 rgb(74 74 74 / 30%);
+
+  --meteorite-base: #101010;
+  --meteorite-deep: #191919;
+  --meteorite-mid: #212121;
+  --meteorite-surface: #292929;
+  --meteorite-facet: #313131;
+  --meteorite-lath: #3a3a3a;
+  --meteorite-silver: #424242;
+  --meteorite-glint: #4a4a4a;
+}
+
+/* The desktop surround is darker; the two writing surfaces carry the stone. */
+html[data-theme='dark'] body {
+  background-color: var(--meteorite-base);
+  background-image:
+    radial-gradient(
+      ellipse 78rem 54rem at 18% 0%,
+      rgb(58 58 58 / 20%),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 64rem 52rem at 96% 100%,
+      rgb(33 33 33 / 42%),
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      var(--meteorite-mid) 0%,
+      var(--meteorite-deep) 44%,
+      var(--meteorite-base) 100%
+    );
+}
+
+/* Static material layer: it stays put while CodeMirror/preview content scrolls. */
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--meteorite-deep);
+  background-image:
+    radial-gradient(
+      ellipse 88% 66% at 18% 8%,
+      rgb(66 66 66 / 30%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 72% 54% at 88% 92%,
+      rgb(41 41 41 / 52%),
+      transparent 74%
+    ),
+    linear-gradient(
+      138deg,
+      var(--meteorite-mid) 0%,
+      var(--meteorite-deep) 43%,
+      var(--meteorite-base) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 13%),
+    inset 0 0 0 1px rgb(16 16 16 / 35%);
+}
+
+/* Crossed metallic laths evoke etched Widmanstätten crystal bands.
+   Two directions, uneven spacing and a soft mask keep it from reading as a grid. */
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .preview-shell::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      32deg,
+      transparent 0 17px,
+      rgb(74 74 74 / 18%) 17.4px 18.1px,
+      rgb(25 25 25 / 16%) 19px 21px,
+      transparent 22px 43px,
+      rgb(58 58 58 / 10%) 44px 45px,
+      transparent 46px 71px
+    ),
+    repeating-linear-gradient(
+      94deg,
+      transparent 0 29px,
+      rgb(66 66 66 / 14%) 29.5px 30.3px,
+      transparent 31px 58px,
+      rgb(74 74 74 / 8%) 59px 60px,
+      transparent 61px 91px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 4%,
+      rgb(74 74 74 / 10%) 26%,
+      transparent 43%,
+      rgb(16 16 16 / 20%) 59%,
+      transparent 78%
+    );
+  opacity: 0.72;
+  mix-blend-mode: screen;
+  content: '';
+}
+
+/* Fine brushed grain gives the facets a cut-metal finish without a bitmap. */
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(74 74 74 / 3.5%) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(16 16 16 / 8%) 0 1px,
+      transparent 1px 5px
+    );
+  opacity: 0.48;
+  mix-blend-mode: screen;
+  content: '';
+}
+
+/* Let the static metallic material show through the scrolling writing surfaces. */
+html[data-theme='dark'] .editor-host .cm-editor,
+html[data-theme='dark'] .editor-host .cm-scroller,
+html[data-theme='dark'] .editor-host .cm-content,
+html[data-theme='dark'] .editor-host .cm-gutters,
+html[data-theme='dark'] .preview-shell .preview {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+html[data-theme='dark'] .editor-host .cm-editor {
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .editor-host .cm-gutters {
+  color: var(--text-muted);
+  border-right-color: rgb(74 74 74 / 27%);
+}
+
+html[data-theme='dark'] .editor-host .cm-activeLine,
+html[data-theme='dark'] .editor-host .cm-activeLineGutter {
+  background: rgb(58 58 58 / 24%);
+}
+
+html[data-theme='dark'] .editor-host .cm-cursor {
+  border-left-color: #e5e5e5;
+}
+
+html[data-theme='dark'] .preview-shell .preview {
+  color: var(--text-primary);
+}
+
+/* The chrome reads as dark brushed steel, not as another textured writing page. */
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] .sidebar,
+html[data-theme='dark'] .tabbar,
+html[data-theme='dark'] .statusbar,
+html[data-theme='dark'] .file-error {
+  background:
+    linear-gradient(
+      112deg,
+      rgb(74 74 74 / 11%),
+      transparent 42%,
+      rgb(16 16 16 / 12%)
+    ),
+    linear-gradient(180deg, #212121, #191919);
+  border-color: rgb(74 74 74 / 28%);
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 20%),
+    0 4px 14px rgb(0 0 0 / 22%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'] .tabbar .tab.active {
+  background:
+    linear-gradient(135deg, rgb(74 74 74 / 18%), transparent 72%),
+    #292929;
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 34%),
+    inset 0 -1px 0 rgb(16 16 16 / 25%);
+}
+
+/* Floating tools use the lighter end of the meteorite range. */
+html[data-theme='dark'] .command-palette,
+html[data-theme='dark'] .quick-open,
+html[data-theme='dark'] .help-dialog,
+html[data-theme='dark'] .close-dialog {
+  background:
+    linear-gradient(145deg, rgb(74 74 74 / 12%), transparent 58%),
+    rgb(41 41 41 / 97%);
+  border-color: rgb(74 74 74 / 42%);
+  box-shadow:
+    0 22px 60px rgb(0 0 0 / 58%),
+    inset 0 1px 0 rgb(74 74 74 / 28%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* The coffee stain and washi ornament belong only to the light paper theme. */
+html[data-theme='dark'] .decoration {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  html[data-theme='dark'] .editor-host,
+  html[data-theme='dark'] .preview-shell {
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  html[data-theme='dark'] .editor-host::before,
+  html[data-theme='dark'] .editor-host::after,
+  html[data-theme='dark'] .preview-shell::before,
+  html[data-theme='dark'] .preview-shell::after {
+    display: none;
+  }
+
+  html[data-theme='dark'] .editor-host .cm-editor,
+  html[data-theme='dark'] .editor-host .cm-gutters,
+  html[data-theme='dark'] .preview-shell .preview {
+    color: CanvasText;
+    background: Canvas !important;
+  }
+}
