@@ -32,8 +32,8 @@ html[data-theme='light'] {
   --ambient-highlight: rgb(255 255 255 / 58%);
   --ambient-shadow: rgb(70 66 58 / 4.5%);
 
-  --surface-workspace: rgb(250 249 246 / 86%);
-  --surface-preview: rgb(248 246 241 / 83%);
+  --surface-workspace: rgb(250 249 246 / 98.5%);
+  --surface-preview: rgb(248 246 241 / 98.5%);
   --surface-chrome-fallback: rgb(248 247 243 / 94%);
   --surface-floating-fallback: rgb(253 252 249 / 96%);
   --surface-chrome: rgb(248 247 243 / 34%);
@@ -121,6 +121,11 @@ body {
       transparent 70%
     ),
     var(--canvas);
+}
+
+html[data-theme='light'] {
+  --surface-workspace: rgb(250 249 246 / 86%);
+  --surface-preview: rgb(248 246 241 / 83%);
 }
 
 html[data-theme='light'] body {
