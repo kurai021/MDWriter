@@ -9,6 +9,7 @@ import {
 
 export const focusModeCompartment = new Compartment();
 export const typewriterModeCompartment = new Compartment();
+export const TYPEWRITER_RECENTER_EVENT = 'mdwriter:typewriter-recenter';
 
 const dimmedLine = Decoration.line({ class: 'cm-focus-dimmed' });
 
@@ -64,12 +65,31 @@ export function typewriterModeExtension(enabled: boolean): Extension {
   return ViewPlugin.fromClass(
     class {
       private userScrolling = false;
-      private programmaticScroll = false;
+      private ignoreScrollEvents = false;
+      private programmaticScrollTop: number | null = null;
+      private centerFrame: number | null = null;
       private readonly markUserScroll = () => {
         this.userScrolling = true;
+        this.ignoreScrollEvents = false;
+        this.programmaticScrollTop = null;
       };
       private readonly handleScroll = () => {
-        if (!this.programmaticScroll) this.userScrolling = true;
+        if (this.ignoreScrollEvents) return;
+        const scrollTop = this.view.scrollDOM.scrollTop;
+        if (
+          this.programmaticScrollTop !== null &&
+          Math.abs(scrollTop - this.programmaticScrollTop) <= 1
+        ) {
+          this.programmaticScrollTop = null;
+          return;
+        }
+        this.programmaticScrollTop = null;
+        this.userScrolling = true;
+      };
+      private readonly handleRecenter = () => {
+        this.userScrolling = false;
+        this.programmaticScrollTop = this.view.scrollDOM.scrollTop;
+        this.scheduleScroll();
       };
 
       constructor(private readonly view: EditorView) {
@@ -79,9 +99,16 @@ export function typewriterModeExtension(enabled: boolean): Extension {
         view.scrollDOM.addEventListener('touchstart', this.markUserScroll, {
           passive: true,
         });
+        view.scrollDOM.addEventListener('pointerdown', this.markUserScroll, {
+          passive: true,
+        });
         view.scrollDOM.addEventListener('scroll', this.handleScroll, {
           passive: true,
         });
+        view.contentDOM.addEventListener(
+          TYPEWRITER_RECENTER_EVENT,
+          this.handleRecenter,
+        );
         this.scheduleScroll();
       }
 
@@ -102,32 +129,88 @@ export function typewriterModeExtension(enabled: boolean): Extension {
           'touchstart',
           this.markUserScroll,
         );
+        this.view.scrollDOM.removeEventListener(
+          'pointerdown',
+          this.markUserScroll,
+        );
         this.view.scrollDOM.removeEventListener('scroll', this.handleScroll);
+        this.view.contentDOM.removeEventListener(
+          TYPEWRITER_RECENTER_EVENT,
+          this.handleRecenter,
+        );
+        if (this.centerFrame !== null) {
+          cancelAnimationFrame(this.centerFrame);
+          this.centerFrame = null;
+        }
       }
 
       private scheduleScroll(): void {
+        this.programmaticScrollTop = this.view.scrollDOM.scrollTop;
         this.view.requestMeasure({
-          read: () => undefined,
-          write: () => {
-            if (this.userScrolling) return;
-            const block = this.view.lineBlockAt(
-              this.view.state.selection.main.head,
-            );
-            const target =
-              block.top +
-              block.height / 2 -
-              this.view.scrollDOM.clientHeight * 0.45;
-            this.programmaticScroll = true;
-            this.view.scrollDOM.scrollTop = Math.max(0, target);
-            if (typeof requestAnimationFrame === 'function') {
-              requestAnimationFrame(() => {
-                this.programmaticScroll = false;
-              });
-            } else {
-              this.programmaticScroll = false;
-            }
+          read: () => (this.userScrolling ? null : this.centerCaret()),
+          write: (target) => {
+            if (target === null || this.userScrolling) return;
+            this.applyScroll(target);
+            this.scheduleFinalCenter();
           },
         });
+      }
+
+      private scheduleFinalCenter(): void {
+        if (typeof requestAnimationFrame !== 'function') return;
+        if (this.centerFrame !== null) {
+          cancelAnimationFrame(this.centerFrame);
+        }
+
+        let remainingFrames = 2;
+        this.ignoreScrollEvents = true;
+        const center = () => {
+          if (this.userScrolling) {
+            this.centerFrame = null;
+            this.ignoreScrollEvents = false;
+            return;
+          }
+          this.applyScroll(this.centerCaret());
+          remainingFrames -= 1;
+          if (remainingFrames > 0) {
+            this.centerFrame = requestAnimationFrame(center);
+          } else {
+            this.centerFrame = null;
+            this.ignoreScrollEvents = false;
+          }
+        };
+        this.centerFrame = requestAnimationFrame(center);
+      }
+
+      private applyScroll(target: number): void {
+        this.programmaticScrollTop = target;
+        this.view.scrollDOM.scrollTop = target;
+        this.programmaticScrollTop = this.view.scrollDOM.scrollTop;
+      }
+
+      private centerCaret(): number {
+        const { scrollDOM } = this.view;
+        const clientHeight = scrollDOM.clientHeight;
+        const maxScroll = scrollDOM.scrollHeight - clientHeight;
+        const clamp = (value: number) => {
+          const positive = Math.max(0, value);
+          return maxScroll > 0 ? Math.min(positive, maxScroll) : positive;
+        };
+
+        const caret = this.view.coordsAtPos(
+          this.view.state.selection.main.head,
+        );
+        if (caret) {
+          const viewport = scrollDOM.getBoundingClientRect();
+          const caretCenter = (caret.top + caret.bottom) / 2;
+          const targetCenter = viewport.top + clientHeight / 2;
+          return clamp(scrollDOM.scrollTop + caretCenter - targetCenter);
+        }
+
+        const block = this.view.lineBlockAt(
+          this.view.state.selection.main.head,
+        );
+        return clamp(block.top + block.height / 2 - clientHeight / 2);
       }
     },
   );

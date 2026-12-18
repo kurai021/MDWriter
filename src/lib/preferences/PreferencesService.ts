@@ -1,6 +1,11 @@
 import { writable, type Readable } from 'svelte/store';
 import type { Platform } from '../platform';
-import { DEFAULT_PREFERENCES, type Preferences } from './Preferences';
+import {
+  DEFAULT_PREFERENCES,
+  normalizeWritingModes,
+  writingModePatch,
+  type Preferences,
+} from './Preferences';
 
 const STORAGE_KEY = 'preferences';
 
@@ -23,7 +28,7 @@ export class PreferencesService implements Readable<Preferences> {
 
   async update(patch: Partial<Preferences>): Promise<void> {
     await this.ready;
-    this.setState({ ...this.state, ...patch });
+    this.setState(applyExclusiveModes(this.state, patch));
     this.pending = this.state;
 
     if (this.timer) clearTimeout(this.timer);
@@ -63,7 +68,7 @@ export function parsePreferences(value: unknown): Preferences {
   if (typeof value !== 'object' || value === null) return DEFAULT_PREFERENCES;
   const candidate = value as Partial<Preferences>;
 
-  return {
+  return normalizeWritingModes({
     layout: candidate.layout === 'editor' ? 'editor' : 'split',
     splitRatio: clamp(candidate.splitRatio, 0.2, 0.8, 0.5),
     zenMode: candidate.zenMode === true,
@@ -77,7 +82,24 @@ export function parsePreferences(value: unknown): Preferences {
     keymapOverrides: Array.isArray(candidate.keymapOverrides)
       ? candidate.keymapOverrides.filter(isKeymapOverride)
       : [],
-  };
+  });
+}
+
+function applyExclusiveModes(
+  current: Preferences,
+  patch: Partial<Preferences>,
+): Preferences {
+  const merged = { ...current, ...patch };
+  if (patch.zenMode === true) {
+    return { ...merged, ...writingModePatch('zen') };
+  }
+  if (patch.focusMode === true) {
+    return { ...merged, ...writingModePatch('focus') };
+  }
+  if (patch.typewriterMode === true) {
+    return { ...merged, ...writingModePatch('typewriter') };
+  }
+  return normalizeWritingModes(merged);
 }
 
 function clamp(

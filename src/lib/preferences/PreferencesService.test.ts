@@ -39,4 +39,40 @@ describe('PreferencesService', () => {
       keymapOverrides: [{ command: 'y', key: 'Mod+Y' }],
     });
   });
+
+  it('keeps only one writing mode active', async () => {
+    const platform = new MemoryPlatform();
+    const service = new PreferencesService(platform);
+    await service.ready;
+
+    await service.update({ zenMode: true });
+    await service.update({ focusMode: true });
+    expect(service.getSnapshot()).toMatchObject({
+      zenMode: false,
+      focusMode: true,
+      typewriterMode: false,
+    });
+
+    await service.update({ typewriterMode: true });
+    await service.flush();
+    const reloaded = new PreferencesService(platform);
+    await reloaded.ready;
+    expect(reloaded.getSnapshot()).toMatchObject({
+      zenMode: false,
+      focusMode: false,
+      typewriterMode: true,
+    });
+
+    expect(
+      parsePreferences({
+        zenMode: true,
+        focusMode: true,
+        typewriterMode: true,
+      }),
+    ).toMatchObject({
+      zenMode: true,
+      focusMode: false,
+      typewriterMode: false,
+    });
+  });
 });

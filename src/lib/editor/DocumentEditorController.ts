@@ -1,6 +1,7 @@
 import type { EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import type { DocumentId } from '../documents/DocumentManager';
+import { TYPEWRITER_RECENTER_EVENT } from './writingModes';
 
 export interface DocumentEditorControllerOptions {
   onScrollChange?: (
@@ -61,6 +62,7 @@ export class DocumentEditorController {
       this.view.scrollDOM.scrollTop = scrollTop;
       this.view.scrollDOM.scrollLeft = scrollLeft;
       this.restoreFrame = null;
+      this.view.contentDOM.dispatchEvent(new Event(TYPEWRITER_RECENTER_EVENT));
     };
 
     if (typeof requestAnimationFrame === 'function') {

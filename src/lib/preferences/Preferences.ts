@@ -21,6 +21,34 @@ export interface Preferences {
   keymapOverrides: KeymapOverride[];
 }
 
+export type WritingMode = 'normal' | 'zen' | 'focus' | 'typewriter';
+
+export function activeWritingMode(
+  preferences: Pick<Preferences, 'zenMode' | 'focusMode' | 'typewriterMode'>,
+): WritingMode {
+  if (preferences.zenMode) return 'zen';
+  if (preferences.focusMode) return 'focus';
+  if (preferences.typewriterMode) return 'typewriter';
+  return 'normal';
+}
+
+export function writingModePatch(
+  mode: WritingMode,
+): Pick<Preferences, 'zenMode' | 'focusMode' | 'typewriterMode'> {
+  return {
+    zenMode: mode === 'zen',
+    focusMode: mode === 'focus',
+    typewriterMode: mode === 'typewriter',
+  };
+}
+
+export function normalizeWritingModes(preferences: Preferences): Preferences {
+  return {
+    ...preferences,
+    ...writingModePatch(activeWritingMode(preferences)),
+  };
+}
+
 export const DEFAULT_PREFERENCES: Preferences = {
   layout: 'split',
   splitRatio: 0.5,

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { undo } from '@codemirror/commands';
 import { DocumentEditorController } from './DocumentEditorController';
 import { DocumentManager } from '../documents/DocumentManager';
+import { TYPEWRITER_RECENTER_EVENT } from './writingModes';
 
 const cleanups: Array<() => void> = [];
 
@@ -78,5 +79,18 @@ describe('DocumentEditorController', () => {
     expect(manager.getEditorState(second.id).doc.toString()).toBe(
       'second document',
     );
+  });
+
+  it('requests typewriter recentering after restoring document scroll', async () => {
+    const { manager, first, controller } = setup();
+    const events: string[] = [];
+    controller.editorView.contentDOM.addEventListener(
+      TYPEWRITER_RECENTER_EVENT,
+      () => events.push('recenter'),
+    );
+
+    controller.setDocument(first.id, manager.getEditorState(first.id), 50, 0);
+
+    await vi.waitFor(() => expect(events).toEqual(['recenter']));
   });
 });
