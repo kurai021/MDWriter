@@ -1,17 +1,26 @@
 export const EXPORT_BASE_CSS = `
 :root {
   color-scheme: light;
-  --text: #202124;
-  --muted: #686b70;
-  --accent: #087f5b;
-  --surface: #f3f4f1;
-  --border: #dedfd9;
+  --text: #242522;
+  --text-primary: #242522;
+  --text-secondary: #5b5d58;
+  --text-muted: #686b65;
+  --muted: #686b65;
+  --accent: #242522;
+  --surface: #f3f2ee;
+  --border: #dedcd6;
+  --syntax-heading: #242522;
+  --syntax-link: #3f413d;
+  --syntax-code: #4a4c47;
+  --syntax-list: #555750;
+  --syntax-keyword: #333530;
+  --syntax-string: #555750;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
   color: var(--text);
-  background: #ffffff;
+  background: #faf9f6;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.7;
 }
@@ -38,7 +47,7 @@ body {
 .markdown-body table {
   margin: 0 0 1em;
 }
-.markdown-body a { color: var(--accent); }
+.markdown-body a { color: var(--accent); text-decoration-color: var(--border); text-underline-offset: 0.16em; }
 .markdown-body blockquote {
   padding-left: 1rem;
   color: var(--muted);

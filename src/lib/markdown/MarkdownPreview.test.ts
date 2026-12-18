@@ -19,6 +19,10 @@ describe('MarkdownPreview', () => {
       expect(container.querySelector('h1')?.textContent).toBe('Hello'),
     );
     expect(container.querySelector('strong')?.textContent).toBe('world');
+    expect(
+      document.head.querySelector('style[data-mdwriter-highlight]')
+        ?.textContent,
+    ).toContain('.hljs-keyword');
   });
 
   it('opens external links through the callback', async () => {

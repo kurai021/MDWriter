@@ -1,8 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import 'katex/dist/katex.min.css';
-  import highlightLightUrl from 'highlight.js/styles/github.css?url';
-  import highlightDarkUrl from 'highlight.js/styles/github-dark.css?url';
+  import { HIGHLIGHT_MONOCHROME_CSS } from './highlightMonochrome';
   import type { Platform } from '../platform';
   import {
     renderMarkdown,
@@ -25,6 +24,14 @@
   let renderedHtml = $state('');
   let revision = 0;
   let objectUrls: string[] = [];
+
+  onMount(() => {
+    const style = document.createElement('style');
+    style.dataset.mdwriterHighlight = 'monochrome';
+    style.textContent = HIGHLIGHT_MONOCHROME_CSS;
+    document.head.append(style);
+    return () => style.remove();
+  });
 
   onMount(() => {
     const applyDocumentTheme = () => {
@@ -136,13 +143,6 @@
   }
 </script>
 
-<svelte:head>
-  <link
-    rel="stylesheet"
-    href={theme === 'dark' ? highlightDarkUrl : highlightLightUrl}
-  />
-</svelte:head>
-
 <div class="preview-shell">
   {#if rendering}
     <span class="render-status" aria-live="polite">Rendering…</span>
@@ -172,7 +172,7 @@
     height: 100%;
     min-height: 0;
     overflow: hidden;
-    background: var(--editor-background);
+    background: var(--surface-preview);
   }
 
   .preview {
@@ -181,8 +181,8 @@
     margin: 0 auto;
     overflow: auto;
     padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 35vh;
-    color: var(--text);
-    line-height: 1.7;
+    color: var(--text-primary);
+    line-height: 1.72;
     overflow-wrap: break-word;
   }
 
@@ -191,7 +191,7 @@
     z-index: 1;
     top: 0.4rem;
     right: 0.7rem;
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.7rem;
   }
 
@@ -204,9 +204,11 @@
     margin: 0;
     padding: 0.5rem;
     color: var(--error);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.35rem;
+    background: var(--surface-floating);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-floating);
+    backdrop-filter: blur(var(--blur-floating)) saturate(100%);
   }
 
   .preview :global(h1),
@@ -229,31 +231,33 @@
   }
 
   .preview :global(a) {
-    color: var(--accent);
+    color: var(--text-primary);
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.16em;
   }
 
   .preview :global(blockquote) {
     padding-left: 1rem;
-    color: var(--muted);
-    border-left: 3px solid var(--border);
+    color: var(--text-secondary);
+    border-left: 3px solid var(--border-strong);
   }
 
   .preview :global(pre) {
     overflow: auto;
     padding: 0.85rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-code);
   }
 
   .preview :global(code) {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-family: var(--font-editor);
     font-size: 0.9em;
   }
 
   .preview :global(:not(pre) > code) {
     padding: 0.1rem 0.25rem;
-    background: var(--surface);
+    background: var(--surface-inset);
     border-radius: 0.25rem;
   }
 
@@ -265,7 +269,7 @@
   .preview :global(th),
   .preview :global(td) {
     padding: 0.4rem 0.55rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-subtle);
   }
 
   .preview :global(img) {

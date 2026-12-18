@@ -22,6 +22,9 @@
   keymap overrides, and F1 help.
 - Light/dark/system theme with a visible selector, `Ctrl+Shift+L` toggle,
   themed CodeMirror/dialog/preview surfaces, and configurable editor font size.
+- Graphite / Milk Glass material system: subtle ambient background, translucent
+  chrome, deep floating surfaces, monochrome syntax, and a 98.5%-opaque
+  workspace.
 - Self-contained HTML export with embedded local images and offline math
   fonts.
 - Print/Save as PDF through the system print flow.

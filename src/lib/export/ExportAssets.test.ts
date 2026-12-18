@@ -12,8 +12,7 @@ describe('ExportAssets', () => {
       'fetch',
       vi.fn(async () => {
         cssCalls += 1;
-        if (cssCalls === 1) return new Response('.hljs { color: #202124; }');
-        if (cssCalls === 2) {
+        if (cssCalls === 1) {
           return new Response(
             '@font-face { font-family: KaTeX_Main; src: url(fonts/KaTeX_Main-Regular.woff2) format("woff2"); }',
           );
@@ -27,15 +26,18 @@ describe('ExportAssets', () => {
     expect(css).toContain('@font-face');
     expect(css).toContain('data:');
     expect(css).not.toMatch(/url\(['"]?fonts\//);
+    expect(css).toContain('.hljs-keyword');
+    expect(css).toContain('var(--syntax-keyword)');
+    expect(css).not.toContain('#087f5b');
   });
 
   it('omits KaTeX assets when the document has no math', async () => {
-    const fetchSpy = vi.fn(async () => new Response('.hljs {}'));
+    const fetchSpy = vi.fn();
     vi.stubGlobal('fetch', fetchSpy);
 
     const css = await buildExportCss(false);
 
     expect(css).not.toContain('@font-face');
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

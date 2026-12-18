@@ -1,5 +1,5 @@
-import highlightCssUrl from 'highlight.js/styles/github.css?url';
 import katexCssUrl from 'katex/dist/katex.min.css?url';
+import { HIGHLIGHT_MONOCHROME_CSS } from '../markdown/highlightMonochrome';
 import { EXPORT_BASE_CSS } from './exportStyles';
 
 const fontUrls = import.meta.glob(
@@ -15,12 +15,9 @@ const fontUrlByName = new Map<string, string>(
 );
 
 export async function buildExportCss(needsKatex: boolean): Promise<string> {
-  const [highlightCss, katexCss] = await Promise.all([
-    fetchText(highlightCssUrl),
-    needsKatex ? fetchText(katexCssUrl) : Promise.resolve(''),
-  ]);
+  const katexCss = needsKatex ? await fetchText(katexCssUrl) : '';
 
-  let css = `${EXPORT_BASE_CSS}\n${highlightCss}`;
+  let css = `${EXPORT_BASE_CSS}\n${HIGHLIGHT_MONOCHROME_CSS}`;
   if (!needsKatex) return css;
 
   let mathCss = katexCss;
