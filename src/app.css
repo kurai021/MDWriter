@@ -880,3 +880,82 @@ html[data-theme='light'] .close-dialog {
 }
 
 /* Zen leaves only the page: retain all paper materials, remove the app furniture. */
+
+
+/* A quiet red-brown margin rule, like a field notebook, only on wide layouts. */
+@media (min-width: 1100px) {
+  html[data-theme='light'] .editor-host .cm-content {
+    box-shadow: -3rem 0 0 -2.96rem rgb(151 83 61 / 20%);
+  }
+}
+
+html[data-theme='light'] .preview-shell .preview a {
+  color: #65513b;
+  text-decoration-color: rgb(133 94 54 / 42%);
+}
+
+html[data-theme='light'] .preview-shell .preview hr {
+  border: 0;
+  border-top: 1px solid rgb(119 88 52 / 22%);
+}
+
+html[data-theme='light'] .preview-shell .preview th {
+  background: rgb(123 94 58 / 7%);
+  color: #65553f;
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+@media (max-width: 720px) {
+  html[data-theme='light'] .preview-shell::after {
+    opacity: 0.52;
+  }
+
+  html[data-theme='light'] .editor-host::after {
+    opacity: 0.48;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-theme='light'] .editor-host,
+  html[data-theme='light'] .preview-shell {
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  html[data-theme='light'] .editor-host::before,
+  html[data-theme='light'] .editor-host::after,
+  html[data-theme='light'] .preview-shell::before,
+  html[data-theme='light'] .preview-shell::after {
+    display: none;
+  }
+
+  html[data-theme='light'] .editor-host .cm-editor,
+  html[data-theme='light'] .editor-host .cm-gutters,
+  html[data-theme='light'] .preview-shell .preview {
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  html[data-theme='light'] .editor-host,
+  html[data-theme='light'] .preview-shell,
+  html[data-theme='light'] .editor-host .cm-editor,
+  html[data-theme='light'] .editor-host .cm-gutters,
+  html[data-theme='light'] .preview-shell .preview {
+    color: #000;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme='light'] .editor-host::before,
+  html[data-theme='light'] .editor-host::after,
+  html[data-theme='light'] .preview-shell::before,
+  html[data-theme='light'] .preview-shell::after {
+    display: none !important;
+  }
+}
