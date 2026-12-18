@@ -927,9 +927,7 @@
     flex: none;
     display: flex;
     flex-direction: column;
-    background:
-      linear-gradient(155deg, var(--glass-sheen), transparent 62%),
-      var(--surface-chrome);
+    background: var(--surface-chrome);
     border-right: 1px solid var(--border-subtle);
     box-shadow:
       var(--shadow-chrome),
@@ -988,9 +986,7 @@
     gap: 0.65rem;
     min-height: 44px;
     padding: 0.55rem 0.85rem;
-    background:
-      linear-gradient(105deg, var(--glass-sheen), transparent 62%),
-      var(--surface-chrome);
+    background: var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
     -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
@@ -1069,9 +1065,7 @@
     gap: 1rem;
     padding: 0.45rem 0.8rem;
     color: var(--error);
-    background:
-      linear-gradient(105deg, var(--glass-sheen), transparent 62%),
-      var(--surface-chrome);
+    background: var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
     -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
@@ -1115,9 +1109,7 @@
     min-height: 28px;
     padding: 0.3rem 0.7rem;
     color: var(--text-secondary);
-    background:
-      linear-gradient(0deg, var(--glass-sheen), transparent 72%),
-      var(--surface-chrome);
+    background: var(--surface-chrome);
     border-top: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
     -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);

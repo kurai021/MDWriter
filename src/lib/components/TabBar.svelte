@@ -81,9 +81,7 @@
     min-width: 0;
     display: flex;
     align-items: stretch;
-    background:
-      linear-gradient(105deg, var(--glass-sheen), transparent 58%),
-      var(--surface-chrome);
+    background: var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-chrome);
     -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);

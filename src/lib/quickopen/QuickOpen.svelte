@@ -149,9 +149,7 @@
     padding: 0;
     overflow: hidden;
     color: var(--text-primary);
-    background:
-      linear-gradient(145deg, var(--glass-sheen), transparent 54%),
-      var(--surface-floating);
+    background: var(--surface-floating);
     background-clip: padding-box;
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-floating);
