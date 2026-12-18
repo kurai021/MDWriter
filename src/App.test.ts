@@ -43,7 +43,12 @@ describe('MDWriter application shell', () => {
     await fireEvent.click(screen.getByRole('button', { name: /Commands/ }));
     expect(await screen.findByRole('dialog')).toBeTruthy();
 
-    await fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
+    await fireEvent.keyDown(
+      screen.getByRole('combobox', { name: 'Search commands' }),
+      {
+        key: 'Escape',
+      },
+    );
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
@@ -175,5 +180,111 @@ describe('MDWriter application shell', () => {
         screen.getByRole('textbox', { name: 'Markdown editor' }).textContent,
       ).toContain('recovered draft'),
     );
+  });
+
+  it('switches themes explicitly from the selector and the shortcut', async () => {
+    const platform = new MemoryPlatform();
+    render(App, { props: { platform } });
+    const selector = screen.getByRole('combobox', { name: 'Theme' });
+
+    await waitFor(() =>
+      expect(document.documentElement.dataset.theme).toBe('light'),
+    );
+    expect(selector).toHaveProperty('value', 'system');
+
+    await fireEvent.change(selector, { target: { value: 'dark' } });
+    await waitFor(() =>
+      expect(document.documentElement.dataset.theme).toBe('dark'),
+    );
+    expect(document.documentElement.style.colorScheme).toBe('dark');
+
+    await fireEvent.keyDown(window, {
+      key: 'L',
+      ctrlKey: true,
+      shiftKey: true,
+    });
+    await waitFor(() =>
+      expect(document.documentElement.dataset.theme).toBe('light'),
+    );
+
+    await waitFor(async () => {
+      const stored = await platform.readJson<{ theme?: string }>('preferences');
+      expect(stored?.theme).toBe('light');
+    });
+    expect(selector).toHaveProperty('value', 'light');
+  });
+
+  it('toggles from System using the currently applied theme', async () => {
+    const platform = new MemoryPlatform();
+    render(App, { props: { platform } });
+
+    await waitFor(() =>
+      expect(document.documentElement.dataset.theme).toBe('light'),
+    );
+
+    await fireEvent.keyDown(window, {
+      key: 'L',
+      ctrlKey: true,
+      shiftKey: true,
+    });
+
+    await waitFor(() =>
+      expect(document.documentElement.dataset.theme).toBe('dark'),
+    );
+    await waitFor(async () => {
+      const stored = await platform.readJson<{ theme?: string }>('preferences');
+      expect(stored?.theme).toBe('dark');
+    });
+  });
+
+  it('keeps writing modes exclusive and shows the Zen indicator', async () => {
+    const platform = new MemoryPlatform();
+    render(App, { props: { platform } });
+
+    await fireEvent.keyDown(window, {
+      key: 't',
+      ctrlKey: true,
+      altKey: true,
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toContain('TYPEWRITER'),
+    );
+    expect(screen.getByRole('status').textContent).toContain('Ctrl+Alt+T');
+
+    await fireEvent.keyDown(window, {
+      key: 'f',
+      ctrlKey: true,
+      altKey: true,
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toContain('FOCUS'),
+    );
+    expect(screen.getByRole('status').textContent).toContain('Ctrl+Alt+F');
+    expect(screen.getByRole('status').textContent).not.toContain('TYPEWRITER');
+
+    await fireEvent.keyDown(window, {
+      key: 'z',
+      ctrlKey: true,
+      altKey: true,
+    });
+    await waitFor(() => expect(screen.queryByText('MDWriter')).toBeNull());
+
+    const zenIndicator = screen.getByRole('status');
+    expect(zenIndicator.className).toContain('zen-mode-indicator');
+    expect(zenIndicator.textContent).toContain('ZEN');
+    expect(zenIndicator.textContent).toContain('Esc');
+
+    await waitFor(async () => {
+      const stored = await platform.readJson<{
+        zenMode?: boolean;
+        focusMode?: boolean;
+        typewriterMode?: boolean;
+      }>('preferences');
+      expect(stored).toMatchObject({
+        zenMode: true,
+        focusMode: false,
+        typewriterMode: false,
+      });
+    });
   });
 });

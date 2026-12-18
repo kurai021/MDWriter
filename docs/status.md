@@ -16,10 +16,12 @@
 - GFM, tables, task lists, emoji, highlighting, KaTeX math, and Mermaid.
 - Split preview with adjustable/keyboard-resizable proportions and
   editor-only mode.
-- Zen, Focus, and Typewriter modes over the same editor state.
+- Zen, Focus, and Typewriter modes over the same editor state, with exclusive
+  activation and a status-bar mode indicator (including a discreet Zen badge).
 - Central command registry, command palette, conventional keymaps, validated
   keymap overrides, and F1 help.
-- Light/dark/system theme and configurable editor font size.
+- Light/dark/system theme with a visible selector, `Ctrl+Shift+L` toggle,
+  themed CodeMirror/dialog/preview surfaces, and configurable editor font size.
 - Self-contained HTML export with embedded local images and offline math
   fonts.
 - Print/Save as PDF through the system print flow.
@@ -49,13 +51,18 @@ Current automated checks:
 - `cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings`
 - `npm run tauri build` for the host architecture
 
-At the time of this status update, 119 frontend tests and 2 Rust tests pass.
+At the time of this status update, 135 frontend tests and 2 Rust tests pass.
 Local ARM64 `AppImage` and `.deb` artifacts were generated on Arch Linux ARM.
 Native smoke tests were run against the release build and the AppImage under
 Hyprland/Wayland: direct file open, recursive folder browsing, nested relative
-image export, external file-change detection, and recents/scope restoration
-after restart. CI is configured to build and upload both x86_64 and ARM64
-artifacts on Ubuntu 22.04 runners.
+image export, external file-change detection, recents/scope restoration after
+restart, and theme shortcut persistence. CI is configured to build and upload
+both x86_64 and ARM64 artifacts on Ubuntu 22.04 runners.
+
+Browser-based UX checks additionally cover light/dark surfaces, long-list
+keyboard scrolling, mode exclusivity, the Zen indicator, and Typewriter
+centering during continuous typing, wrapped lines, manual scrolling, and tab
+switches.
 
 ## Native permission notes
 

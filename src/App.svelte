@@ -35,9 +35,13 @@
   import HelpDialog from './lib/components/HelpDialog.svelte';
   import { HtmlExportService } from './lib/export';
   import {
+    activeWritingMode,
     DEFAULT_PREFERENCES,
     PreferencesService,
+    writingModePatch,
     type Preferences,
+    type ThemePreference,
+    type WritingMode,
   } from './lib/preferences';
 
   interface Props {
@@ -98,6 +102,7 @@
   const layout = $derived(prefs.layout);
   const splitRatio = $derived(prefs.splitRatio);
   const zenMode = $derived(prefs.zenMode);
+  const writingMode = $derived(activeWritingMode(prefs));
 
   const registry = new CommandRegistry();
   const bindings: KeyBinding[] = [
@@ -107,6 +112,7 @@
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
+    { command: 'theme.toggle', key: 'Mod+Shift+L', context: 'window' },
     {
       command: 'split.moveDividerLeft',
       key: 'Mod+Alt+Left',
@@ -146,6 +152,56 @@
 
   function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
+  }
+
+  function resolvedTheme(): 'light' | 'dark' {
+    const applied = document.documentElement.dataset.theme;
+    if (applied === 'light' || applied === 'dark') return applied;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function setTheme(theme: ThemePreference): void {
+    void preferencesService.update({ theme });
+  }
+
+  function toggleTheme(): void {
+    setTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function onThemeChange(event: Event): void {
+    const value =
+      event.currentTarget instanceof HTMLSelectElement
+        ? event.currentTarget.value
+        : 'system';
+    if (value === 'system' || value === 'light' || value === 'dark') {
+      setTheme(value);
+    }
+  }
+
+  function setWritingMode(mode: WritingMode): void {
+    void preferencesService.update(writingModePatch(mode));
+  }
+
+  function toggleWritingMode(mode: Exclude<WritingMode, 'normal'>): void {
+    setWritingMode(writingMode === mode ? 'normal' : mode);
+  }
+
+  function writingModeLabel(mode: WritingMode): string {
+    if (mode === 'zen') return 'ZEN';
+    if (mode === 'focus') return 'FOCUS';
+    if (mode === 'typewriter') return 'TYPEWRITER';
+    return 'Normal';
+  }
+
+  function writingModeHint(mode: WritingMode): string {
+    if (mode === 'zen') return 'Esc';
+    if (mode === 'focus') return formatKeybinding('Mod+Alt+F', 'linux');
+    if (mode === 'typewriter') {
+      return formatKeybinding('Mod+Alt+T', 'linux');
+    }
+    return formatKeybinding('Mod+Alt+Z', 'linux');
   }
 
   async function openDocumentPath(path: string): Promise<void> {
@@ -449,9 +505,7 @@
     id: 'view.toggleZen',
     title: 'Toggle Zen Mode',
     category: 'View',
-    handler: () => {
-      void preferencesService.update({ zenMode: !prefs.zenMode });
-    },
+    handler: () => toggleWritingMode('zen'),
   });
   registry.register({
     id: 'zen.exit',
@@ -459,24 +513,26 @@
     category: 'View',
     showInPalette: false,
     handler: () => {
-      if (prefs.zenMode) void preferencesService.update({ zenMode: false });
+      if (prefs.zenMode) setWritingMode('normal');
     },
   });
   registry.register({
     id: 'focusMode.toggle',
     title: 'Toggle Focus Mode',
     category: 'View',
-    handler: () => {
-      void preferencesService.update({ focusMode: !prefs.focusMode });
-    },
+    handler: () => toggleWritingMode('focus'),
   });
   registry.register({
     id: 'typewriter.toggle',
     title: 'Toggle Typewriter Mode',
     category: 'View',
-    handler: () => {
-      void preferencesService.update({ typewriterMode: !prefs.typewriterMode });
-    },
+    handler: () => toggleWritingMode('typewriter'),
+  });
+  registry.register({
+    id: 'theme.toggle',
+    title: 'Toggle Light/Dark Theme',
+    category: 'View',
+    handler: toggleTheme,
   });
   registry.register({
     id: 'font.increase',
@@ -551,8 +607,10 @@
     const systemDark = window.matchMedia?.(
       '(prefers-color-scheme: dark)',
     ).matches;
-    document.documentElement.dataset.theme =
+    const theme =
       prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
   }
 
   onMount(() => {
@@ -665,6 +723,17 @@
           ? ' •'
           : ''}
       </span>
+      <select
+        class="theme-select"
+        aria-label="Theme"
+        title="Theme (Ctrl+Shift+L toggles light/dark)"
+        value={prefs.theme}
+        onchange={onThemeChange}
+      >
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
       <button
         type="button"
         class="command-button"
@@ -784,8 +853,24 @@
   {#if !zenMode}
     <footer class="statusbar" role="status">
       <span>{activeDocument?.dirty ? 'Unsaved changes' : 'Saved'}</span>
+      <span
+        class="mode-indicator"
+        aria-label={`Writing mode: ${writingModeLabel(writingMode)}`}
+      >
+        <span>{writingModeLabel(writingMode)}</span>
+        <kbd>{writingModeHint(writingMode)}</kbd>
+      </span>
       <span>{activeFolder ?? 'Markdown'}</span>
     </footer>
+  {:else}
+    <div
+      class="zen-mode-indicator"
+      role="status"
+      aria-label="Writing mode: ZEN"
+    >
+      <span>ZEN</span>
+      <kbd>Esc</kbd>
+    </div>
   {/if}
 </div>
 
@@ -933,6 +1018,20 @@
     opacity: 0.5;
   }
 
+  .theme-select {
+    padding: 0.3rem 0.4rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.35rem;
+    cursor: pointer;
+  }
+
+  .theme-select:hover {
+    color: var(--text);
+    background: var(--selection);
+  }
+
   kbd {
     font-family: inherit;
     font-size: 0.75rem;
@@ -995,5 +1094,33 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+  }
+
+  .mode-indicator kbd,
+  .zen-mode-indicator kbd {
+    font-size: 0.68rem;
+  }
+
+  .zen-mode-indicator {
+    position: fixed;
+    z-index: 10;
+    right: 0.8rem;
+    bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    opacity: 0.42;
+    pointer-events: none;
+    user-select: none;
   }
 </style>
