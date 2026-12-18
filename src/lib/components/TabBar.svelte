@@ -103,8 +103,10 @@
   }
 
   .tab.active {
-    background: var(--surface-workspace);
-    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    background: var(--surface-tab-active);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-edge);
   }
 
   .tab-label {
