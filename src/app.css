@@ -1201,3 +1201,54 @@ html[data-theme='dark'] .decoration {
     background: Canvas !important;
   }
 }
+
+
+/* One continuous meteorite cut shared by editor and preview.
+   The four WebP quadrants compose the approved 1600x1000 surface. */
+html[data-theme='dark'] .split-view {
+  position: relative;
+  isolation: isolate;
+  background-color: #191919;
+  background-image:
+    url('/textures/meteorite-tl.webp'),
+    url('/textures/meteorite-tr.webp'),
+    url('/textures/meteorite-bl.webp'),
+    url('/textures/meteorite-br.webp');
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom;
+  background-size: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Both panes are transparent windows onto the same fixed material. */
+html[data-theme='dark'] .split-view .split-pane {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+html[data-theme='dark'] .split-view .divider {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Disable the earlier per-pane CSS imitation; the parent owns the texture. */
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::before,
+html[data-theme='dark'] .preview-shell::after {
+  display: none;
+}
