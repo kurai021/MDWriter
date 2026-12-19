@@ -56,14 +56,11 @@ html[data-theme='light'] {
   --error: #a44338;
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(255 255 255 / 70%),
-    0 5px 18px rgb(44 42 36 / 4%);
+    inset 0 1px 0 rgb(255 255 255 / 70%), 0 5px 18px rgb(44 42 36 / 4%);
   --shadow-floating:
-    0 16px 44px rgb(44 42 36 / 12%),
-    inset 0 1px 0 rgb(255 255 255 / 76%);
+    0 16px 44px rgb(44 42 36 / 12%), inset 0 1px 0 rgb(255 255 255 / 76%);
   --shadow-palette:
-    0 22px 58px rgb(44 42 36 / 15%),
-    inset 0 1px 0 rgb(255 255 255 / 82%);
+    0 22px 58px rgb(44 42 36 / 15%), inset 0 1px 0 rgb(255 255 255 / 82%);
   --scrim: rgb(27 27 25 / 8%);
   --focus-ring: rgb(31 32 29 / 48%);
 
@@ -280,14 +277,11 @@ select {
     --error: #e2a39b;
 
     --shadow-chrome:
-      inset 0 1px 0 rgb(255 255 255 / 12%),
-      0 5px 18px rgb(0 0 0 / 14%);
+      inset 0 1px 0 rgb(255 255 255 / 12%), 0 5px 18px rgb(0 0 0 / 14%);
     --shadow-floating:
-      0 18px 48px rgb(0 0 0 / 32%),
-      inset 0 1px 0 rgb(255 255 255 / 18%);
+      0 18px 48px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 18%);
     --shadow-palette:
-      0 24px 60px rgb(0 0 0 / 38%),
-      inset 0 1px 0 rgb(255 255 255 / 20%);
+      0 24px 60px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 20%);
     --scrim: rgb(0 0 0 / 10%);
     --focus-ring: rgb(255 255 255 / 45%);
 
@@ -347,14 +341,11 @@ html[data-theme='dark'] {
   --error: #e2a39b;
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(255 255 255 / 12%),
-    0 5px 18px rgb(0 0 0 / 14%);
+    inset 0 1px 0 rgb(255 255 255 / 12%), 0 5px 18px rgb(0 0 0 / 14%);
   --shadow-floating:
-    0 18px 48px rgb(0 0 0 / 32%),
-    inset 0 1px 0 rgb(255 255 255 / 18%);
+    0 18px 48px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 18%);
   --shadow-palette:
-    0 24px 60px rgb(0 0 0 / 38%),
-    inset 0 1px 0 rgb(255 255 255 / 20%);
+    0 24px 60px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 20%);
   --scrim: rgb(0 0 0 / 10%);
   --focus-ring: rgb(255 255 255 / 45%);
 
@@ -400,8 +391,17 @@ html[data-theme='dark'] {
   overflow: hidden;
 }
 
-:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog)::before {
+:where(
+  .topbar,
+  .sidebar,
+  .tabbar,
+  .statusbar,
+  .file-error,
+  .command-palette,
+  .quick-open,
+  .help-dialog,
+  .close-dialog
+)::before {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -418,8 +418,18 @@ html[data-theme='dark'] {
   content: '';
 }
 
-:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-  .command-palette, .quick-open, .help-dialog, .close-dialog) > * {
+:where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )
+  > * {
   position: relative;
   z-index: 1;
 }
@@ -454,10 +464,28 @@ html[data-theme='dark'][data-syntax-colors='true'] {
 }
 
 @media (forced-colors: active) {
-  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-    .command-palette, .quick-open, .help-dialog, .close-dialog)::before,
-  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error,
-    .command-palette, .quick-open, .help-dialog, .close-dialog)::after {
+  :where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )::before,
+  :where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )::after {
     display: none;
   }
 
@@ -508,7 +536,6 @@ html[data-theme='dark'][data-syntax-colors='true'] {
   }
 }
 
-
 /* --------------------------------------------------------------------------
    FIELD JOURNAL — light theme
    Aged washi paper, ink, and restrained coffee traces. CSS-only material.
@@ -537,14 +564,11 @@ html[data-theme='light'] {
   --focus-ring: rgb(117 79 46 / 55%);
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(255 251 237 / 72%),
-    0 3px 14px rgb(76 57 32 / 7%);
+    inset 0 1px 0 rgb(255 251 237 / 72%), 0 3px 14px rgb(76 57 32 / 7%);
   --shadow-floating:
-    0 18px 46px rgb(72 53 29 / 16%),
-    inset 0 1px 0 rgb(255 251 237 / 80%);
+    0 18px 46px rgb(72 53 29 / 16%), inset 0 1px 0 rgb(255 251 237 / 80%);
   --shadow-palette:
-    0 24px 62px rgb(72 53 29 / 20%),
-    inset 0 1px 0 rgb(255 251 237 / 86%);
+    0 24px 62px rgb(72 53 29 / 20%), inset 0 1px 0 rgb(255 251 237 / 86%);
 
   --paper-sheet: #f0e6d2;
   --paper-preview: #f4ecd9;
@@ -691,12 +715,17 @@ html[data-theme='light'] .decoration {
 html[data-theme='light'] .stain {
   position: relative;
   opacity: 0.35;
-  filter: sepia(200%) brightness(360%) contrast(130%) hue-rotate(-15deg) grayscale(20%);
+  filter: sepia(200%) brightness(360%) contrast(130%) hue-rotate(-15deg)
+    grayscale(20%);
   background: #eee;
   mix-blend-mode: darken;
-  -webkit-mask: radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%), radial-gradient(#0004, #0000) 10% 25% / 17% 21%, radial-gradient(#0006, #0000) 30% 30% / 20% 20%, radial-gradient(#000c, #0000), radial-gradient(farthest-side, #0000 80%, #000);
+  -webkit-mask:
+    radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%),
+    radial-gradient(#0004, #0000) 10% 25% / 17% 21%,
+    radial-gradient(#0006, #0000) 30% 30% / 20% 20%,
+    radial-gradient(#000c, #0000),
+    radial-gradient(farthest-side, #0000 80%, #000);
 }
-
 
 /* Coffee stain inspired by Alvaro Montoro's broken-ring + splash technique. */
 html[data-theme='light'] .stain .paper-coffee-stain {
@@ -707,8 +736,17 @@ html[data-theme='light'] .stain .paper-coffee-stain {
   width: 80%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 70% 20%, #00f 10%, #0000 0), radial-gradient(circle at 81% 40%, #00f 6%, #0000 0), radial-gradient(circle at 20% 20%, #00f 6%, #0000 0), #fff;
-  box-shadow: inset 5vmin -0.75vmin 0 -2.75vmin #006, inset -1vmin -1vmin blue, inset -1.5vmin 2.5vmin blue, 1vmin 2vmin blue, -1vmin 2vmin 0 -1vmin blue, 0 0 0 16vmin #fff;
+  background:
+    radial-gradient(circle at 70% 20%, #00f 10%, #0000 0),
+    radial-gradient(circle at 81% 40%, #00f 6%, #0000 0),
+    radial-gradient(circle at 20% 20%, #00f 6%, #0000 0), #fff;
+  box-shadow:
+    inset 5vmin -0.75vmin 0 -2.75vmin #006,
+    inset -1vmin -1vmin blue,
+    inset -1.5vmin 2.5vmin blue,
+    1vmin 2vmin blue,
+    -1vmin 2vmin 0 -1vmin blue,
+    0 0 0 16vmin #fff;
   filter: blur(1.5vmin) contrast(500);
 }
 
@@ -719,7 +757,13 @@ html[data-theme='light'] .stain .paper-coffee-splash {
   position: relative;
   width: 12vmin;
   aspect-ratio: 1;
-  background: repeating-conic-gradient(#00f 0 3%, #0000 0 11%), repeating-conic-gradient(#0000 0 5%, #00f 0 7%) 50% / 60% 60%, repeating-conic-gradient(#0000 0 7%, #00f 0 9%) 50% / 70% 70%, repeating-conic-gradient(#0000 0 11%, #00f 0 13%) 50% / 80% 80%, radial-gradient(#00f 22%, #0000 0), #fff;
+  background:
+    repeating-conic-gradient(#00f 0 3%, #0000 0 11%),
+    repeating-conic-gradient(#0000 0 5%, #00f 0 7%) 50% / 60% 60%,
+    repeating-conic-gradient(#0000 0 7%, #00f 0 9%) 50% / 70% 70%,
+    repeating-conic-gradient(#0000 0 11%, #00f 0 13%) 50% / 80% 80%,
+    radial-gradient(#00f 22%, #0000 0),
+    #fff;
   filter: blur(0.78vmin) contrast(50) drop-shadow(0 0 0.75vmin #f008);
   box-shadow: 0 0 0 6vmin #fff;
   mix-blend-mode: darken;
@@ -799,13 +843,8 @@ html[data-theme='light'] .file-error {
   backdrop-filter: none;
 }
 
-html[data-theme='light'] :where(
-  .topbar,
-  .sidebar,
-  .tabbar,
-  .statusbar,
-  .file-error
-)::before {
+html[data-theme='light']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
   display: none;
 }
 
@@ -846,7 +885,6 @@ html[data-theme='light'] .close-dialog {
 }
 
 /* Zen leaves only the page: retain all paper materials, remove the app furniture. */
-
 
 /* A quiet red-brown margin rule, like a field notebook, only on wide layouts. */
 @media (min-width: 1100px) {
@@ -924,7 +962,6 @@ html[data-theme='light'] .preview-shell .preview th {
   }
 }
 
-
 /* --------------------------------------------------------------------------
    METEORITE — dark theme
    A restrained Widmanstätten-inspired iron/nickel surface, CSS-generated.
@@ -962,15 +999,12 @@ html[data-theme='dark'] {
   --error: #d69b92;
 
   --shadow-chrome:
-    inset 0 1px 0 rgb(74 74 74 / 20%),
-    inset 0 -1px 0 rgb(16 16 16 / 55%),
+    inset 0 1px 0 rgb(74 74 74 / 20%), inset 0 -1px 0 rgb(16 16 16 / 55%),
     0 5px 18px rgb(0 0 0 / 30%);
   --shadow-floating:
-    0 18px 48px rgb(0 0 0 / 48%),
-    inset 0 1px 0 rgb(74 74 74 / 26%);
+    0 18px 48px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(74 74 74 / 26%);
   --shadow-palette:
-    0 24px 64px rgb(0 0 0 / 58%),
-    inset 0 1px 0 rgb(74 74 74 / 30%);
+    0 24px 64px rgb(0 0 0 / 58%), inset 0 1px 0 rgb(74 74 74 / 30%);
 
   --meteorite-base: #101010;
   --meteorite-deep: #191919;
@@ -1152,8 +1186,7 @@ html[data-theme='dark'] .file-error {
 
 html[data-theme='dark'] .tabbar .tab.active {
   background:
-    linear-gradient(135deg, rgb(74 74 74 / 18%), transparent 72%),
-    #292929;
+    linear-gradient(135deg, rgb(74 74 74 / 18%), transparent 72%), #292929;
   box-shadow:
     inset 0 1px 0 rgb(74 74 74 / 34%),
     inset 0 -1px 0 rgb(16 16 16 / 25%);
@@ -1202,14 +1235,13 @@ html[data-theme='dark'] .decoration {
   }
 }
 
-
 /* Single vector meteorite texture shared by editor and preview. */
 html[data-theme='dark'] .split-view {
   position: relative;
   isolation: isolate;
   background-image:
-    url("/textures/meteorite-widmanstatten.svg"),
-    linear-gradient(to bottom right, #0A0A0A, #141414, #1f1f1f, #212121);
+    url('/textures/meteorite-widmanstatten.svg'),
+    linear-gradient(to bottom right, #0a0a0a, #141414, #1f1f1f, #212121);
   background-size: contain;
   background-position: center center;
   background-repeat: repeat;
@@ -1242,7 +1274,6 @@ html[data-theme='dark'] .preview-shell::before,
 html[data-theme='dark'] .preview-shell::after {
   display: none;
 }
-
 
 /* CodeMirror search panel — integrated with both writing materials. */
 .cm-panels {

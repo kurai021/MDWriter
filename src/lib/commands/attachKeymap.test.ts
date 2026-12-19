@@ -73,13 +73,12 @@ describe('attachKeymap', () => {
     });
     const detach = attachKeymap(window, {
       registry,
-      bindings: [
-        { command: 'document.undo', key: 'Mod+Z', context: 'search' },
-      ],
+      bindings: [{ command: 'document.undo', key: 'Mod+Z', context: 'search' }],
       getContext: () => 'search',
       targetOS: 'linux',
     });
     const button = document.createElement('button');
+    document.body.append(button);
     button.focus();
     const event = new KeyboardEvent('keydown', {
       key: 'z',

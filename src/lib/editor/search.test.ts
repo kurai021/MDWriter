@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { undo } from '@codemirror/commands';
-import {
-  replaceAll,
-  SearchQuery,
-  setSearchQuery,
-} from '@codemirror/search';
+import { replaceAll, SearchQuery, setSearchQuery } from '@codemirror/search';
 import { EditorView } from '@codemirror/view';
 import { createDocumentEditorState } from './createDocumentEditorState';
 import { EditorCommandBridge } from './EditorCommandBridge';
@@ -101,9 +97,7 @@ describe('document search', () => {
     });
     view.dispatch({ effects: setSearchQuery.of(caseSensitive) });
     replaceAll(view);
-    expect(view.state.doc.toString()).toBe(
-      'Section 1\nchapter 2\nSection 3',
-    );
+    expect(view.state.doc.toString()).toBe('Section 1\nchapter 2\nSection 3');
 
     const regexp = new SearchQuery({
       search: 'Section (\\d)',
@@ -112,8 +106,6 @@ describe('document search', () => {
     });
     view.dispatch({ effects: setSearchQuery.of(regexp) });
     replaceAll(view);
-    expect(view.state.doc.toString()).toBe(
-      'Part 1\nchapter 2\nPart 3',
-    );
+    expect(view.state.doc.toString()).toBe('Part 1\nchapter 2\nPart 3');
   });
 });

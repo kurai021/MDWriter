@@ -89,6 +89,8 @@ describe('MDWriter application shell', () => {
       return field as HTMLInputElement;
     });
 
+    findField.focus();
+    expect(document.activeElement).toBe(findField);
     await fireEvent.input(findField, { target: { value: 'alpha' } });
     await fireEvent.keyDown(findField, { key: 'b', ctrlKey: true });
 
@@ -231,9 +233,7 @@ describe('MDWriter application shell', () => {
       const stored = await platform.readJson<{ theme?: string }>('preferences');
       expect(stored?.theme).toBe('light');
     });
-    expect(
-      screen.getByRole('button', { name: 'Theme: Light' }),
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Theme: Light' })).toBeTruthy();
   });
 
   it('toggles from System using the currently applied theme', async () => {

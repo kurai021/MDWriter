@@ -27,9 +27,7 @@
   async function openMenu(): Promise<void> {
     open = true;
     await tick();
-    menu
-      ?.querySelector<HTMLButtonElement>('[aria-checked="true"]')
-      ?.focus();
+    menu?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
   }
 
   async function closeMenu(restoreFocus = false): Promise<void> {
@@ -57,7 +55,8 @@
     if (!open) return;
 
     const buttons = [
-      ...(menu?.querySelectorAll<HTMLButtonElement>('[data-theme-option]') ?? []),
+      ...(menu?.querySelectorAll<HTMLButtonElement>('[data-theme-option]') ??
+        []),
     ];
     const currentIndex = buttons.indexOf(
       document.activeElement as HTMLButtonElement,

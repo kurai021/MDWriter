@@ -34,7 +34,10 @@ export class HtmlExportService {
         throw new Error(`Could not embed images: ${imageErrors.join('; ')}`);
       }
 
-      const css = await buildExportCss(rendered.includes('katex'), syntaxColors);
+      const css = await buildExportCss(
+        rendered.includes('katex'),
+        syntaxColors,
+      );
       const html = buildHtmlDocument(
         documentSnapshot.name,
         host.innerHTML,

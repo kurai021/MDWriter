@@ -120,7 +120,11 @@
     { command: 'document.redo', key: 'Mod+Y', context: 'search' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
     { command: 'theme.toggle', key: 'Mod+Shift+L', context: 'window' },
-    { command: 'syntax.toggleColors', key: 'Mod+Alt+Shift+C', context: 'window' },
+    {
+      command: 'syntax.toggleColors',
+      key: 'Mod+Alt+Shift+C',
+      context: 'window',
+    },
     {
       command: 'split.moveDividerLeft',
       key: 'Mod+Alt+Left',
@@ -168,7 +172,10 @@
     if (helpOpen || closeRequest) return 'dialog';
 
     const activeElement = document.activeElement;
-    if (activeElement instanceof Element && activeElement.closest('.cm-search')) {
+    if (
+      activeElement instanceof Element &&
+      activeElement.closest('.cm-search')
+    ) {
       // Search inputs retain their native text-editing undo behavior. Search
       // panel buttons use the document history commands instead.
       if (
@@ -799,10 +806,7 @@
           ? ' •'
           : ''}
       </span>
-      <ThemeSelector
-        value={prefs.theme}
-        onchange={setTheme}
-      />
+      <ThemeSelector value={prefs.theme} onchange={setTheme} />
       <button
         type="button"
         class="command-button"
