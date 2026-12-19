@@ -62,6 +62,39 @@ describe('attachKeymap', () => {
     detach();
   });
 
+  it('dispatches search-panel history bindings in the search context', async () => {
+    const registry = new CommandRegistry();
+    const handler = vi.fn();
+    registry.register({
+      id: 'document.undo',
+      title: 'Undo Document Change',
+      contexts: ['search'],
+      handler,
+    });
+    const detach = attachKeymap(window, {
+      registry,
+      bindings: [
+        { command: 'document.undo', key: 'Mod+Z', context: 'search' },
+      ],
+      getContext: () => 'search',
+      targetOS: 'linux',
+    });
+    const button = document.createElement('button');
+    button.focus();
+    const event = new KeyboardEvent('keydown', {
+      key: 'z',
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    button.dispatchEvent(event);
+
+    await vi.waitFor(() => expect(handler).toHaveBeenCalledOnce());
+    expect(event.defaultPrevented).toBe(true);
+    detach();
+    button.remove();
+  });
+
   it('stops dispatching after detachment', () => {
     const registry = new CommandRegistry();
     const handler = vi.fn();
