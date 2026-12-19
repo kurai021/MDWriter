@@ -83,7 +83,7 @@ describe('document search', () => {
     view.dispatch({ effects: setSearchQuery.of(caseSensitive) });
     replaceAll(view);
     expect(view.state.doc.toString()).toBe(
-      'Section 1\\nchapter 2\\nSection 3',
+      'Section 1\nchapter 2\nSection 3',
     );
 
     const regexp = new SearchQuery({
@@ -94,7 +94,7 @@ describe('document search', () => {
     view.dispatch({ effects: setSearchQuery.of(regexp) });
     replaceAll(view);
     expect(view.state.doc.toString()).toBe(
-      'Part 1\\nchapter 2\\nPart 3',
+      'Part 1\nchapter 2\nPart 3',
     );
   });
 });
