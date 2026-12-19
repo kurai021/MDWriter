@@ -1,3 +1,4 @@
+import { redo, undo } from '@codemirror/commands';
 import { openSearchPanel } from '@codemirror/search';
 import type { EditorView } from '@codemirror/view';
 import { runMarkdownCommand } from './markdownCommands';
@@ -16,6 +17,14 @@ export class EditorCommandBridge {
 
   openFind(): boolean {
     return this.view ? openSearchPanel(this.view) : false;
+  }
+
+  undo(): boolean {
+    return this.view ? undo(this.view) : false;
+  }
+
+  redo(): boolean {
+    return this.view ? redo(this.view) : false;
   }
 
   openReplace(): boolean {
