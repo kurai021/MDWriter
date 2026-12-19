@@ -1,0 +1,2 @@
+   Compiling mdwriter v0.1.0 (/home/kurai021/Projects/MDWriter/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.11s

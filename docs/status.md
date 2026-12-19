@@ -57,6 +57,8 @@ Current automated checks:
 - `cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings`
 - `npm run tauri build` for the host architecture
 
+Dated evidence-backed test sessions are indexed in [QA history](quality/qa/README.md).
+
 At the time of this status update, 135 frontend tests and 2 Rust tests pass.
 Local ARM64 `AppImage` and `.deb` artifacts were generated on Arch Linux ARM.
 Native smoke tests were run against the release build and the AppImage under

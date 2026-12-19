@@ -1,0 +1,30 @@
+Native Tauri/WebKitGTK checks (isolated XDG data/config/cache)
+===========================================================
+
+Core search/replace on a file:
+  after single replace: 'omega beta alpha\n'
+  after replace all:    'omega beta omega\n'
+  after undo:           'omega beta alpha\n'
+  after redo:           'omega beta omega\n'
+
+CRLF + BOM after replace-all and save:
+  BOM: True
+  CRLF count: 4
+  bare LF count: 0
+  has alpha: False
+  has omega: True
+  bytes: b'\xef\xbb\xbf# T\r\n\r\nomega\r\nbeta omega\r\n'
+
+Unicode after replace-all and save:
+  before: "canción ñandú déjà vu\nCANCIÓN ÑANDÚ DÉJÀ VU\n"
+  after:  "canción leon déjà vu\nCANCIÓN leon DÉJÀ VU\n"
+
+Bug 1 reproduction (Ctrl+B in Find field, saved file):
+  '****alpha beta alpha\n'
+
+Bug 2 reproduction (Ctrl+Z with replace-all button focused, saved file):
+  'omega beta omega\n'
+
+Packaged artifacts:
+  AppImage: MDWriter_0.1.0_aarch64.AppImage (108.45 MiB)
+  deb:      MDWriter_0.1.0_arm64.deb (6.18 MiB)

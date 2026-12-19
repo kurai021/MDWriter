@@ -1,0 +1,568 @@
+
+> mdwriter@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/kurai021/Projects/MDWriter
+
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:124:4 Elements with the 'menu' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:292:2 Unused CSS selector "html[data-theme='light'] .theme-trigger"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:301:2 Unused CSS selector "html[data-theme='light'] .theme-trigger:hover"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:302:2 Unused CSS selector "html[data-theme='light'] .theme-trigger[aria-expanded='true']"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:308:2 Unused CSS selector "html[data-theme='light'] .theme-menu"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:318:2 Unused CSS selector "html[data-theme='light'] .theme-option:hover"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:319:2 Unused CSS selector "html[data-theme='light'] .theme-option:focus-visible"
+https://svelte.dev/e/css_unused_selector
+9:25:25 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:320:2 Unused CSS selector "html[data-theme='light'] .theme-option[aria-checked='true']"
+https://svelte.dev/e/css_unused_selector
+ ❯ src/App.test.ts (12 tests | 1 failed) 1073ms
+   ❯ MDWriter application shell (12)
+     × switches themes explicitly from the selector and the shortcut 60ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.ts > MDWriter application shell > switches themes explicitly from the selector and the shortcut
+TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Theme"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"topbar svelte-1n46o8q"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Open":
+  [36m<button[39m
+    [33mclass[39m=[32m"action svelte-1n46o8q"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Save":
+  [36m<button[39m
+    [33mclass[39m=[32m"action svelte-1n46o8q"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Theme: System":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"menu"[39m
+    [33maria-label[39m=[32m"Theme: System"[39m
+    [33mclass[39m=[32m"theme-trigger svelte-m466h8"[39m
+    [33mtitle[39m=[32m"Choose application theme"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Commands Ctrl+Shift+P":
+  [36m<button[39m
+    [33mclass[39m=[32m"command-button svelte-1n46o8q"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Open folder":
+  [36m<button[39m
+    [33mclass[39m=[32m"root-button svelte-1mx2e8h"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Close Untitled-1":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Close Untitled-1"[39m
+    [33mclass[39m=[32m"close svelte-1wwzsr0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "New document":
+  [36m<button[39m
+    [33maria-label[39m=[32m"New document"[39m
+    [33mclass[39m=[32m"new-tab svelte-1wwzsr0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  [36m<aside[39m
+    [33mclass[39m=[32m"sidebar svelte-1n46o8q"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tablist:
+
+  Name "Sidebar views":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Sidebar views"[39m
+    [33mclass[39m=[32m"sidebar-tabs svelte-1n46o8q"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  Name "Open documents":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Open documents"[39m
+    [33mclass[39m=[32m"tabbar svelte-1wwzsr0"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tab:
+
+  Name "Files":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mclass[39m=[32m"svelte-1n46o8q active"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Recents":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"svelte-1n46o8q"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Untitled-1":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mclass[39m=[32m"tab-label svelte-1wwzsr0"[39m
+    [33mdata-active-tab[39m=[32m"true"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"empty svelte-1mx2e8h"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"editor-pane svelte-1n46o8q"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Markdown editor":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Markdown editor"[39m
+    [33maria-multiline[39m=[32m"true"[39m
+    [33mautocapitalize[39m=[32m"off"[39m
+    [33mautocorrect[39m=[32m"off"[39m
+    [33mclass[39m=[32m"cm-content cm-lineWrapping"[39m
+    [33mcontenteditable[39m=[32m"true"[39m
+    [33mdata-language[39m=[32m"markdown"[39m
+    [33mrole[39m=[32m"textbox"[39m
+    [33mspellcheck[39m=[32m"false"[39m
+    [33mstyle[39m=[32m"tab-size: 2;"[39m
+    [33mtranslate[39m=[32m"no"[39m
+    [33mwritingsuggestions[39m=[32m"false"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  separator:
+
+  Name "Resize editor and preview":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Resize editor and preview"[39m
+    [33maria-orientation[39m=[32m"vertical"[39m
+    [33maria-valuemax[39m=[32m"80"[39m
+    [33maria-valuemin[39m=[32m"20"[39m
+    [33maria-valuenow[39m=[32m"50"[39m
+    [33mclass[39m=[32m"divider svelte-qscfzl"[39m
+    [33mrole[39m=[32m"separator"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  document:
+
+  Name "Markdown preview":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Markdown preview"[39m
+    [33mclass[39m=[32m"preview markdown-body svelte-1q22lyu"[39m
+    [33mrole[39m=[32m"document"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<footer[39m
+    [33mclass[39m=[32m"statusbar svelte-1n46o8q"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-frame svelte-1n46o8q"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar svelte-1n46o8q"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"brand svelte-1n46o8q"[39m
+        [36m>[39m
+          [0mMDWriter[0m
+        [36m</span>[39m
+        [0m [0m
+        [36m<button[39m
+          [33mclass[39m=[32m"action svelte-1n46o8q"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mOpen[0m
+        [36m</button>[39m
+        [0m [0m
+        [36m<button[39m
+          [33mclass[39m=[32m"action svelte-1n46o8q"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSave[0m
+        [36m</button>[39m
+        [0m [0m
+        [36m<span[39m
+          [33mclass[39m=[32m"document-title svelte-1n46o8q"[39m
+        [36m>[39m
+          [0mUntitled-1[0m
+        [36m</span>[39m
+        [0m [0m
+        [36m<div[39m
+          [33mclass[39m=[32m"theme-picker svelte-m466h8"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-haspopup[39m=[32m"menu"[39m
+            [33maria-label[39m=[32m"Theme: System"[39m
+            [33mclass[39m=[32m"theme-trigger svelte-m466h8"[39m
+            [33mtitle[39m=[32m"Choose application theme"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mSystem[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"svelte-m466h8"[39m
+              [33mviewBox[39m=[32m"0 0 12 12"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m2.5 4.5 3.5 3 3.5-3"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+          [0m [0m
+        [36m</div>[39m
+        [0m [0m
+        [36m<button[39m
+          [33mclass[39m=[32m"command-button svelte-1n46o8q"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mCommands[0m
+          [36m</span>[39m
+          [0m [0m
+          [36m<kbd[39m
+            [33mclass[39m=[32m"svelte-1n46o8q"[39m
+          [36m>[39m
+            [0mCtrl+Shift+P[0m
+          [36m</kbd>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [0m [0m
+      [0m [0m
+      [36m<div[39m
+        [33mclass[39m=[32m"workspace svelte-1n46o8q"[39m
+      [36m>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"sidebar svelte-1n46o8q"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Sidebar views"[39m
+            [33mclass[39m=[32m"sidebar-tabs svelte-1n46o8q"[39m
+            [33mrole[39m=[32m"tablist"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-selected[39m=[32m"true"[39m
+              [33mclass[39m=[32m"svelte-1n46o8q active"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mFiles[0m
+            [36m</button>[39m
+            [0m [0m
+            [36m<button[39m
+              [33maria-selected[39m=[32m"false"[39m
+              [33mclass[39m=[32m"svelte-1n46o8q"[39m
+              [33mrole[39m=[32m"tab"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRecents[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [0m [0m
+          [36m<div[39m
+            [33mclass[39m=[32m"sidebar-content svelte-1n46o8q"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"File explorer"[39m
+              [33mclass[39m=[32m"file-tree svelte-1mx2e8h"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"tree-header svelte-1mx2e8h"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"root-button svelte-1mx2e8h"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mOpen folder[0m
+                [36m</button>[39m
+                [0m [0m
+              [36m</div>[39m
+              [0m [0m
+              [36m<p[39m
+                [33mclass[39m=[32m"empty svelte-1mx2e8h"[39m
+              [36m>[39m
+                [0mOpen a folder to browse your Markdown files.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</aside>[39m
+        [0m [0m
+        [36m<div[39m
+          [33mclass[39m=[32m"editor-column svelte-1n46o8q"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Open documents"[39m
+            [33mclass[39m=[32m"tabbar svelte-1wwzsr0"[39m
+            [33mrole[39m=[32m"tablist"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"tabs svelte-1wwzsr0"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"tab svelte-1wwzsr0 active"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-selected[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"tab-label svelte-1wwzsr0"[39m
+                  [33mdata-active-tab[39m=[32m"true"[39m
+                  [33mrole[39m=[32m"tab"[39m
+                  [33mtabindex[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"name svelte-1wwzsr0"[39m
+                  [36m>[39m
+                    [0mUntitled-1[0m
+                  [36m</span>[39m
+                  [0m [0m
+                [36m</button>[39m
+                [0m [0m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close Untitled-1"[39m
+                  [33mclass[39m=[32m"close svelte-1wwzsr0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m×[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [0m[0m
+            [36m</div>[39m
+            [0m [0m
+            [36m<button[39m
+              [33maria-label[39m=[32m"New document"[39m
+              [33mclass[39m=[32m"new-tab svelte-1wwzsr0"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [0m [0m
+          [36m<main[39m
+            [33mclass[39m=[32m"editor-pane svelte-1n46o8q"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"split-view svelte-qscfzl"[39m
+              [33mstyle[39m=[32m"grid-template-columns: minmax(0px, 0.5fr) 6px minmax(0px, 0.5fr);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"split-pane svelte-qscfzl"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"editor-host svelte-16ely8w"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"cm-editor ͼ1 ͼ2 "[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33maria-live[39m=[32m"polite"[39m
+                      [33mclass[39m=[32m"cm-announced"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"cm-scroller"[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33maria-label[39m=[32m"Markdown editor"[39m
+                        [33maria-multiline[39m=[32m"true"[39m
+                        [33mautocapitalize[39m=[32m"off"[39m
+                        [33mautocorrect[39m=[32m"off"[39m
+                        [33mclass[39m=[32m"cm-content cm-lineWrapping"[39m
+                        [33mcontenteditable[39m=[32m"true"[39m
+                        [33mdata-language[39m=[32m"markdown"[39m
+                        [33mrole[39m=[32m"textbox"[39m
+                        [33mspellcheck[39m=[32m"false"[39m
+                        [33mstyle[39m=[32m"tab-size: 2;"[39m
+                        [33mtranslate[39m=[32m"no"[39m
+                        [33mwritingsuggestions[39m=[32m"false"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"cm-line cm-activeLine"[39m
+                        [36m>[39m
+                          [36m<br />[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [0m [0m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Resize editor and preview"[39m
+                [33maria-orientation[39m=[32m"vertical"[39m
+                [33maria-valuemax[39m=[32m"80"[39m
+                [33maria-valuemin[39m=[32m"20"[39m
+                [33maria-valuenow[39m=[32m"50"[39m
+                [33mclass[39m=[32m"divider svelte-qscfzl"[39m
+                [33mrole[39m=[32m"separator"[39m
+                [33mtabindex[39m=[32m"0"[39m
+              [36m/>[39m
+              [0m [0m
+              [36m<div[39m
+                [33mclass[39m=[32m"split-pane svelte-qscfzl"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"preview-shell svelte-1q22lyu"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"decoration"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"stain"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"paper-coffee-stain"[39m
+                      [36m/>[39m
+                      [0m [0m
+                      [36m<div[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"paper-coffee-splash"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [0m [0m
+                  [0m [0m
+                  [0m  [0m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"Markdown preview"[39m
+                    [33mclass[39m=[32m"preview markdown-body svelte-1q22lyu"[39m
+                    [33mrole[39m=[32m"document"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</main>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [0m [0m
+      [36m<footer[39m
+        [33mclass[39m=[32m"statusbar svelte-1n46o8q"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"svelte-1n46o8q"[39m
+        [36m>[39m
+          [0mSaved[0m
+        [36m</span>[39m
+        [0m [0m
+        [36m<span[39m
+          [33maria-label[39m=[32m"Writing mode: Normal"[39m
+          [33mclass[39m=[32m"mode-indicator svelte-1n46o8q"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"svelte-1n46o8q"[39m
+          [36m>[39m
+            [0mNormal[0m
+          [36m</span>[39m
+          [0m [0m
+          [36m<kbd[39m
+            [33mclass[39m=[32m"svelte-1n46o8q"[39m
+          [36m>[39m
+            [0mCtrl+Alt+Z[0m
+          [36m</kbd>[39m
+        [36m</span>[39m
+        [0m [0m
+        [36m<span[39m
+          [33mclass[39m=[32m"svelte-1n46o8q"[39m
+        [36m>[39m
+          [0mMarkdown[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+    [0m [0m
+    [0m [0m
+    [0m [0m
+    [0m [0m
+    [0m[0m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.ts:188:29
+    186|     const platform = new MemoryPlatform();
+    187|     render(App, { props: { platform } });
+    188|     const selector = screen.getByRole('combobox', { name: 'Theme' });
+       |                             ^
+    189|
+    190|     await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 29 passed (30)
+      Tests  1 failed | 139 passed (140)
+   Start at  21:25:23
+   Duration  3.52s (environment 56%, transform 18%, import 13%, tests 13%, setup 1%)
+
+Environment  jsdom was created 30 times · 14.23s total, 56% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
