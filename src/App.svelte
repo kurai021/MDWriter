@@ -36,6 +36,7 @@
   import SplitView from './lib/components/SplitView.svelte';
   import HelpDialog from './lib/components/HelpDialog.svelte';
   import { HtmlExportService } from './lib/export';
+  import { getWritingStatistics } from './lib/editor/writingStatistics';
   import {
     activeWritingMode,
     DEFAULT_PREFERENCES,
@@ -95,6 +96,16 @@
   const activeDocument = $derived(
     snapshot.documents.find((document) => document.id === snapshot.activeId),
   );
+  const writingStats = $derived.by(() => {
+    if (!activeDocument) return null;
+    const state = manager.getEditorState(activeDocument.id);
+    const selection = state.selection.main;
+    return getWritingStatistics(
+      state.doc.toString(),
+      selection.empty ? '' : state.sliceDoc(selection.from, selection.to),
+    );
+  });
+
   const previewSource = $derived(
     activeDocument
       ? editorContent(manager.getEditorState(activeDocument.id))
@@ -933,7 +944,32 @@
         <span>{writingModeLabel(writingMode)}</span>
         <kbd>{writingModeHint(writingMode)}</kbd>
       </span>
-      <span>{activeFolder ?? 'Markdown'}</span>
+      <span class="statusbar-location">{activeFolder ?? 'Markdown'}</span>
+      {#if writingStats}
+        <div class="writing-stats" aria-label="Writing statistics">
+          {#if prefs.showWordCount}
+            <span title="Words in document">{writingStats.words} words</span>
+          {/if}
+          {#if prefs.showCharacterCount}
+            <span title="Characters in document">{writingStats.characters} chars</span>
+          {/if}
+          {#if prefs.showReadingTime && writingStats.words > 0}
+            <span title="Estimated reading time">~{writingStats.readingMinutes} min read</span>
+          {/if}
+          {#if prefs.showSelectionCount && writingStats.selectionCharacters > 0}
+            <span title="Selected text">{writingStats.selectionWords} words · {writingStats.selectionCharacters} chars selected</span>
+          {/if}
+        </div>
+      {/if}
+      <details class="statusbar-settings">
+        <summary aria-label="Configure status bar" title="Configure status bar">···</summary>
+        <div class="statusbar-menu" role="group" aria-label="Visible statistics">
+          <label><input type="checkbox" checked={prefs.showWordCount} onchange={(event) => preferencesService.update({ showWordCount: event.currentTarget.checked })} /> Word count</label>
+          <label><input type="checkbox" checked={prefs.showCharacterCount} onchange={(event) => preferencesService.update({ showCharacterCount: event.currentTarget.checked })} /> Character count</label>
+          <label><input type="checkbox" checked={prefs.showReadingTime} onchange={(event) => preferencesService.update({ showReadingTime: event.currentTarget.checked })} /> Reading time</label>
+          <label><input type="checkbox" checked={prefs.showSelectionCount} onchange={(event) => preferencesService.update({ showSelectionCount: event.currentTarget.checked })} /> Selection count</label>
+        </div>
+      </details>
     </footer>
   {:else}
     <div
@@ -1177,10 +1213,75 @@
     font-size: 0.72rem;
   }
 
-  .statusbar span:last-child {
+  .statusbar-location {
+    min-width: 0;
+    flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .writing-stats {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    flex: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .statusbar-settings {
+    position: relative;
+    flex: none;
+  }
+
+  .statusbar-settings summary {
+    width: 1.5rem;
+    color: var(--text-muted);
+    text-align: center;
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-control);
+  }
+
+  .statusbar-settings summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .statusbar-settings summary:hover,
+  .statusbar-settings[open] summary {
+    color: var(--text-primary);
+    background: var(--state-hover);
+  }
+
+  .statusbar-menu {
+    position: absolute;
+    z-index: 30;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    display: grid;
+    gap: 0.55rem;
+    min-width: 11rem;
+    padding: 0.75rem;
+    color: var(--text-primary);
+    background: var(--surface-chrome);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-chrome);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+  }
+
+  .statusbar-menu label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+  }
+
+  .statusbar-menu input {
+    accent-color: var(--text-primary);
   }
 
   .mode-indicator {
