@@ -30,7 +30,10 @@ export class EditorCommandBridge {
   goToPosition(position: number): boolean {
     if (!this.view) return false;
 
-    const boundedPosition = Math.max(0, Math.min(position, this.view.state.doc.length));
+    const boundedPosition = Math.max(
+      0,
+      Math.min(position, this.view.state.doc.length),
+    );
     this.view.dispatch({
       selection: { anchor: boundedPosition },
       effects: EditorView.scrollIntoView(boundedPosition, { y: 'start' }),

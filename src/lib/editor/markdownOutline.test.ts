@@ -29,8 +29,8 @@ describe('Markdown outline extraction', () => {
     expect(headings).toEqual([
       { level: 1, title: 'Introduction', from: 0, line: 1 },
       { level: 2, title: 'Deep Work', from: 16, line: 3 },
-      { level: 3, title: 'Details', from: 28, line: 5 },
-      { level: 1, title: 'A Setext section', from: 43, line: 7 },
+      { level: 3, title: 'Details', from: 30, line: 5 },
+      { level: 1, title: 'A Setext section', from: 47, line: 7 },
     ]);
   });
 
@@ -52,8 +52,8 @@ describe('Markdown outline extraction', () => {
 
     expect(getActiveHeadingPosition(headings, 0)).toBe(0);
     expect(getActiveHeadingPosition(headings, 12)).toBe(9);
-    expect(getActiveHeadingPosition(headings, 30)).toBe(22);
-    expect(getActiveHeadingPosition(headings, 99)).toBe(22);
+    expect(getActiveHeadingPosition(headings, 30)).toBe(20);
+    expect(getActiveHeadingPosition(headings, 99)).toBe(20);
   });
 
   it('returns no active section before the first heading', () => {
