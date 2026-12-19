@@ -1207,11 +1207,12 @@ html[data-theme='dark'] .decoration {
 html[data-theme='dark'] .split-view {
   position: relative;
   isolation: isolate;
-  background-color: #191919;
-  background-image: url('/textures/meteorite-widmanstatten.svg');
+  background-image:
+    url("/textures/meteorite-widmanstatten.svg"),
+    linear-gradient(to bottom right, #0A0A0A, #141414, #1f1f1f, #212121);
+  background-size: contain;
   background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-repeat: repeat;
 }
 
 html[data-theme='dark'] .split-view .split-pane {
