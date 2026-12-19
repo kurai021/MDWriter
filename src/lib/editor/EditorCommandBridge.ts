@@ -1,6 +1,6 @@
 import { redo, undo } from '@codemirror/commands';
 import { openSearchPanel } from '@codemirror/search';
-import type { EditorView } from '@codemirror/view';
+import { EditorView } from '@codemirror/view';
 import { runMarkdownCommand } from './markdownCommands';
 
 export class EditorCommandBridge {

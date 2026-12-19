@@ -78,7 +78,7 @@
   let quickOpenItems = $state<QuickOpenItem[]>([]);
   let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
-  let sidebarView = $state<'files' | 'recents' | 'outline'>('files');
+  let sidebarView = $state<'files' | 'recents' | 'outline'>('outline');
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);

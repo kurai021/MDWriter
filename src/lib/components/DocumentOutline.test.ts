@@ -22,11 +22,7 @@ describe('DocumentOutline', () => {
     });
 
     expect(screen.getByText('3 headings')).toBeTruthy();
-    expect(
-      screen
-        .getByRole('button', { name: 'Research' })
-        .getAttribute('aria-current'),
-    ).toBe('location');
+    expect(screen.getByRole('button', { name: 'Research' }).getAttribute('aria-current')).toBe('location');
     expect(screen.getByText('H1')).toBeTruthy();
     expect(screen.getByText('H2')).toBeTruthy();
     expect(screen.getByText('H3')).toBeTruthy();
