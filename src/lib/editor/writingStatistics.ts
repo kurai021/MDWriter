@@ -7,19 +7,24 @@ export interface WritingStatistics {
 }
 
 const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
+const DEFAULT_READING_SPEED_WPM = 200;
 
 export function countWords(text: string): number {
   return [...text.matchAll(WORD_PATTERN)].length;
 }
 
 export function countCharacters(text: string): number {
+  if (typeof Intl.Segmenter === 'function') {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    return [...segmenter.segment(text)].length;
+  }
   return Array.from(text).length;
 }
 
 export function getWritingStatistics(
   content: string,
   selection = '',
-  wordsPerMinute = 200,
+  wordsPerMinute = DEFAULT_READING_SPEED_WPM,
 ): WritingStatistics {
   const words = countWords(content);
   return {
