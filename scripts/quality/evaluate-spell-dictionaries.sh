@@ -74,7 +74,7 @@ check_typos() {
   fi
 }
 
-echo "Dictionary evaluation (short public-domain excerpts)"
+echo "Dictionary evaluation (rounds 1-2 of 5; short public-domain source excerpts)"
 echo "Spanish candidates: RLA-ES general, Spain, Mexico, Panama"
 echo "English candidates: ESDB/SCOWL US, GB -ise, GB large"
 echo "Review proper names, foreign expressions, and historical variants manually."
