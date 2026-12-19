@@ -118,10 +118,7 @@
   const activeHeadingFrom = $derived.by(() => {
     if (!activeDocument) return null;
     const state = manager.getEditorState(activeDocument.id);
-    return getActiveHeadingPosition(
-      outlineHeadings,
-      state.selection.main.head,
-    );
+    return getActiveHeadingPosition(outlineHeadings, state.selection.main.head);
   });
 
   const previewSource = $derived(
@@ -921,7 +918,7 @@
           {:else}
             <DocumentOutline
               headings={outlineHeadings}
-              activeHeadingFrom={activeHeadingFrom}
+              {activeHeadingFrom}
               onselect={(position) => editorCommands.goToPosition(position)}
             />
           {/if}
