@@ -16,6 +16,7 @@ import {
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { LazyStore } from '@tauri-apps/plugin-store';
 import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import { join } from '@tauri-apps/api/path';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import type {
@@ -80,7 +81,7 @@ export class TauriPlatform implements Platform {
     });
 
     if (typeof selected !== 'string') return null;
-    await this.allowDocumentDirectory(selected);
+    await this.grantDocumentPath(selected);
     return selected;
   }
 
@@ -109,6 +110,30 @@ export class TauriPlatform implements Platform {
 
   async readFile(path: string): Promise<Uint8Array> {
     return readFile(path);
+  }
+
+  async grantDocumentPath(path: string): Promise<void> {
+    await invoke('allow_opened_document', { path });
+  }
+
+  async onOpenFiles(handler: (paths: string[]) => void): Promise<() => void> {
+    const unlisten = await listen<string[]>(
+      'mdwriter://open-files',
+      (event) => handler(event.payload),
+    );
+    const unlistenDrop = await getCurrentWindow().onDragDropEvent((event) => {
+      if (event.payload.type === 'drop') {
+        handler(event.payload.paths);
+      }
+    });
+    return () => {
+      unlisten();
+      unlistenDrop();
+    };
+  }
+
+  takeInitialFiles(): Promise<string[]> {
+    return invoke<string[]>('take_initial_files');
   }
 
   async readAsset(path: string, documentPath: string): Promise<Uint8Array> {

@@ -84,6 +84,37 @@ mod tests {
     }
 
     #[test]
+    fn cli_paths_accept_markdown_extensions_and_resolve_relative_paths() {
+        let directory = temporary_directory("cli");
+        let markdown = directory.join("notes with spaces.md");
+        let alternate = directory.join("draft.markdown");
+        let ignored = directory.join("plain.txt");
+        fs::write(&markdown, "# Note").expect("markdown file");
+        fs::write(&alternate, "# Draft").expect("alternate markdown file");
+        fs::write(&ignored, "plain text").expect("text file");
+
+        let paths = markdown_paths(
+            [
+                "notes with spaces.md".to_string(),
+                "draft.markdown".to_string(),
+                "plain.txt".to_string(),
+                "--version".to_string(),
+            ],
+            &directory,
+        );
+
+        assert_eq!(
+            paths,
+            vec![
+                markdown.to_string_lossy().into_owned(),
+                alternate.to_string_lossy().into_owned()
+            ]
+        );
+
+        fs::remove_dir_all(directory).expect("cleanup");
+    }
+
+    #[test]
     fn accepts_assets_inside_the_document_directory() {
         let directory = temporary_directory("inside");
         let document = directory.join("note.md");

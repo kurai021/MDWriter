@@ -112,6 +112,16 @@ export class MemoryPlatform implements Platform {
     return this.readFile(path);
   }
 
+  async grantDocumentPath(): Promise<void> {}
+
+  async onOpenFiles(): Promise<() => void> {
+    return () => undefined;
+  }
+
+  async takeInitialFiles(): Promise<string[]> {
+    return [];
+  }
+
   async writeTextFile(
     path: string,
     content: string,

@@ -39,6 +39,14 @@
     ],
     "category": "Productivity",
     "shortDescription": "Source-first Markdown editor",
-    "longDescription": "A local, keyboard-first Markdown editor with a clean writing experience."
+    "longDescription": "A local, keyboard-first Markdown editor with a clean writing experience.",
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "mimeType": "text/markdown",
+        "name": "Markdown document",
+        "role": "Editor"
+      }
+    ]
   }
 }

@@ -36,6 +36,7 @@ export class DocumentFileService {
       return existing;
     }
 
+    await this.platform.grantDocumentPath(path);
     try {
       const file = await this.platform.readTextFile(path);
       return this.manager.openDocument(file);

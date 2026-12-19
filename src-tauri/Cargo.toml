@@ -20,6 +20,7 @@ tauri-plugin-notification = "2.8.1"
 tauri-plugin-opener = "2"
 tauri-plugin-persisted-scope = "2.5.0"
 tauri-plugin-store = "2.5.1"
+tauri-plugin-single-instance = "2"
 trash = "5.4.2"
 
 [profile.release]

@@ -58,6 +58,9 @@ export interface Platform {
   readTextFile(path: string): Promise<TextFileContent>;
   readFile(path: string): Promise<Uint8Array>;
   readAsset(path: string, documentPath: string): Promise<Uint8Array>;
+  grantDocumentPath(path: string): Promise<void>;
+  onOpenFiles(handler: (paths: string[]) => void): Promise<() => void>;
+  takeInitialFiles(): Promise<string[]>;
   writeTextFile(
     path: string,
     content: string,
