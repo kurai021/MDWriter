@@ -1,0 +1,38 @@
+name: Spellcheck dictionary evaluation
+
+on:
+  push:
+    branches: ['rewrite/**']
+    paths:
+      - 'tests/fixtures/spellcheck/**'
+      - 'scripts/quality/evaluate-spell-dictionaries.sh'
+      - '.github/workflows/spellcheck-dictionary-evaluation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Compare candidate dictionaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Hunspell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y hunspell unzip curl
+
+      - name: Evaluate short public-domain excerpts
+        run: |
+          bash scripts/quality/evaluate-spell-dictionaries.sh | tee spellcheck-dictionary-results.txt
+
+      - name: Upload evaluation results
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellcheck-dictionary-evaluation
+          path: spellcheck-dictionary-results.txt
+          if-no-files-found: error
