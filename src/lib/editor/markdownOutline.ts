@@ -24,10 +24,7 @@ export function getMarkdownHeadings(state: EditorState): MarkdownHeading[] {
       if (!match) return;
 
       const line = state.doc.lineAt(node.from);
-      const title = extractHeadingTitle(
-        line.text,
-        node.name.startsWith('ATX'),
-      );
+      const title = extractHeadingTitle(line.text, node.name.startsWith('ATX'));
       if (!title) return;
 
       headings.push({

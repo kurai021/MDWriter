@@ -24,18 +24,15 @@ function createBridge(content: string): EditorCommandBridge {
 }
 
 describe('EditorCommandBridge', () => {
-  it(
-    'moves the cursor to a position and requests that position be scrolled into view',
-    () => {
-      const bridge = createBridge('# First\n\n## Second\n\nBody text');
-      const scrollIntoView = vi.spyOn(EditorView, 'scrollIntoView');
+  it('moves the cursor to a position and requests that position be scrolled into view', () => {
+    const bridge = createBridge('# First\n\n## Second\n\nBody text');
+    const scrollIntoView = vi.spyOn(EditorView, 'scrollIntoView');
 
-      expect(bridge.goToPosition(9)).toBe(true);
-      expect(view?.state.selection.main.head).toBe(9);
-      expect(scrollIntoView).toHaveBeenCalledWith(9, { y: 'start' });
-      expect(document.activeElement).toBe(view?.contentDOM);
-    },
-  );
+    expect(bridge.goToPosition(9)).toBe(true);
+    expect(view?.state.selection.main.head).toBe(9);
+    expect(scrollIntoView).toHaveBeenCalledWith(9, { y: 'start' });
+    expect(document.activeElement).toBe(view?.contentDOM);
+  });
 
   it('clamps navigation positions to the document bounds', () => {
     const bridge = createBridge('# First');

@@ -55,7 +55,8 @@
   <div class="outline-header">
     <span>On this page</span>
     <span class="outline-count">
-      {headings.length} {headings.length === 1 ? 'heading' : 'headings'}
+      {headings.length}
+      {headings.length === 1 ? 'heading' : 'headings'}
     </span>
   </div>
 
@@ -71,7 +72,9 @@
           class="outline-entry"
           class:active={heading.from === activeHeadingFrom}
           data-outline-item
-          aria-current={heading.from === activeHeadingFrom ? 'location' : undefined}
+          aria-current={heading.from === activeHeadingFrom
+            ? 'location'
+            : undefined}
           title={heading.title}
           style:padding-left={`${(heading.level - 1) * 0.75 + 0.65}rem`}
           onclick={() => onselect(heading.from)}

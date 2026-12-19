@@ -36,7 +36,9 @@ describe('Markdown outline extraction', () => {
 
   it('does not treat headings inside fenced code blocks as document sections', () => {
     const headings = getMarkdownHeadings(
-      state('## Visible\n\n~~~markdown\n# Not visible\n~~~\n\n### Also visible'),
+      state(
+        '## Visible\n\n~~~markdown\n# Not visible\n~~~\n\n### Also visible',
+      ),
     );
 
     expect(headings.map(({ title }) => title)).toEqual([
