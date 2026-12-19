@@ -28,6 +28,7 @@ jobs:
 
       - name: Evaluate short public-domain excerpts
         run: |
+          set -o pipefail
           bash scripts/quality/evaluate-spell-dictionaries.sh | tee spellcheck-dictionary-results.txt
 
       - name: Upload evaluation results
