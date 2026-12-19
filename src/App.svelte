@@ -962,7 +962,8 @@
           {/if}
           {#if prefs.showSelectionCount && writingStats.selectionCharacters > 0}
             <span title="Selected text">
-              {writingStats.selectionWords} words · {writingStats.selectionCharacters} chars selected
+              {writingStats.selectionWords} words · {writingStats.selectionCharacters}
+              chars selected
             </span>
           {/if}
         </div>
