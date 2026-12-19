@@ -185,14 +185,14 @@ describe('MDWriter application shell', () => {
   it('switches themes explicitly from the selector and the shortcut', async () => {
     const platform = new MemoryPlatform();
     render(App, { props: { platform } });
-    const selector = screen.getByRole('combobox', { name: 'Theme' });
-
     await waitFor(() =>
       expect(document.documentElement.dataset.theme).toBe('light'),
     );
-    expect(selector).toHaveProperty('value', 'system');
-
-    await fireEvent.change(selector, { target: { value: 'dark' } });
+    const selector = screen.getByRole('button', { name: 'Theme: System' });
+    await fireEvent.click(selector);
+    await fireEvent.click(
+      await screen.findByRole('menuitemradio', { name: /Dark/ }),
+    );
     await waitFor(() =>
       expect(document.documentElement.dataset.theme).toBe('dark'),
     );
@@ -211,7 +211,9 @@ describe('MDWriter application shell', () => {
       const stored = await platform.readJson<{ theme?: string }>('preferences');
       expect(stored?.theme).toBe('light');
     });
-    expect(selector).toHaveProperty('value', 'light');
+    expect(
+      screen.getByRole('button', { name: 'Theme: Light' }),
+    ).toBeTruthy();
   });
 
   it('toggles from System using the currently applied theme', async () => {
