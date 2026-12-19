@@ -15,7 +15,9 @@ export function countWords(text: string): number {
 
 export function countCharacters(text: string): number {
   if (typeof Intl.Segmenter === 'function') {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    const segmenter = new Intl.Segmenter(undefined, {
+      granularity: 'grapheme',
+    });
     return [...segmenter.segment(text)].length;
   }
   return Array.from(text).length;
