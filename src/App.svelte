@@ -954,20 +954,70 @@
             <span title="Characters in document">{writingStats.characters} chars</span>
           {/if}
           {#if prefs.showReadingTime && writingStats.words > 0}
-            <span title="Estimated reading time">~{writingStats.readingMinutes} min read</span>
+            <span title="Estimated reading time">
+              ~{writingStats.readingMinutes} min read
+            </span>
           {/if}
           {#if prefs.showSelectionCount && writingStats.selectionCharacters > 0}
-            <span title="Selected text">{writingStats.selectionWords} words · {writingStats.selectionCharacters} chars selected</span>
+            <span title="Selected text">
+              {writingStats.selectionWords} words · {writingStats.selectionCharacters} chars selected
+            </span>
           {/if}
         </div>
       {/if}
       <details class="statusbar-settings">
-        <summary aria-label="Configure status bar" title="Configure status bar">···</summary>
-        <div class="statusbar-menu" role="group" aria-label="Visible statistics">
-          <label><input type="checkbox" checked={prefs.showWordCount} onchange={(event) => preferencesService.update({ showWordCount: event.currentTarget.checked })} /> Word count</label>
-          <label><input type="checkbox" checked={prefs.showCharacterCount} onchange={(event) => preferencesService.update({ showCharacterCount: event.currentTarget.checked })} /> Character count</label>
-          <label><input type="checkbox" checked={prefs.showReadingTime} onchange={(event) => preferencesService.update({ showReadingTime: event.currentTarget.checked })} /> Reading time</label>
-          <label><input type="checkbox" checked={prefs.showSelectionCount} onchange={(event) => preferencesService.update({ showSelectionCount: event.currentTarget.checked })} /> Selection count</label>
+        <summary aria-label="Configure status bar" title="Configure status bar">
+          ···
+        </summary>
+        <div
+          class="statusbar-menu"
+          role="group"
+          aria-label="Visible statistics"
+        >
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.showWordCount}
+              onchange={(event) =>
+                preferencesService.update({
+                  showWordCount: event.currentTarget.checked,
+                })}
+            />
+            Word count
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.showCharacterCount}
+              onchange={(event) =>
+                preferencesService.update({
+                  showCharacterCount: event.currentTarget.checked,
+                })}
+            />
+            Character count
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.showReadingTime}
+              onchange={(event) =>
+                preferencesService.update({
+                  showReadingTime: event.currentTarget.checked,
+                })}
+            />
+            Reading time
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.showSelectionCount}
+              onchange={(event) =>
+                preferencesService.update({
+                  showSelectionCount: event.currentTarget.checked,
+                })}
+            />
+            Selection count
+          </label>
         </div>
       </details>
     </footer>
