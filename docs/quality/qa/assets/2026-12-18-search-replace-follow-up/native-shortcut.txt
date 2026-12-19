@@ -1,0 +1,3 @@
+Find focus: [('scroll pane', ''), ('document web', 'MDWriter'), ('entry', 'Find')]
+after Ctrl+B: 'alpha beta alpha'
+PASS shortcut
