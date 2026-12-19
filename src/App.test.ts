@@ -23,6 +23,25 @@ describe('MDWriter application shell', () => {
     expect(screen.getByRole('status').textContent).toContain('Saved');
   });
 
+  it('starts with the document outline visible and can hide the sidebar', async () => {
+    render(App);
+
+    expect(
+      screen.getByRole('navigation', { name: 'Document outline' }),
+    ).toBeTruthy();
+
+    await fireEvent.keyDown(window, {
+      key: 'B',
+      ctrlKey: true,
+      shiftKey: true,
+    });
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('navigation', { name: 'Document outline' }),
+      ).toBeNull(),
+    );
+  });
+
   it('creates and closes tabs', async () => {
     render(App);
 

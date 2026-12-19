@@ -512,7 +512,7 @@
   });
   registry.register({
     id: 'sidebar.toggle',
-    title: 'Toggle File Tree',
+    title: 'Toggle Sidebar',
     category: 'View',
     handler: () => {
       sidebarOpen = !sidebarOpen;
