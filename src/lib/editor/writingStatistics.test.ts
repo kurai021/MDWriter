@@ -10,8 +10,8 @@ describe('writing statistics', () => {
     expect(countWords("Hello, world! L'été state-of-the-art 你好")).toBe(5);
   });
 
-  it('counts Unicode code points, including emoji as one character', () => {
-    expect(countCharacters('Año 🖋️')).toBe(6);
+  it('counts user-perceived Unicode characters', () => {
+    expect(countCharacters('Año 🖋️')).toBe(5);
   });
 
   it('calculates document and selection statistics', () => {
@@ -33,6 +33,8 @@ describe('writing statistics', () => {
   });
 
   it('rounds reading time up using the configured reading speed', () => {
-    expect(getWritingStatistics(Array(201).fill('word').join(' ')).readingMinutes).toBe(2);
+    expect(
+      getWritingStatistics(Array(201).fill('word').join(' ')).readingMinutes,
+    ).toBe(2);
   });
 });
