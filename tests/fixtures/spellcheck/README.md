@@ -24,17 +24,17 @@ boundary; source line wrapping is retained.
 
 | Fixture | Work and author | Selected passage | Source |
 |---|---|---|---|
-| `round-2/es-literary.txt` | *La piedra angular* — Emilia Pardo Bazán (1891) | Chapter I, opening scene | [Project Gutenberg eBook 68452](https://www.gutenberg.org/ebooks/68452.txt.utf-8) |
+| `round-2/es-literary.txt` | *La gaviota* — Fernán Caballero (1849) | Chapter I, opening scene | [Project Gutenberg eBook 23600](https://www.gutenberg.org/ebooks/23600.txt.utf-8) |
 | `round-2/es-scientific.txt` | *Cosmografía* — Amédée (Amadeo) Guillemin (Spanish edition, 1889) | §1, “Objeto de la Cosmografía” | [Project Gutenberg eBook 20930](https://www.gutenberg.org/ebooks/20930.txt.utf-8) |
 | `round-2/en-literary.txt` | *Sense and Sensibility* — Jane Austen (1811; 1902 illustrated edition transcription) | Chapter I, opening | [Project Gutenberg eBook 21839](https://www.gutenberg.org/ebooks/21839.txt.utf-8) |
 | `round-2/en-scientific.txt` | *The Chemical History of a Candle* — Michael Faraday (lectures delivered 1848; 1908 edition) | Lecture I, opening | [Project Gutenberg eBook 14474](https://www.gutenberg.org/ebooks/14474.txt.utf-8) |
 
-Source caveats are preserved rather than silently repaired: the Pardo Bazán
-transcription's own notes state that obvious printing errors were corrected;
-the Guillemin text retains historical spellings and accents (for example,
-`á`, `ó`, and `fué`). These are properties of the source editions, not edits
-made to the fixture. Project Gutenberg identifies the works as public domain
-in the United States; check local copyright law before reuse elsewhere.
+The Guillemin text retains historical spellings and accents (for example,
+`á`, `ó`, and `fué`). These are properties of the source edition, not edits
+made to the fixture. The literary passage is from the primary Spanish text of
+Fernán Caballero; no spelling normalization or corrections were applied by
+this project. Project Gutenberg identifies the works as public domain in the
+United States; check local copyright law before reuse elsewhere.
 
 ## Five-round comparison
 
