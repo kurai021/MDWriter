@@ -6,6 +6,7 @@ import {
   waitFor,
 } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
+import { EditorView } from '@codemirror/view';
 import App from './App.svelte';
 import { MemoryPlatform } from './lib/platform';
 
@@ -83,6 +84,29 @@ describe('MDWriter application shell', () => {
       await screen.findByRole('navigation', { name: 'Document outline' }),
     ).toBeTruthy();
     expect(screen.getByText('No headings yet')).toBeTruthy();
+  });
+
+  it('navigates to a heading when its outline entry is clicked', async () => {
+    const markdown = '# Introduction\n\n## Target section\n\nSome body text.';
+    const platform = new MemoryPlatform({ '/notes/outline.md': markdown });
+    platform.openFileQueue.push('/notes/outline.md');
+    render(App, { props: { platform } });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await screen.findByRole('tab', { name: /outline\.md/ });
+
+    const editor = screen.getByRole('textbox', { name: 'Markdown editor' });
+    const view = EditorView.findFromDOM(editor);
+    expect(view).toBeDefined();
+
+    await fireEvent.click(
+      screen.getByRole('button', { name: 'Target section' }),
+    );
+
+    expect(view?.state.selection.main.head).toBe(
+      markdown.indexOf('## Target section'),
+    );
+    expect(document.activeElement).toBe(view?.contentDOM);
   });
 
   it('opens a file through the native service path', async () => {
