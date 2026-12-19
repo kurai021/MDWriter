@@ -951,7 +951,9 @@
             <span title="Words in document">{writingStats.words} words</span>
           {/if}
           {#if prefs.showCharacterCount}
-            <span title="Characters in document">{writingStats.characters} chars</span>
+            <span title="Characters in document">
+              {writingStats.characters} chars
+            </span>
           {/if}
           {#if prefs.showReadingTime && writingStats.words > 0}
             <span title="Estimated reading time">
