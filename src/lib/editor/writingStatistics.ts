@@ -6,7 +6,7 @@ export interface WritingStatistics {
   selectionCharacters: number;
 }
 
-const WORD_PATTERN = /[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*/gu;
+const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
 
 export function countWords(text: string): number {
   return [...text.matchAll(WORD_PATTERN)].length;
@@ -25,7 +25,8 @@ export function getWritingStatistics(
   return {
     words,
     characters: countCharacters(content),
-    readingMinutes: words === 0 ? 0 : Math.max(1, Math.ceil(words / wordsPerMinute)),
+    readingMinutes:
+      words === 0 ? 0 : Math.max(1, Math.ceil(words / wordsPerMinute)),
     selectionWords: countWords(selection),
     selectionCharacters: countCharacters(selection),
   };
