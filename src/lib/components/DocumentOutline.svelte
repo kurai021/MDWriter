@@ -71,9 +71,7 @@
           class="outline-entry"
           class:active={heading.from === activeHeadingFrom}
           data-outline-item
-          aria-current={heading.from === activeHeadingFrom
-            ? 'location'
-            : undefined}
+          aria-current={heading.from === activeHeadingFrom ? 'location' : undefined}
           title={heading.title}
           style:padding-left={`${(heading.level - 1) * 0.75 + 0.65}rem`}
           onclick={() => onselect(heading.from)}

@@ -13,9 +13,7 @@ export interface MarkdownHeading {
  * fenced code, indented code, and other non-heading Markdown content out of
  * the outline instead of trying to infer structure from every source line.
  */
-export function getMarkdownHeadings(
-  state: EditorState,
-): MarkdownHeading[] {
+export function getMarkdownHeadings(state: EditorState): MarkdownHeading[] {
   const tree =
     ensureSyntaxTree(state, state.doc.length, 500) ?? syntaxTree(state);
   const headings: MarkdownHeading[] = [];
