@@ -75,6 +75,26 @@ describe('MDWriter application shell', () => {
     );
   });
 
+  it('does not apply Markdown shortcuts while typing in the search panel', async () => {
+    render(App);
+    const editor = screen.getByRole('textbox', { name: 'Markdown editor' });
+    editor.focus();
+
+    await fireEvent.keyDown(editor, { key: 'f', ctrlKey: true });
+    const findField = await waitFor(() => {
+      const field = document.querySelector<HTMLInputElement>(
+        '.cm-search input[name="search"]',
+      );
+      expect(field).not.toBeNull();
+      return field as HTMLInputElement;
+    });
+
+    await fireEvent.input(findField, { target: { value: 'alpha' } });
+    await fireEvent.keyDown(findField, { key: 'b', ctrlKey: true });
+
+    expect(editor.textContent).toBe('');
+  });
+
   it('opens files from persisted recents', async () => {
     const platform = new MemoryPlatform({ '/notes/a.md': '# A' });
     await platform.writeJson('recents', [
