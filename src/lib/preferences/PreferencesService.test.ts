@@ -53,6 +53,24 @@ describe('PreferencesService', () => {
     expect(parsePreferences({ syntaxColors: true }).syntaxColors).toBe(true);
   });
 
+  it('persists status bar visibility preferences', async () => {
+    const platform = new MemoryPlatform();
+    const service = new PreferencesService(platform);
+    await service.ready;
+
+    await service.update({ showWordCount: false, showCharacterCount: true });
+    await service.flush();
+
+    const reloaded = new PreferencesService(platform);
+    await reloaded.ready;
+    expect(reloaded.getSnapshot()).toMatchObject({
+      showWordCount: false,
+      showCharacterCount: true,
+      showReadingTime: true,
+      showSelectionCount: true,
+    });
+  });
+
   it('keeps only one writing mode active', async () => {
     const platform = new MemoryPlatform();
     const service = new PreferencesService(platform);
