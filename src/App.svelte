@@ -115,6 +115,9 @@
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'search.find', key: 'Mod+F', context: 'editor' },
     { command: 'search.replace', key: 'Mod+H', context: 'editor' },
+    { command: 'document.undo', key: 'Mod+Z', context: 'search' },
+    { command: 'document.redo', key: 'Mod+Shift+Z', context: 'search' },
+    { command: 'document.redo', key: 'Mod+Y', context: 'search' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
     { command: 'theme.toggle', key: 'Mod+Shift+L', context: 'window' },
     { command: 'syntax.toggleColors', key: 'Mod+Alt+Shift+C', context: 'window' },
@@ -165,6 +168,17 @@
     if (helpOpen || closeRequest) return 'dialog';
 
     const activeElement = document.activeElement;
+    if (activeElement instanceof Element && activeElement.closest('.cm-search')) {
+      // Search inputs retain their native text-editing undo behavior. Search
+      // panel buttons use the document history commands instead.
+      if (
+        activeElement instanceof HTMLInputElement ||
+        activeElement instanceof HTMLTextAreaElement
+      ) {
+        return 'window';
+      }
+      return 'search';
+    }
     if (
       activeElement instanceof Element &&
       activeElement.closest('.cm-editor')
@@ -406,6 +420,26 @@
     category: 'Edit',
     contexts: ['editor'],
     handler: () => openDocumentSearch('replace'),
+  });
+  registry.register({
+    id: 'document.undo',
+    title: 'Undo Document Change',
+    category: 'Edit',
+    contexts: ['search'],
+    showInPalette: false,
+    handler: () => {
+      editorCommands.undo();
+    },
+  });
+  registry.register({
+    id: 'document.redo',
+    title: 'Redo Document Change',
+    category: 'Edit',
+    contexts: ['search'],
+    showInPalette: false,
+    handler: () => {
+      editorCommands.redo();
+    },
   });
   registry.register({
     id: 'file.new',
