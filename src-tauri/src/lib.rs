@@ -8,10 +8,7 @@ use tauri_plugin_fs::FsExt;
 #[derive(Default)]
 struct InitialFiles(Mutex<Vec<String>>);
 
-fn markdown_paths(
-    args: impl IntoIterator<Item = String>,
-    cwd: &Path,
-) -> Vec<String> {
+fn markdown_paths(args: impl IntoIterator<Item = String>, cwd: &Path) -> Vec<String> {
     args.into_iter()
         .filter_map(|arg| {
             if arg.starts_with('-') {
@@ -217,8 +214,7 @@ pub fn run() {
             }
         }))
         .on_window_event(|window, event| {
-            if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event
-            {
+            if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event {
                 let paths = paths
                     .iter()
                     .filter_map(|path| path.to_str())
