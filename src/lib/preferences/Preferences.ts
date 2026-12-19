@@ -20,6 +20,10 @@ export interface Preferences {
   theme: ThemePreference;
   syntaxColors: boolean;
   keymapOverrides: KeymapOverride[];
+  showWordCount: boolean;
+  showCharacterCount: boolean;
+  showReadingTime: boolean;
+  showSelectionCount: boolean;
 }
 
 export type WritingMode = 'normal' | 'zen' | 'focus' | 'typewriter';
@@ -60,4 +64,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   theme: 'system',
   syntaxColors: true,
   keymapOverrides: [],
+  showWordCount: true,
+  showCharacterCount: false,
+  showReadingTime: true,
+  showSelectionCount: true,
 };
