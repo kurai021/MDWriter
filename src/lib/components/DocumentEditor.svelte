@@ -35,7 +35,7 @@
     const fileService = new DocumentFileService(manager, platform);
     const openPaths = async (paths: string[]) => {
       for (const path of paths) {
-        if (!/\\.(?:md|markdown)$/i.test(path)) continue;
+        if (!/\.(?:md|markdown)$/i.test(path)) continue;
         try {
           await fileService.openPath(path);
         } catch (error) {

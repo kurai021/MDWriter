@@ -1,6 +1,55 @@
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+
+use tauri::{Emitter, Manager};
 
 use tauri_plugin_fs::FsExt;
+
+#[derive(Default)]
+struct InitialFiles(Mutex<Vec<String>>);
+
+fn markdown_paths(
+    args: impl IntoIterator<Item = String>,
+    cwd: &Path,
+) -> Vec<String> {
+    args.into_iter()
+        .filter_map(|arg| {
+            if arg.starts_with('-') {
+                return None;
+            }
+            let candidate = PathBuf::from(arg);
+            let path = if candidate.is_absolute() {
+                candidate
+            } else {
+                cwd.join(candidate)
+            };
+            let extension = path.extension()?.to_str()?.to_ascii_lowercase();
+            if extension != "md" && extension != "markdown" {
+                return None;
+            }
+            path.is_file().then(|| path.to_string_lossy().into_owned())
+        })
+        .collect()
+}
+
+#[tauri::command]
+fn take_initial_files(files: tauri::State<'_, InitialFiles>) -> Vec<String> {
+    std::mem::take(&mut *files.0.lock().expect("initial file queue poisoned"))
+}
+
+#[tauri::command]
+fn allow_opened_document(app: tauri::AppHandle, path: String) -> Result<(), String> {
+    let document = std::fs::canonicalize(&path).map_err(|error| error.to_string())?;
+    if !document.is_file() {
+        return Err("The selected path is not a file".into());
+    }
+    let directory = document
+        .parent()
+        .ok_or_else(|| "Document path has no parent directory".to_string())?;
+    app.fs_scope()
+        .allow_directory(directory, false)
+        .map_err(|error| error.to_string())
+}
 
 #[tauri::command]
 fn move_to_trash(app: tauri::AppHandle, path: String) -> Result<(), String> {
@@ -152,6 +201,34 @@ mod tests {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .setup(|app| {
+            let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+            let args = markdown_paths(std::env::args().skip(1), &cwd);
+            app.manage(InitialFiles(Mutex::new(args)));
+            Ok(())
+        })
+        .plugin(tauri_plugin_single_instance::init(|app, argv, cwd| {
+            let paths = markdown_paths(argv.into_iter().skip(1), Path::new(&cwd));
+            if !paths.is_empty() {
+                let _ = app.emit("mdwriter://open-files", paths);
+            }
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.set_focus();
+            }
+        }))
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event
+            {
+                let paths = paths
+                    .iter()
+                    .filter_map(|path| path.to_str())
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
+                if !paths.is_empty() {
+                    let _ = window.emit("mdwriter://open-files", paths);
+                }
+            }
+        })
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
@@ -161,7 +238,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             move_to_trash,
             allow_document_directory,
-            allow_document_asset
+            allow_document_asset,
+            allow_opened_document,
+            take_initial_files
         ])
         .run(tauri::generate_context!())
         .expect("error while running MDWriter");
