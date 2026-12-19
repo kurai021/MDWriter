@@ -81,13 +81,27 @@ echo "Review proper names, foreign expressions, and historical variants manually
 echo "A token flagged in a source excerpt is not automatically a false positive."
 
 for dictionary in rla-es rla-es_ES rla-es_MX rla-es_PA; do
-  check_sample "es-literary" "$dictionary" "$FIXTURES/es-literary.txt"
-  check_sample "es-scientific" "$dictionary" "$FIXTURES/es-scientific.txt"
+  for round in 1 2; do
+    if [[ "$round" == "1" ]]; then
+      round_dir="$FIXTURES"
+    else
+      round_dir="$FIXTURES/round-$round"
+    fi
+    check_sample "round-$round-es-literary" "$dictionary" "$round_dir/es-literary.txt"
+    check_sample "round-$round-es-scientific" "$dictionary" "$round_dir/es-scientific.txt"
+  done
   check_typos "es" "$dictionary" "$FIXTURES/es-typos.txt"
 done
 
 for dictionary in en-US en-GB-ise en-GB-large; do
-  check_sample "en-literary" "$dictionary" "$FIXTURES/en-literary.txt"
-  check_sample "en-scientific" "$dictionary" "$FIXTURES/en-scientific.txt"
+  for round in 1 2; do
+    if [[ "$round" == "1" ]]; then
+      round_dir="$FIXTURES"
+    else
+      round_dir="$FIXTURES/round-$round"
+    fi
+    check_sample "round-$round-en-literary" "$dictionary" "$round_dir/en-literary.txt"
+    check_sample "round-$round-en-scientific" "$dictionary" "$round_dir/en-scientific.txt"
+  done
   check_typos "en" "$dictionary" "$FIXTURES/en-typos.txt"
 done
