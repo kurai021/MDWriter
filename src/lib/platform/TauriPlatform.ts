@@ -117,9 +117,8 @@ export class TauriPlatform implements Platform {
   }
 
   async onOpenFiles(handler: (paths: string[]) => void): Promise<() => void> {
-    const unlisten = await listen<string[]>(
-      'mdwriter://open-files',
-      (event) => handler(event.payload),
+    const unlisten = await listen<string[]>('mdwriter://open-files', (event) =>
+      handler(event.payload),
     );
     const unlistenDrop = await getCurrentWindow().onDragDropEvent((event) => {
       if (event.payload.type === 'drop') {
