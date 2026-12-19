@@ -10,6 +10,7 @@
     attachKeymap,
     CommandRegistry,
     formatKeybinding,
+    type CommandContext,
     type KeyBinding,
   } from './lib/commands';
   import {
@@ -156,6 +157,22 @@
 
   function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
+  }
+
+  function getCommandContext(): CommandContext {
+    if (quickOpenOpen) return 'quickOpen';
+    if (paletteOpen) return 'palette';
+    if (helpOpen || closeRequest) return 'dialog';
+
+    const activeElement = document.activeElement;
+    if (
+      activeElement instanceof Element &&
+      activeElement.closest('.cm-editor')
+    ) {
+      return 'editor';
+    }
+
+    return 'window';
   }
 
   function resolvedTheme(): 'light' | 'dark' {
@@ -672,19 +689,7 @@
     const detachKeymap = attachKeymap(window, {
       registry,
       bindings: () => effectiveBindings,
-      getContext: () =>
-        quickOpenOpen
-          ? 'quickOpen'
-          : paletteOpen
-            ? 'palette'
-            : helpOpen
-              ? 'dialog'
-              : closeRequest
-                ? 'dialog'
-                : document.activeElement instanceof Element &&
-                    document.activeElement.closest('.cm-editor')
-                  ? 'editor'
-                  : 'window',
+      getContext: getCommandContext,
       onError: (error, commandId) => {
         console.error(`Command failed: ${commandId}`, error);
       },

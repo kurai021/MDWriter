@@ -40,7 +40,9 @@ describe('document search', () => {
     bridge.setView(view);
 
     expect(bridge.openFind()).toBe(true);
-    expect(view.dom.querySelector('.cm-search input[name="search"]')).not.toBeNull();
+    expect(
+      view.dom.querySelector('.cm-search input[name="search"]'),
+    ).not.toBeNull();
 
     expect(bridge.openReplace()).toBe(true);
     const replaceField = view.dom.querySelector<HTMLInputElement>(
@@ -80,7 +82,9 @@ describe('document search', () => {
     });
     view.dispatch({ effects: setSearchQuery.of(caseSensitive) });
     replaceAll(view);
-    expect(view.state.doc.toString()).toBe('Section 1\nchapter 2\nSection 3');
+    expect(view.state.doc.toString()).toBe(
+      'Section 1\\nchapter 2\\nSection 3',
+    );
 
     const regexp = new SearchQuery({
       search: 'Section (\\d)',
@@ -89,6 +93,8 @@ describe('document search', () => {
     });
     view.dispatch({ effects: setSearchQuery.of(regexp) });
     replaceAll(view);
-    expect(view.state.doc.toString()).toBe('Part 1\nchapter 2\nPart 3');
+    expect(view.state.doc.toString()).toBe(
+      'Part 1\\nchapter 2\\nPart 3',
+    );
   });
 });
