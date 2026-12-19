@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import CommandPalette from './lib/components/CommandPalette.svelte';
   import CloseDocumentDialog from './lib/components/CloseDocumentDialog.svelte';
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
@@ -112,6 +112,8 @@
     { command: 'help.show', key: 'F1', context: 'window' },
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
+    { command: 'search.find', key: 'Mod+F', context: 'editor' },
+    { command: 'search.replace', key: 'Mod+H', context: 'editor' },
     { command: 'view.togglePreview', key: 'Mod+Shift+V', context: 'window' },
     { command: 'theme.toggle', key: 'Mod+Shift+L', context: 'window' },
     { command: 'syntax.toggleColors', key: 'Mod+Alt+Shift+C', context: 'window' },
@@ -264,6 +266,18 @@
     }
   }
 
+  async function openDocumentSearch(mode: 'find' | 'replace'): Promise<void> {
+    const hadOverlay = paletteOpen || quickOpenOpen || helpOpen;
+    paletteOpen = false;
+    quickOpenOpen = false;
+    helpOpen = false;
+
+    if (hadOverlay) await tick();
+
+    if (mode === 'replace') editorCommands.openReplace();
+    else editorCommands.openFind();
+  }
+
   function commandDocumentId(args: unknown): DocumentId | null {
     if (typeof args === 'object' && args !== null && 'id' in args) {
       const id = (args as { id: unknown }).id;
@@ -360,6 +374,21 @@
       quickOpenOpen = false;
       helpOpen = true;
     },
+  });
+
+  registry.register({
+    id: 'search.find',
+    title: 'Find in Document',
+    category: 'Edit',
+    contexts: ['editor'],
+    handler: () => openDocumentSearch('find'),
+  });
+  registry.register({
+    id: 'search.replace',
+    title: 'Find and Replace',
+    category: 'Edit',
+    contexts: ['editor'],
+    handler: () => openDocumentSearch('replace'),
   });
   registry.register({
     id: 'file.new',
@@ -652,7 +681,10 @@
               ? 'dialog'
               : closeRequest
                 ? 'dialog'
-                : 'window',
+                : document.activeElement instanceof Element &&
+                    document.activeElement.closest('.cm-editor')
+                  ? 'editor'
+                  : 'window',
       onError: (error, commandId) => {
         console.error(`Command failed: ${commandId}`, error);
       },

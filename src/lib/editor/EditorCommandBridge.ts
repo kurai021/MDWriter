@@ -1,3 +1,4 @@
+import { openSearchPanel } from '@codemirror/search';
 import type { EditorView } from '@codemirror/view';
 import { runMarkdownCommand } from './markdownCommands';
 
@@ -11,5 +12,21 @@ export class EditorCommandBridge {
   run(id: string): boolean {
     if (!this.view) return false;
     return runMarkdownCommand(id, this.view);
+  }
+
+  openFind(): boolean {
+    return this.view ? openSearchPanel(this.view) : false;
+  }
+
+  openReplace(): boolean {
+    if (!this.view) return false;
+
+    const opened = openSearchPanel(this.view);
+    const field = this.view.dom.querySelector<HTMLInputElement>(
+      '.cm-search input[name="replace"]',
+    );
+    field?.focus();
+    field?.select();
+    return opened;
   }
 }

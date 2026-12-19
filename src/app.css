@@ -1242,3 +1242,125 @@ html[data-theme='dark'] .preview-shell::before,
 html[data-theme='dark'] .preview-shell::after {
   display: none;
 }
+
+
+/* CodeMirror search panel — integrated with both writing materials. */
+.cm-panels {
+  color: var(--text-primary);
+  background: var(--surface-floating);
+}
+
+.cm-panels-top {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cm-panels-bottom {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cm-panel.cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--text-secondary);
+  background:
+    linear-gradient(145deg, var(--glass-sheen), transparent 58%),
+    var(--surface-floating);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  font-size: 0.75rem;
+}
+
+.cm-panel.cm-search br {
+  display: none;
+}
+
+.cm-panel.cm-search input.cm-textfield {
+  min-width: 9rem;
+  max-width: min(20rem, 32vw);
+  padding: 0.32rem 0.48rem;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  outline: none;
+  font: inherit;
+}
+
+.cm-panel.cm-search input.cm-textfield:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.cm-panel.cm-search button {
+  padding: 0.3rem 0.52rem;
+  color: var(--text-secondary);
+  background: var(--state-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-panel.cm-search button:hover {
+  color: var(--text-primary);
+  background: var(--state-active);
+  border-color: var(--border-strong);
+}
+
+.cm-panel.cm-search button:focus-visible,
+.cm-panel.cm-search label:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cm-panel.cm-search label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.cm-panel.cm-search input[type='checkbox'] {
+  accent-color: var(--text-secondary);
+}
+
+.cm-panel.cm-search button[name='close'] {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  margin-left: auto;
+  padding-inline: 0.5rem;
+  font-size: 1rem;
+}
+
+html[data-theme='light'] .editor-host .cm-searchMatch {
+  background: rgb(160 112 54 / 20%);
+  outline: 1px solid rgb(145 96 45 / 18%);
+}
+
+html[data-theme='light'] .editor-host .cm-searchMatch-selected {
+  background: rgb(160 112 54 / 38%);
+  outline: 1px solid rgb(128 80 35 / 42%);
+}
+
+html[data-theme='dark'] .editor-host .cm-searchMatch {
+  background: rgb(180 180 180 / 19%);
+  outline: 1px solid rgb(180 180 180 / 20%);
+}
+
+html[data-theme='dark'] .editor-host .cm-searchMatch-selected {
+  background: rgb(210 210 210 / 32%);
+  outline: 1px solid rgb(220 220 220 / 36%);
+}
+
+@media (max-width: 720px) {
+  .cm-panel.cm-search input.cm-textfield {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 45%;
+  }
+}

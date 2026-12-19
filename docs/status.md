@@ -20,6 +20,9 @@
   activation and a status-bar mode indicator (including a discreet Zen badge).
 - Central command registry, command palette, conventional keymaps, validated
   keymap overrides, and F1 help.
+- Active-document search and replacement through CodeMirror's search panel:
+  case-sensitive, whole-word, regular-expression, next/previous, replace one,
+  and replace all; replacements remain part of the normal undo history.
 - Light/dark/system theme with a visible selector, `Ctrl+Shift+L` toggle,
   themed CodeMirror/dialog/preview surfaces, and configurable editor font size.
 - Graphite / Milk Glass material system: subtle ambient background, translucent

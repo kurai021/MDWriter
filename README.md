@@ -16,6 +16,7 @@ scope and release caveats.
 - Tabs, local file tree, CRUD, recents, and Quick Open.
 - Zen, Focus, and Typewriter writing modes.
 - Command palette, conventional keymaps, and configurable keymap overrides.
+- In-document search and replace, including regular expressions and replace all.
 - Dirty-state protection, external change detection, and session recovery.
 - Self-contained HTML export and system Print/Save as PDF.
 - Linux x86_64 and ARM64 packages.
