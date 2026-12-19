@@ -83,6 +83,10 @@ export function parsePreferences(value: unknown): Preferences {
     keymapOverrides: Array.isArray(candidate.keymapOverrides)
       ? candidate.keymapOverrides.filter(isKeymapOverride)
       : [],
+    showWordCount: candidate.showWordCount !== false,
+    showCharacterCount: candidate.showCharacterCount === true,
+    showReadingTime: candidate.showReadingTime !== false,
+    showSelectionCount: candidate.showSelectionCount !== false,
   });
 }
 
