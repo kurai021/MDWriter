@@ -1,6 +1,6 @@
 import { redo, undo } from '@codemirror/commands';
 import { openSearchPanel } from '@codemirror/search';
-import type { EditorView } from '@codemirror/view';
+import { EditorView } from '@codemirror/view';
 import { runMarkdownCommand } from './markdownCommands';
 
 export class EditorCommandBridge {
@@ -30,7 +30,10 @@ export class EditorCommandBridge {
   goToPosition(position: number): boolean {
     if (!this.view) return false;
 
-    const boundedPosition = Math.max(0, Math.min(position, this.view.state.doc.length));
+    const boundedPosition = Math.max(
+      0,
+      Math.min(position, this.view.state.doc.length),
+    );
     this.view.dispatch({
       selection: { anchor: boundedPosition },
       effects: EditorView.scrollIntoView(boundedPosition, { y: 'start' }),
