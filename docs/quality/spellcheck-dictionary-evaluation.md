@@ -5,12 +5,17 @@ spellchecking in the editor.
 
 ## Scope
 
-Compare short, attribution-preserving excerpts from public-domain literature
-and scientific writing. Each text is approximately a page or less. Do not add
-full books or turn this into a large language corpus.
+Compare five independent rounds of short, attribution-preserving excerpts from
+public-domain literature and scientific writing. Each round has the same four
+categories (Spanish/English × literary/scientific), with new source passages.
+Do not add full books or turn this into a large language corpus.
 
 The samples and their provenance are in
-[`tests/fixtures/spellcheck`](../../tests/fixtures/spellcheck/README.md).
+[`tests/fixtures/spellcheck`](../../tests/fixtures/spellcheck/README.md). Round 1
+is the initial baseline; round 2 uses distinct source passages copied without
+orthographic normalization by this project. The script evaluates both rounds
+separately; subsequent rounds will add new passages under `round-3/` through
+`round-5/`.
 
 ## Candidate dictionaries
 
@@ -57,16 +62,18 @@ bash scripts/quality/evaluate-spell-dictionaries.sh
 ```
 
 The script downloads pinned dictionary releases into a temporary directory,
-runs Hunspell against the four excerpts, and prints unique tokens marked as
-unknown. It also checks a small, fixed list of deliberate spelling errors for
-each language.
+runs Hunspell against every available round, and prints unique tokens marked
+as unknown per round and category. It also checks the same small, fixed list
+of deliberate spelling errors for each language.
 
 Interpretation rules:
 
 1. Unknown tokens are candidates for manual review, not automatically false
    positives. Names, foreign expressions, initials, and archaic forms are
-   reviewed separately.
-2. Compare the same excerpts across every candidate.
+   reviewed separately. Do not edit source passages or suppress flagged words
+   to improve a dictionary's score.
+2. Compare the same excerpts within each round across every candidate; compare
+   results cumulatively across the five rounds.
 3. Check that deliberate errors are actually flagged.
 4. Prefer a candidate with fewer legitimate words incorrectly flagged, without
    accepting obvious misspellings or excessive uncommon variants.
