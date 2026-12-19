@@ -73,6 +73,25 @@ describe('document search', () => {
     expect(view.state.doc.toString()).toBe('alpha beta alpha ALPHA');
   });
 
+  it('exposes document undo and redo through the command bridge', () => {
+    const view = createView('alpha beta');
+    const bridge = new EditorCommandBridge();
+    bridge.setView(view);
+
+    view.dispatch({ changes: { from: 0, to: 5, insert: 'omega' } });
+    expect(view.state.doc.toString()).toBe('omega beta');
+
+    expect(bridge.undo()).toBe(true);
+    expect(view.state.doc.toString()).toBe('alpha beta');
+
+    expect(bridge.redo()).toBe(true);
+    expect(view.state.doc.toString()).toBe('omega beta');
+
+    bridge.setView(null);
+    expect(bridge.undo()).toBe(false);
+    expect(bridge.redo()).toBe(false);
+  });
+
   it('supports case-sensitive and regular-expression queries', () => {
     const view = createView('Chapter 1\nchapter 2\nChapter 3');
     const caseSensitive = new SearchQuery({
