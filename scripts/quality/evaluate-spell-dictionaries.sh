@@ -47,7 +47,7 @@ done
 ESDB_BASE="https://github.com/en-wl/wordlist/releases/download/rel-2026.02.25"
 install_dictionary "en-US" "$ESDB_BASE/hunspell-en_US-2026.02.25.zip" "en_US"
 install_dictionary "en-GB-ise" "$ESDB_BASE/hunspell-en_GB-ise-2026.02.25.zip" "en_GB-ise"
-install_dictionary "en-GB-large" "$ESDB_BASE/hunspell-en_GB-large-2026.02.25.zip" "en_GB"
+install_dictionary "en-GB-large" "$ESDB_BASE/hunspell-en_GB-large-2026.02.25.zip" "en_GB-large"
 
 check_sample() {
   local label="$1" dictionary="$2" sample="$3"
