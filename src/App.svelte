@@ -38,6 +38,11 @@
   import { HtmlExportService } from './lib/export';
   import { getWritingStatistics } from './lib/editor/writingStatistics';
   import {
+    getActiveHeadingPosition,
+    getMarkdownHeadings,
+  } from './lib/editor/markdownOutline';
+  import DocumentOutline from './lib/components/DocumentOutline.svelte';
+  import {
     activeWritingMode,
     DEFAULT_PREFERENCES,
     PreferencesService,
@@ -73,7 +78,7 @@
   let quickOpenItems = $state<QuickOpenItem[]>([]);
   let quickOpenLoading = $state(false);
   let sidebarOpen = $state(true);
-  let sidebarView = $state<'files' | 'recents'>('files');
+  let sidebarView = $state<'files' | 'recents' | 'outline'>('files');
   let activeFolder = $state<string | null>(null);
   let fileError = $state('');
   let closeRequest = $state<{ id: DocumentId; name: string } | null>(null);
@@ -103,6 +108,19 @@
     return getWritingStatistics(
       state.doc.toString(),
       selection.empty ? '' : state.sliceDoc(selection.from, selection.to),
+    );
+  });
+
+  const outlineHeadings = $derived.by(() => {
+    if (!activeDocument) return [];
+    return getMarkdownHeadings(manager.getEditorState(activeDocument.id));
+  });
+  const activeHeadingFrom = $derived.by(() => {
+    if (!activeDocument) return null;
+    const state = manager.getEditorState(activeDocument.id);
+    return getActiveHeadingPosition(
+      outlineHeadings,
+      state.selection.main.head,
     );
   });
 
@@ -501,6 +519,15 @@
     },
   });
   registry.register({
+    id: 'outline.show',
+    title: 'Show Document Outline',
+    category: 'View',
+    handler: () => {
+      sidebarOpen = true;
+      sidebarView = 'outline';
+    },
+  });
+  registry.register({
     id: 'file.save',
     title: 'Save',
     category: 'File',
@@ -864,6 +891,15 @@
           >
             Recents
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sidebarView === 'outline'}
+            class:active={sidebarView === 'outline'}
+            onclick={() => (sidebarView = 'outline')}
+          >
+            Outline
+          </button>
         </div>
         <div class="sidebar-content">
           {#if sidebarView === 'files'}
@@ -876,11 +912,17 @@
               onrenamed={(oldPath, newPath) =>
                 manager.renamePath(oldPath, newPath)}
             />
-          {:else}
+          {:else if sidebarView === 'recents'}
             <RecentsPanel
               service={recents}
               onopen={(entry) => reportErrors(() => openRecentEntry(entry))}
               onerror={(message) => (fileError = message)}
+            />
+          {:else}
+            <DocumentOutline
+              headings={outlineHeadings}
+              activeHeadingFrom={activeHeadingFrom}
+              onselect={(position) => editorCommands.goToPosition(position)}
             />
           {/if}
         </div>
@@ -1128,7 +1170,8 @@
   }
 
   .sidebar-content :global(.file-tree),
-  .sidebar-content :global(.recents-panel) {
+  .sidebar-content :global(.recents-panel),
+  .sidebar-content :global(.document-outline) {
     min-width: 0;
     flex: 1;
   }

@@ -52,6 +52,20 @@ describe('MDWriter application shell', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
+  it('opens the document outline from the command palette', async () => {
+    render(App);
+
+    await fireEvent.click(screen.getByRole('button', { name: /Commands/ }));
+    const input = screen.getByRole('combobox', { name: 'Search commands' });
+    await fireEvent.input(input, { target: { value: 'document outline' } });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(
+      await screen.findByRole('navigation', { name: 'Document outline' }),
+    ).toBeTruthy();
+    expect(screen.getByText('No headings yet')).toBeTruthy();
+  });
+
   it('opens a file through the native service path', async () => {
     const platform = new MemoryPlatform({ '/notes/a.md': '# A' });
     platform.openFileQueue.push('/notes/a.md');
