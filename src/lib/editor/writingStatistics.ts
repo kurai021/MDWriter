@@ -6,7 +6,7 @@ export interface WritingStatistics {
   selectionCharacters: number;
 }
 
-const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
+const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 const DEFAULT_READING_SPEED_WPM = 200;
 
 export function countWords(text: string): number {
