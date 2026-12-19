@@ -45,8 +45,8 @@
     };
     void (async () => {
       try {
-        const detach = await platform.onOpenFiles((paths) =>
-          void openPaths(paths),
+        const detach = await platform.onOpenFiles(
+          (paths) => void openPaths(paths),
         );
         if (cancelled) detach();
         else detachOpenFiles = detach;
