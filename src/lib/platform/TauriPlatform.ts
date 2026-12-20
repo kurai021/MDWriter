@@ -181,6 +181,10 @@ export class TauriPlatform implements Platform {
     await invoke('move_to_trash', { path });
   }
 
+  checkSpellWords(words: readonly string[], language: 'en' | 'es'): Promise<boolean[]> {
+    return invoke<boolean[]>('spellcheck_words', { words, language });
+  }
+
   async notify(options: NotificationOptions): Promise<void> {
     let granted = await isPermissionGranted();
     if (!granted) {
