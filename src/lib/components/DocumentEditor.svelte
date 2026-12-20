@@ -15,6 +15,7 @@
   let { manager, documentId, oneditorview }: Props = $props();
   let host: HTMLDivElement;
   let controller: DocumentEditorController | undefined;
+  let managerSnapshot = $state(manager.getSnapshot());
 
   function activate(id: DocumentId): void {
     if (!controller) return;
@@ -31,6 +32,9 @@
   onMount(() => {
     let cancelled = false;
     let detachOpenFiles: (() => void) | undefined;
+    const detachManager = manager.subscribe((value) => {
+      managerSnapshot = value;
+    });
     const platform = createPlatform();
     const fileService = new DocumentFileService(manager, platform);
     const openPaths = async (paths: string[]) => {
@@ -66,6 +70,7 @@
     return () => {
       cancelled = true;
       detachOpenFiles?.();
+      detachManager();
       oneditorview?.(null);
       controller?.destroy();
     };
@@ -73,6 +78,8 @@
 
   $effect(() => {
     const id = documentId;
+    // Re-apply the manager's state after compartment reconfiguration.
+    void managerSnapshot;
     activate(id);
   });
 </script>
