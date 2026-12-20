@@ -837,56 +837,55 @@
   {#if !zenMode}
     <header class="topbar">
       <span class="brand">MDWriter</span>
-      <button
-        type="button"
-        class="action"
-        onclick={() => registry.execute('file.open')}
-      >
-        Open
-      </button>
-      <button
-        type="button"
-        class="action"
-        disabled={!activeDocument}
-        onclick={() => registry.execute('file.save')}
-      >
-        Save
-      </button>
+      <div class="file-actions" aria-label="File actions">
+        <button type="button" class="icon-button" aria-label="Open file"
+          title={`Open file (${formatKeybinding('Mod+O', 'linux')})`}
+          onclick={() => registry.execute('file.open')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17z" /><path d="M3.5 7.5V5.5h7l2 2" /></svg>
+        </button>
+        <button type="button" class="icon-button" aria-label="Save file"
+          title={`Save file (${formatKeybinding('Mod+S', 'linux')})`}
+          disabled={!activeDocument} onclick={() => registry.execute('file.save')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h12l3.5 3.5v13.5h-17v-17z" /><path d="M8 3.5v6h8v-6M8 20.5v-7h8v7" /></svg>
+        </button>
+      </div>
       <span class="document-title">
-        {activeDocument?.name ?? 'No document'}{activeDocument?.dirty
-          ? ' •'
-          : ''}
+        {activeDocument?.name ?? 'No document'}{activeDocument?.dirty ? ' •' : ''}
       </span>
-      <ThemeSelector value={prefs.theme} onchange={setTheme} />
-      <label class="spellcheck-control">
-        <input
-          type="checkbox"
-          checked={prefs.spellcheckEnabled}
-          onchange={(event) =>
-            setSpellcheckEnabled(event.currentTarget.checked)}
-          aria-label="Enable experimental spell checking"
-        />
-        Spellcheck · experimental
-      </label>
-      <select
-        class="spellcheck-language"
-        value={prefs.spellcheckLanguage}
-        disabled={!prefs.spellcheckEnabled}
-        onchange={(event) =>
-          setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}
-        aria-label="Spellcheck language"
-      >
-        <option value="es">Español</option>
-        <option value="en">English (UK)</option>
-      </select>
-      <button
-        type="button"
-        class="command-button"
-        onclick={() => registry.execute('palette.show')}
-      >
-        <span>Commands</span>
-        <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="command-button" aria-label="Open command palette"
+          title={`Command palette (${formatKeybinding('Mod+Shift+P', 'linux')})`}
+          onclick={() => registry.execute('palette.show')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
+          <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
+        </button>
+        <details class="topbar-settings">
+          <summary aria-label="Preferences" title="Preferences">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z" /></svg>
+          </summary>
+          <div class="topbar-settings-menu" role="group" aria-label="Preferences">
+            <section class="settings-section">
+              <h2>Appearance</h2>
+              <label class="settings-field"><span>Theme</span><ThemeSelector value={prefs.theme} onchange={setTheme} /></label>
+            </section>
+            <section class="settings-section">
+              <h2>Editor</h2>
+              <label class="settings-check">
+                <input type="checkbox" checked={prefs.spellcheckEnabled}
+                  onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
+                <span>Spellcheck<small>Experimental</small></span>
+              </label>
+              <label class="settings-field">
+                <span>Language</span>
+                <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled}
+                  onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
+                  <option value="es">Español</option><option value="en">English (UK)</option>
+                </select>
+              </label>
+            </section>
+          </div>
+        </details>
+      </div>
     </header>
   {/if}
 
@@ -1240,6 +1239,50 @@
     letter-spacing: -0.02em;
   }
 
+  .file-actions, .topbar-tools { display: flex; align-items: center; gap: 0.25rem; flex: none; }
+  .icon-button, .command-button, .topbar-settings summary {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); background: transparent; border: 1px solid transparent;
+    border-radius: var(--radius-control); cursor: pointer;
+    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .icon-button { width: 2rem; height: 2rem; padding: 0.4rem; }
+  .icon-button svg, .command-button svg, .topbar-settings summary svg {
+    width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .icon-button:hover:not(:disabled), .command-button:hover,
+  .topbar-settings summary:hover, .topbar-settings[open] summary {
+    color: var(--text-primary); background: var(--state-hover); border-color: var(--border-subtle);
+  }
+  .icon-button:disabled { cursor: default; opacity: 0.4; }
+  .topbar-settings { position: relative; }
+  .topbar-settings summary { width: 2rem; height: 2rem; list-style: none; }
+  .topbar-settings summary::-webkit-details-marker { display: none; }
+  .topbar-settings-menu {
+    position: absolute; z-index: 40; top: calc(100% + 0.55rem); right: 0;
+    display: grid; gap: 1rem; width: 16rem; padding: 1rem;
+    color: var(--text-primary); background: var(--surface-chrome);
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-control);
+    box-shadow: var(--shadow-chrome); -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+  }
+  .settings-section { display: grid; gap: 0.65rem; }
+  .settings-section + .settings-section { padding-top: 0.85rem; border-top: 1px solid var(--border-subtle); }
+  .settings-section h2 {
+    margin: 0; color: var(--text-muted); font-size: 0.68rem; font-weight: 650;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .settings-field { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; color: var(--text-secondary); font-size: 0.82rem; }
+  .settings-field select {
+    max-width: 9rem; padding: 0.3rem 0.4rem; color: var(--text-primary);
+    background: var(--surface-workspace); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+  }
+  .settings-check { display: flex; align-items: center; gap: 0.6rem; color: var(--text-primary); font-size: 0.84rem; cursor: pointer; }
+  .settings-check input { accent-color: var(--text-primary); }
+  .settings-check small { display: block; margin-top: 0.1rem; color: var(--text-muted); font-size: 0.68rem; }
+
   .document-title {
     min-width: 0;
     flex: 1;
@@ -1250,34 +1293,8 @@
     white-space: nowrap;
   }
 
-  .action,
-  .command-button {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.3rem 0.45rem;
-    color: var(--text-secondary);
-    background: transparent;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control);
-    cursor: pointer;
-    transition:
-      color 120ms ease,
-      background 120ms ease,
-      border-color 120ms ease;
-  }
-
-  .action:hover:not(:disabled),
-  .command-button:hover {
-    color: var(--text-primary);
-    background: var(--state-hover);
-    border-color: var(--border-strong);
-  }
-
-  .action:disabled {
-    cursor: default;
-    opacity: 0.5;
-  }
+  .command-button { gap: 0.45rem; padding: 0.35rem 0.5rem; font-size: 0.78rem; }
+  .command-button kbd { color: var(--text-muted); font-size: 0.68rem; }
 
   kbd {
     font-family: inherit;
