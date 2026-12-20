@@ -283,8 +283,18 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     this.syncStore();
   }
 
-  setSpellcheck(enabled: boolean, language: SpellcheckLanguage, checkWords: SpellcheckWordChecker): void {
-    if (this.spellcheck.enabled === enabled && this.spellcheck.language === language && this.spellcheck.checkWords === checkWords) return;
+  setSpellcheck(
+    enabled: boolean,
+    language: SpellcheckLanguage,
+    checkWords: SpellcheckWordChecker,
+  ): void {
+    if (
+      this.spellcheck.enabled === enabled &&
+      this.spellcheck.language === language &&
+      this.spellcheck.checkWords === checkWords
+    ) {
+      return;
+    }
     this.spellcheck = { enabled, language, checkWords };
     for (const record of this.records.values()) {
       record.state = record.state.update({
@@ -364,7 +374,12 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
       lineEnding,
       focusMode: this.writingModes.focus,
       typewriterMode: this.writingModes.typewriter,
-      spellcheck: this.spellcheck.enabled ? spellcheckExtension({ language: this.spellcheck.language, checkWords: this.spellcheck.checkWords }) : [],
+      spellcheck: this.spellcheck.enabled
+        ? spellcheckExtension({
+            language: this.spellcheck.language,
+            checkWords: this.spellcheck.checkWords,
+          })
+        : [],
       onUpdate: (state) => {
         const record = this.records.get(id);
         if (!record) return;
