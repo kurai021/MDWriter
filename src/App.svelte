@@ -75,7 +75,8 @@
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
   let personalWords = $state<readonly string[]>([]);
-  let personalWordInput = $state('');
+  let personalDictionaryOpen = $state(false);
+  let spellingContext = $state<{ word: string; x: number; y: number } | null>(null);
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
   let helpOpen = $state(false);
@@ -236,11 +237,6 @@
 
   function setSpellcheckEnabled(enabled: boolean): void {
     void preferencesService.update({ spellcheckEnabled: enabled });
-  }
-
-  async function addPersonalWord(): Promise<void> {
-    const word = personalWordInput;
-    if (await personalDictionary.add(word)) personalWordInput = '';
   }
 
   function setSpellcheckLanguage(language: 'en' | 'es'): void {
@@ -912,21 +908,11 @@
                 </select>
               </label>
               <div class="personal-dictionary" aria-label="Personal dictionary">
-                <label class="settings-field" for="personal-dictionary-word"><span>Personal dictionary</span><small>{personalWords.length} words · shared</small></label>
-                <form class="personal-dictionary-add" onsubmit={(event) => { event.preventDefault(); void addPersonalWord(); }}>
-                  <input id="personal-dictionary-word" type="text" bind:value={personalWordInput} placeholder="Add a word" disabled={!prefs.spellcheckEnabled} />
-                  <button type="submit" disabled={!prefs.spellcheckEnabled || !personalWordInput.trim()}>Add</button>
-                </form>
-                {#if personalWords.length > 0}
-                  <ul class="personal-dictionary-list">
-                    {#each personalWords as word (word)}
-                      <li><span>{word}</span><button type="button" aria-label={`Remove ${word}`} onclick={() => void personalDictionary.remove(word)}>×</button></li>
-                    {/each}
-                  </ul>
-                {:else}
-                  <p class="personal-dictionary-empty">No personal words added yet.</p>
-                {/if}
-              </div>
+                <button type="button" class="manage-dictionary" onclick={() => (personalDictionaryOpen = true)}>
+                  Manage Personal Dictionary…
+                  <small>{personalWords.length} words · shared</small>
+                </button>
+              </div>>
             </section>
           </div>
         </details>
