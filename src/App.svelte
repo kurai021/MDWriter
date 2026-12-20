@@ -20,6 +20,7 @@
     type DocumentManagerSnapshot,
   } from './lib/documents';
   import { createPlatform } from './lib/platform/createPlatform';
+  import { PersonalDictionaryService } from './lib/preferences/PersonalDictionaryService';
   import type { Platform } from './lib/platform';
   import FileTree from './lib/files/FileTree.svelte';
   import { ExternalChangeService } from './lib/files/ExternalChangeService';
@@ -67,11 +68,14 @@
   );
   const editorCommands = new EditorCommandBridge();
   const preferencesService = $derived(new PreferencesService(platform));
+  const personalDictionary = $derived(new PersonalDictionaryService(platform));
   const htmlExport = $derived(new HtmlExportService(platform));
   manager.createUntitled();
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
+  let personalWords = $state<readonly string[]>([]);
+  let personalWordInput = $state('');
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
   let helpOpen = $state(false);
@@ -232,6 +236,11 @@
 
   function setSpellcheckEnabled(enabled: boolean): void {
     void preferencesService.update({ spellcheckEnabled: enabled });
+  }
+
+  async function addPersonalWord(): Promise<void> {
+    const word = personalWordInput;
+    if (await personalDictionary.add(word)) personalWordInput = '';
   }
 
   function setSpellcheckLanguage(language: 'en' | 'es'): void {
@@ -882,6 +891,22 @@
                   <option value="es">Español</option><option value="en">English (UK)</option>
                 </select>
               </label>
+              <div class="personal-dictionary" aria-label="Personal dictionary">
+                <label class="settings-field" for="personal-dictionary-word"><span>Personal dictionary</span><small>{personalWords.length} words · shared</small></label>
+                <form class="personal-dictionary-add" onsubmit={(event) => { event.preventDefault(); void addPersonalWord(); }}>
+                  <input id="personal-dictionary-word" type="text" bind:value={personalWordInput} placeholder="Add a word" disabled={!prefs.spellcheckEnabled} />
+                  <button type="submit" disabled={!prefs.spellcheckEnabled || !personalWordInput.trim()}>Add</button>
+                </form>
+                {#if personalWords.length > 0}
+                  <ul class="personal-dictionary-list">
+                    {#each personalWords as word (word)}
+                      <li><span>{word}</span><button type="button" aria-label={`Remove ${word}`} onclick={() => void personalDictionary.remove(word)}>×</button></li>
+                    {/each}
+                  </ul>
+                {:else}
+                  <p class="personal-dictionary-empty">No personal words added yet.</p>
+                {/if}
+              </div>
             </section>
           </div>
         </details>
@@ -1268,6 +1293,16 @@
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
   .settings-section { display: grid; gap: 0.65rem; }
+  .personal-dictionary { display: grid; gap: 0.45rem; }
+  .personal-dictionary-add { display: flex; gap: 0.35rem; }
+  .personal-dictionary-add input { min-width: 0; flex: 1; padding: 0.35rem 0.45rem; color: var(--text-primary); background: var(--surface-workspace); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+  .personal-dictionary-add button, .personal-dictionary-list button { color: var(--text-secondary); background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
+  .personal-dictionary-add button { padding: 0.3rem 0.55rem; }
+  .personal-dictionary-add button:disabled, .personal-dictionary-add input:disabled { opacity: 0.45; cursor: default; }
+  .personal-dictionary-list { display: grid; gap: 0.2rem; max-height: 8rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+  .personal-dictionary-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.78rem; }
+  .personal-dictionary-list button { width: 1.4rem; height: 1.4rem; }
+  .personal-dictionary-empty { margin: 0; color: var(--text-muted); font-size: 0.72rem; }
   .settings-section + .settings-section { padding-top: 0.85rem; border-top: 1px solid var(--border-subtle); }
   .settings-section h2 {
     margin: 0; color: var(--text-muted); font-size: 0.68rem; font-weight: 650;

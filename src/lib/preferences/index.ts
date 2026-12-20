@@ -10,3 +10,5 @@ export {
   type WritingMode,
 } from './Preferences';
 export { PreferencesService, parsePreferences } from './PreferencesService';
+
+export { PersonalDictionaryService, normalizePersonalWord, parsePersonalDictionary } from './PersonalDictionaryService';
