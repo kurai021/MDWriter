@@ -1,5 +1,17 @@
-import { describe, expect, it } from 'vitest';
-import { collectSpellcheckWords } from './spellcheck';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { EditorState } from '@codemirror/state';
+import { EditorView } from '@codemirror/view';
+import {
+  collectSpellcheckWords,
+  spellcheckCompartment,
+  spellcheckExtension,
+} from './spellcheck';
+
+const views: EditorView[] = [];
+
+afterEach(() => {
+  for (const view of views.splice(0)) view.destroy();
+});
 
 describe('collectSpellcheckWords', () => {
   it('collects Unicode words including accents, apostrophes and hyphens', () => {
@@ -29,5 +41,36 @@ describe('collectSpellcheckWords', () => {
       { word: 'uno', from: 0, to: 3 },
       { word: 'dos', from: 4, to: 7 },
     ]);
+  });
+});
+
+
+describe('spellcheckExtension', () => {
+  it('decorates misspelled words without changing document content', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const view = new EditorView({
+      parent,
+      state: EditorState.create({
+        doc: 'helo world',
+        extensions: [
+          spellcheckCompartment.of(
+            spellcheckExtension({
+              language: 'en',
+              checkWords: async (words) =>
+                words.map((word) => word === 'world'),
+            }),
+          ),
+        ],
+      }),
+    });
+    views.push(view);
+
+    await vi.waitFor(() => {
+      expect(
+        view.dom.querySelector('.cm-spellcheck-misspelled')?.textContent,
+      ).toBe('helo');
+    });
+    expect(view.state.doc.toString()).toBe('helo world');
   });
 });
