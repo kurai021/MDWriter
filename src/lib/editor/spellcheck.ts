@@ -72,9 +72,7 @@ export function spellcheckExtension(options: SpellcheckOptions) {
           this.view.viewport.to,
         );
         if (!candidates.length) {
-          this.view.dispatch({
-            effects: spellcheckRefresh.of(Decoration.none),
-          });
+          this.decorations = Decoration.none;
           return;
         }
 
