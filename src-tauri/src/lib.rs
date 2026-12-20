@@ -1,12 +1,51 @@
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use tauri::{Emitter, Manager};
+use tauri::path::BaseDirectory;
 
 use tauri_plugin_fs::FsExt;
 
 #[derive(Default)]
 struct InitialFiles(Mutex<Vec<String>>);
+
+#[derive(Clone, Default)]
+struct SpellcheckState(Arc<Mutex<HashMap<String, Arc<spellbook::Dictionary>>>>);
+
+#[tauri::command]
+async fn spellcheck_words(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, SpellcheckState>,
+    words: Vec<String>,
+    language: String,
+) -> Result<Vec<bool>, String> {
+    if language != "en" && language != "es" {
+        return Err(format!("Unsupported spellcheck language: {language}"));
+    }
+
+    let aff_path = app.path().resolve(format!("spellcheck/{language}.aff"), BaseDirectory::Resource)
+        .map_err(|error| error.to_string())?;
+    let dic_path = app.path().resolve(format!("spellcheck/{language}.dic"), BaseDirectory::Resource)
+        .map_err(|error| error.to_string())?;
+    let dictionaries = state.0.clone();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        let dictionary = {
+            let mut cache = dictionaries.lock().map_err(|_| "Spellcheck dictionary cache is poisoned".to_string())?;
+            if let Some(dictionary) = cache.get(&language) {
+                Arc::clone(dictionary)
+            } else {
+                let aff = std::fs::read_to_string(&aff_path).map_err(|error| format!("Could not read {}: {error}", aff_path.display()))?;
+                let dic = std::fs::read_to_string(&dic_path).map_err(|error| format!("Could not read {}: {error}", dic_path.display()))?;
+                let dictionary = Arc::new(spellbook::Dictionary::new(&aff, &dic).map_err(|error| format!("Could not parse {language} dictionary: {error:?}"))?);
+                cache.insert(language.clone(), Arc::clone(&dictionary));
+                dictionary
+            }
+        };
+        Ok(words.iter().map(|word| dictionary.check(word)).collect())
+    }).await.map_err(|error| error.to_string())?
+}
 
 fn markdown_paths(args: impl IntoIterator<Item = String>, cwd: &Path) -> Vec<String> {
     args.into_iter()
@@ -202,6 +241,7 @@ pub fn run() {
             let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
             let args = markdown_paths(std::env::args().skip(1), &cwd);
             app.manage(InitialFiles(Mutex::new(args)));
+            app.manage(SpellcheckState::default());
             Ok(())
         })
         .plugin(tauri_plugin_single_instance::init(|app, argv, cwd| {
@@ -236,7 +276,8 @@ pub fn run() {
             allow_document_directory,
             allow_document_asset,
             allow_opened_document,
-            take_initial_files
+            take_initial_files,
+            spellcheck_words
         ])
         .run(tauri::generate_context!())
         .expect("error while running MDWriter");
