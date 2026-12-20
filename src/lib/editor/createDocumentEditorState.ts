@@ -7,6 +7,7 @@ import { EditorView, highlightActiveLine, keymap } from '@codemirror/view';
 import type { LineEnding } from '../platform';
 import { markdownKeymap } from './markdownCommands';
 import { editorTheme } from './editorTheme';
+import { spellcheckCompartment, type SpellcheckLanguage, type SpellcheckWordChecker } from './spellcheck';
 import {
   focusModeCompartment,
   focusModeExtension,
@@ -19,6 +20,7 @@ export interface DocumentEditorStateOptions {
   lineEnding: LineEnding;
   focusMode?: boolean;
   typewriterMode?: boolean;
+  spellcheck?: Extension;
   onUpdate?: (state: EditorState) => void;
 }
 
@@ -43,6 +45,7 @@ export function createDocumentEditorState(
     typewriterModeCompartment.of(
       typewriterModeExtension(options.typewriterMode ?? false),
     ),
+    spellcheckCompartment.of(options.spellcheck ?? []),
   ];
 
   if (options.onUpdate) {
