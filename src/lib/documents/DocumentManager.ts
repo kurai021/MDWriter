@@ -76,7 +76,11 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   private activeId: DocumentId | null = null;
   private untitledCounter = 0;
   private writingModes = { focus: false, typewriter: false };
-  private spellcheck = { enabled: false, language: 'en' as SpellcheckLanguage, checkWords: (words: readonly string[]) => Promise.resolve(words.map(() => true)) as SpellcheckWordChecker };
+  private spellcheck = {
+    enabled: false,
+    language: 'en' as SpellcheckLanguage,
+    checkWords: ((words: readonly string[]) => Promise.resolve(words.map(() => true))) as SpellcheckWordChecker,
+  };
 
   constructor(options: DocumentManagerOptions = {}) {
     this.idFactory =
