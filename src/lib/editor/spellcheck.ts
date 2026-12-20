@@ -1,10 +1,11 @@
-import { RangeSetBuilder } from '@codemirror/state';
+import { Compartment, RangeSetBuilder, StateEffect } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from '@codemirror/view';
 
 export type SpellcheckLanguage = 'en' | 'es';
 export type SpellcheckWordChecker = (words: readonly string[], language: SpellcheckLanguage) => Promise<readonly boolean[]>;
 
-export const spellcheckCompartment = new (await import('@codemirror/state')).Compartment();
+export const spellcheckCompartment = new Compartment();
+const spellcheckRefresh = StateEffect.define<DecorationSet>();
 
 const misspelledMark = Decoration.mark({ class: 'cm-spellcheck-misspelled', attributes: { 'aria-label': 'Possible spelling mistake' } });
 const wordPattern = /[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*/gu;
@@ -27,6 +28,11 @@ export function spellcheckExtension(options: SpellcheckOptions) {
     }
 
     update(update: ViewUpdate): void {
+      for (const transaction of update.transactions) {
+        for (const effect of transaction.effects) {
+          if (effect.is(spellcheckRefresh)) this.decorations = effect.value;
+        }
+      }
       if (update.docChanged || update.viewportChanged) void this.refresh();
     }
 
@@ -40,8 +46,7 @@ export function spellcheckExtension(options: SpellcheckOptions) {
       const doc = this.view.state.doc;
       const candidates = collectSpellcheckWords(doc.toString(), this.view.viewport.from, this.view.viewport.to);
       if (!candidates.length) {
-        this.decorations = Decoration.none;
-        this.view.requestMeasure();
+        this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
         return;
       }
 
@@ -52,12 +57,10 @@ export function spellcheckExtension(options: SpellcheckOptions) {
         candidates.forEach((candidate, index) => {
           if (valid[index] === false) builder.add(candidate.from, candidate.to, misspelledMark);
         });
-        this.decorations = builder.finish();
-        this.view.requestMeasure();
+        this.view.dispatch({ effects: spellcheckRefresh.of(builder.finish()) });
       } catch {
         if (generation !== this.generation) return;
-        this.decorations = Decoration.none;
-        this.view.requestMeasure();
+        this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
       }
     }
   }, { decorations: (plugin) => plugin.decorations });
