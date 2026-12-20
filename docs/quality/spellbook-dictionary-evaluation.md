@@ -44,17 +44,73 @@ Una forma marcada no se etiqueta como error. Puede ser un nombre propio, una for
 
 Spellbook sigue siendo un proyecto en evolución y su documentación advierte que algunas directivas complejas de composición de palabras pueden comportarse de forma incompleta. La prueba evalúa el comportamiento de esta versión concreta de Spellbook, no una implementación abstracta de Hunspell.
 
+## Resultado de las cinco rondas
+
+Ejecución válida: [GitHub Actions run 50576250454](https://github.com/kurai021/MDWriter/actions/runs/50576250454), commit `2409c0b6fde66ebf14fe0b050656c36332bd9809`. Los cinco trabajos terminaron con éxito y publicaron sus artefactos. Una ejecución preliminar anterior se excluyó porque el runner estaba comparando cada diccionario contra muestras de ambos idiomas; se corrigió antes de consolidar estos datos.
+
+Las cinco rondas contienen **6.173 tokens españoles** y **6.274 tokens ingleses**. Los conteos siguientes son apariciones que Spellbook marcó como no reconocidas, no errores ortográficos confirmados.
+
+### Español
+
+| Candidato | Marcadas / 6.173 | Tasa de cobertura no reconocida | Formas únicas marcadas |
+|---|---:|---:|---:|
+| **RLA-ES general (`es`)** | **157** | **2,54 %** | **110** |
+| RLA-ES España (`es_ES`) | 161 | 2,61 % | 114 |
+| RLA-ES México (`es_MX`) | 165 | 2,67 % | 117 |
+| RLA-ES Panamá (`es_PA`) | 166 | 2,69 % | 118 |
+
+Conteos por ronda (apariciones marcadas):
+
+| Ronda | `es` | `es_ES` | `es_MX` | `es_PA` |
+|---:|---:|---:|---:|---:|
+| 1 | 18 | 18 | 18 | 18 |
+| 2 | 39 | 39 | 39 | 39 |
+| 3 | 37 | 39 | 40 | 40 |
+| 4 | 21 | 21 | 25 | 25 |
+| 5 | 42 | 44 | 43 | 44 |
+
+Las cuatro variantes son muy parecidas. `es` ofrece la mejor cobertura total y las demás no muestran una ventaja regional en este corpus. Parte de la pequeña diferencia está asociada a nombres propios que la variante general acepta y algunas regionales marcan (por ejemplo, Cirilo, Uribe y Gerónimo).
+
+Entre las formas españolas marcadas aparecen grafías históricas como `á` (28 apariciones como preposición) y `fué`, además de nombres propios y vocabulario técnico de mineralogía y ciencias naturales. No deben interpretarse como errores confirmados.
+
+### Inglés
+
+| Candidato | Marcadas / 6.274 | Tasa de cobertura no reconocida | Formas únicas marcadas |
+|---|---:|---:|---:|
+| EE. UU. (`en_US`) | 102 | 1,63 % | 82 |
+| Reino Unido -ise (`en_GB-ise`) | 80 | 1,28 % | 61 |
+| **Reino Unido large (`en_GB-large`)** | **60** | **0,96 %** | **44** |
+
+Conteos por ronda (apariciones marcadas):
+
+| Ronda | `en_US` | `en_GB-ise` | `en_GB-large` |
+|---:|---:|---:|---:|
+| 1 | 51 | 42 | 32 |
+| 2 | 17 | 8 | 7 |
+| 3 | 5 | 5 | 3 |
+| 4 | 9 | 8 | 5 |
+| 5 | 20 | 17 | 13 |
+
+`en_GB-large` tuvo menos formas no reconocidas en **las cinco rondas**. En estas fuentes acepta formas británicas y estadounidenses que los otros candidatos marcan, y cubre también más vocabulario poco frecuente. `en_US` marca varias formas británicas presentes en los textos (`traveller`, `civilised`, `grey`, `honour`, `plough`); `en_GB-ise` marca algunas formas estadounidenses.
+
+## Decisión recomendada
+
+- **Español: RLA-ES general (`es`).** Es la variante con menor número de marcas en el corpus. La diferencia es pequeña, pero las variantes regionales no aportan una mejora observable que justifique fijar una de ellas para la interfaz genérica «Español».
+- **Inglés: ESDB / SCOWL `en_GB-large`.** Es el candidato con mayor cobertura en las cinco rondas y el menor número de formas marcadas. Es la mejor opción de estas tres si MDWriter busca evitar alertas sobre vocabulario legítimo de ambas convenciones inglesas.
+
+Esta elección es deliberadamente una decisión de **cobertura**, no una afirmación de que `en_GB-large` tenga mayor precisión al detectar errores: al no introducir listas artificiales de typos, las pruebas no miden cuántas palabras mal escritas podría aceptar un diccionario amplio. Si en el futuro se quiere imponer un estilo ortográfico regional estricto, `en_US` o `en_GB-ise` representan alternativas más específicas.
+
 ## Workflow de CI
 
 `.github/workflows/spellbook-dictionary-tests.yml` ejecuta cinco trabajos en matriz, uno por ronda. Cada trabajo descarga los mismos siete diccionarios fijados, compila el runner y comprueba los candidatos contra las muestras correspondientes a su idioma. Se publica un artefacto de texto por ronda:
 
-- `spellbook-dictionary-round-1`
-- `spellbook-dictionary-round-2`
-- `spellbook-dictionary-round-3`
-- `spellbook-dictionary-round-4`
-- `spellbook-dictionary-round-5`
+- [Ronda 1](https://github.com/kurai021/MDWriter/actions/runs/50576250454/artifacts/17345705960)
+- [Ronda 2](https://github.com/kurai021/MDWriter/actions/runs/50576250454/artifacts/17346045576)
+- [Ronda 3](https://github.com/kurai021/MDWriter/actions/runs/50576250454/artifacts/17345277720)
+- [Ronda 4](https://github.com/kurai021/MDWriter/actions/runs/50576250454/artifacts/17346145225)
+- [Ronda 5](https://github.com/kurai021/MDWriter/actions/runs/50576250454/artifacts/17345586383)
 
-El estado de CI indica si los diccionarios se cargaron y las pruebas se ejecutaron correctamente. No elige un ganador a partir de un simple conteo de palabras desconocidas. Los cinco artefactos deben compararse en conjunto antes de seleccionar los candidatos para inglés y español.
+El estado de CI indica si los diccionarios se cargaron y las pruebas se ejecutaron correctamente. El workflow no elige un ganador automáticamente; la comparación documentada arriba es la interpretación de los cinco resultados.
 
 ## Ejecución local
 
