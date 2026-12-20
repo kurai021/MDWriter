@@ -48,6 +48,19 @@ describe('PreferencesService', () => {
     });
   });
 
+  it('keeps experimental spellchecking disabled unless explicitly enabled', () => {
+    expect(DEFAULT_PREFERENCES.spellcheckEnabled).toBe(false);
+    expect(parsePreferences({}).spellcheckEnabled).toBe(false);
+    expect(parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'es' })).toMatchObject({
+      spellcheckEnabled: true,
+      spellcheckLanguage: 'es',
+    });
+    expect(parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'fr' })).toMatchObject({
+      spellcheckEnabled: true,
+      spellcheckLanguage: 'en',
+    });
+  });
+
   it('accepts explicit syntax color preferences', () => {
     expect(parsePreferences({ syntaxColors: false }).syntaxColors).toBe(false);
     expect(parsePreferences({ syntaxColors: true }).syntaxColors).toBe(true);
