@@ -19,6 +19,8 @@ export interface Preferences {
   fontSize: number;
   theme: ThemePreference;
   syntaxColors: boolean;
+  spellcheckEnabled: boolean;
+  spellcheckLanguage: 'en' | 'es';
   keymapOverrides: KeymapOverride[];
   showWordCount: boolean;
   showCharacterCount: boolean;
@@ -63,6 +65,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   fontSize: 16,
   theme: 'system',
   syntaxColors: true,
+  spellcheckEnabled: false,
+  spellcheckLanguage: 'en',
   keymapOverrides: [],
   showWordCount: true,
   showCharacterCount: false,
