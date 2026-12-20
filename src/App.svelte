@@ -874,7 +874,6 @@
         onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}
         aria-label="Spellcheck language"
       >
-        <option value="en">English</option>
         <option value="es">Español</option>
       </select>
       <button
