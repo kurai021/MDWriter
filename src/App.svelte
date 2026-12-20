@@ -732,10 +732,25 @@
   });
 
   $effect(() => {
+    const personalDictionarySnapshot = personalWords;
     manager.setSpellcheck(
       prefs.spellcheckEnabled,
       prefs.spellcheckLanguage,
-      (words, language) => platform.checkSpellWords(words, language),
+      async (words, language) => {
+        const baseResults = await platform.checkSpellWords(words, language);
+        const personal = new Set(
+          personalDictionarySnapshot.map((word) =>
+            word.normalize('NFC').toLocaleLowerCase('und'),
+          ),
+        );
+        return baseResults.map(
+          (valid, index) =>
+            valid ||
+            personal.has(
+              words[index].normalize('NFC').toLocaleLowerCase('und'),
+            ),
+        );
+      },
     );
   });
 
