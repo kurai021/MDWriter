@@ -77,6 +77,7 @@
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
   let personalWords = $state<readonly string[]>([]);
   let personalDictionaryOpen = $state(false);
+  let preferencesMenu: HTMLDetailsElement;
   let spellingContext = $state<{ word: string; x: number; y: number } | null>(null);
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
@@ -143,6 +144,7 @@
     { command: 'palette.show', key: 'Mod+Shift+P', context: 'window' },
     { command: 'palette.close', key: 'Escape', context: 'palette' },
     { command: 'help.show', key: 'F1', context: 'window' },
+    { command: 'preferences.toggle', key: 'Mod+,', context: 'window' },
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'search.find', key: 'Mod+F', context: 'editor' },
@@ -455,6 +457,14 @@
     },
   });
 
+  registry.register({
+    id: 'preferences.toggle',
+    title: 'Toggle Preferences',
+    category: 'View',
+    handler: () => {
+      preferencesMenu.open = !preferencesMenu.open;
+    },
+  });
   registry.register({
     id: 'spellcheck.addToDictionary',
     title: 'Add to Personal Dictionary',
@@ -792,8 +802,15 @@
       spellingContext = { word, x: Math.min(x, window.innerWidth - 230), y: Math.min(y, window.innerHeight - 70) };
     });
     const closeSpellingContext = () => (spellingContext = null);
+    const handlePreferencesEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !preferencesMenu?.open) return;
+      event.preventDefault();
+      preferencesMenu.open = false;
+      preferencesMenu.querySelector('summary')?.focus();
+    };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
+    window.addEventListener('keydown', handlePreferencesEscape);
     let restoring = true;
     let cancelled = false;
     let detachClose: (() => void) | undefined;
@@ -864,6 +881,7 @@
       editorCommands.setContextMenuHandler(null);
       window.removeEventListener('pointerdown', closeSpellingContext);
       window.removeEventListener('keydown', closeSpellingContext);
+      window.removeEventListener('keydown', handlePreferencesEscape);
       unsubscribePrefs();
       unsubscribePersonalDictionary();
       detachKeymap();
@@ -904,7 +922,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
           <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
         </button>
-        <details class="topbar-settings">
+        <details bind:this={preferencesMenu} class="topbar-settings">
           <summary aria-label="Preferences" title="Preferences">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z" /></svg>
           </summary>
