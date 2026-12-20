@@ -80,6 +80,8 @@ export function parsePreferences(value: unknown): Preferences {
         ? candidate.theme
         : 'system',
     syntaxColors: candidate.syntaxColors !== false,
+    spellcheckEnabled: candidate.spellcheckEnabled === true,
+    spellcheckLanguage: candidate.spellcheckLanguage === 'es' ? 'es' : 'en',
     keymapOverrides: Array.isArray(candidate.keymapOverrides)
       ? candidate.keymapOverrides.filter(isKeymapOverride)
       : [],
