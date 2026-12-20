@@ -24,7 +24,8 @@ const misspelledMark = Decoration.mark({
   class: 'cm-spellcheck-misspelled',
   attributes: { 'aria-label': 'Possible spelling mistake' },
 });
-const wordPattern = /[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*/gu;
+const wordPattern =
+  /[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*/gu;
 const urlPattern = /(?:https?:\/\/|www\.)\S+/giu;
 const markdownLinkTarget = /!?\[[^\]]*\]\(([^)]+)\)/gu;
 
@@ -36,73 +37,73 @@ export interface SpellcheckOptions {
 export function spellcheckExtension(options: SpellcheckOptions) {
   return ViewPlugin.fromClass(
     class {
-    decorations: DecorationSet = Decoration.none;
-    private generation = 0;
-    private destroyed = false;
+      decorations: DecorationSet = Decoration.none;
+      private generation = 0;
+      private destroyed = false;
 
-    constructor(private readonly view: EditorView) {
-      void this.refresh();
-    }
-
-    update(update: ViewUpdate): void {
-      for (const transaction of update.transactions) {
-        for (const effect of transaction.effects) {
-          if (effect.is(spellcheckRefresh)) {
-            this.decorations = effect.value;
-          }
-        }
-      }
-      if (update.docChanged || update.viewportChanged) {
+      constructor(private readonly view: EditorView) {
         void this.refresh();
       }
-    }
 
-    destroy(): void {
-      this.destroyed = true;
-      this.generation += 1;
-    }
-
-    private async refresh(): Promise<void> {
-      const generation = ++this.generation;
-      const doc = this.view.state.doc;
-      const candidates = collectSpellcheckWords(
-        doc.toString(),
-        this.view.viewport.from,
-        this.view.viewport.to,
-      );
-      if (!candidates.length) {
-        this.view.dispatch({
-          effects: spellcheckRefresh.of(Decoration.none),
-        });
-        return;
+      update(update: ViewUpdate): void {
+        for (const transaction of update.transactions) {
+          for (const effect of transaction.effects) {
+            if (effect.is(spellcheckRefresh)) {
+              this.decorations = effect.value;
+            }
+          }
+        }
+        if (update.docChanged || update.viewportChanged) {
+          void this.refresh();
+        }
       }
 
-      try {
-        const valid = await options.checkWords(
-          candidates.map((item) => item.word),
-          options.language,
+      destroy(): void {
+        this.destroyed = true;
+        this.generation += 1;
+      }
+
+      private async refresh(): Promise<void> {
+        const generation = ++this.generation;
+        const doc = this.view.state.doc;
+        const candidates = collectSpellcheckWords(
+          doc.toString(),
+          this.view.viewport.from,
+          this.view.viewport.to,
         );
-        if (
-          this.destroyed ||
-          generation !== this.generation ||
-          this.view.state.doc !== doc
-        ) {
+        if (!candidates.length) {
+          this.view.dispatch({
+            effects: spellcheckRefresh.of(Decoration.none),
+          });
           return;
         }
-        const builder = new RangeSetBuilder<Decoration>();
-        candidates.forEach((candidate, index) => {
-          if (valid[index] === false) {
-            builder.add(candidate.from, candidate.to, misspelledMark);
+
+        try {
+          const valid = await options.checkWords(
+            candidates.map((item) => item.word),
+            options.language,
+          );
+          if (
+            this.destroyed ||
+            generation !== this.generation ||
+            this.view.state.doc !== doc
+          ) {
+            return;
           }
-        });
-        this.view.dispatch({
-          effects: spellcheckRefresh.of(builder.finish()),
-        });
-      } catch {
-        if (this.destroyed || generation !== this.generation) return;
-        this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
+          const builder = new RangeSetBuilder<Decoration>();
+          candidates.forEach((candidate, index) => {
+            if (valid[index] === false) {
+              builder.add(candidate.from, candidate.to, misspelledMark);
+            }
+          });
+          this.view.dispatch({
+            effects: spellcheckRefresh.of(builder.finish()),
+          });
+        } catch {
+          if (this.destroyed || generation !== this.generation) return;
+          this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
+        }
       }
-    }
     },
     { decorations: (plugin) => plugin.decorations },
   );
@@ -171,7 +172,8 @@ export function collectSpellcheckWords(
       const end = start + match[0].length;
       if (lineStart + end < from || lineStart + start > to) continue;
       if (ignored.some(([a, b]) => start < b && end > a)) continue;
-      // Markdown link labels and emphasis markers are prose; punctuation is excluded by the token pattern.
+      // Markdown link labels and emphasis markers are prose. Punctuation is
+      // excluded by the token pattern.
       ranges.push({
         word: match[0],
         from: lineStart + start,
