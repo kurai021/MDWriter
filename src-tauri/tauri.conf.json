@@ -31,7 +31,9 @@
     "active": true,
     "resources": {
       "resources/spellcheck/es.aff": "spellcheck/es.aff",
-      "resources/spellcheck/es.dic": "spellcheck/es.dic"
+      "resources/spellcheck/es.dic": "spellcheck/es.dic",
+      "resources/spellcheck/README.md": "spellcheck/README.md",
+      "resources/spellcheck/RLA-ES-MPL-1.1.txt": "spellcheck/RLA-ES-MPL-1.1.txt"
     },
     "targets": ["appimage", "deb"],
     "icon": [
