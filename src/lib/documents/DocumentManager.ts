@@ -78,7 +78,7 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   private writingModes = { focus: false, typewriter: false };
   private spellcheck = {
     enabled: false,
-    language: 'en' as SpellcheckLanguage,
+    language: 'es' as SpellcheckLanguage,
     checkWords: ((words: readonly string[]) => Promise.resolve(words.map(() => true))) as SpellcheckWordChecker,
   };
 
