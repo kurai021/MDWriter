@@ -227,6 +227,10 @@ export class MemoryPlatform implements Platform {
     }
   }
 
+  async checkSpellWords(words: readonly string[]): Promise<boolean[]> {
+    return words.map(() => true);
+  }
+
   async notify(options: NotificationOptions): Promise<void> {
     this.notifications.push(options);
   }
