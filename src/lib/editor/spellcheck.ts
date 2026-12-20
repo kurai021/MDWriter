@@ -18,7 +18,7 @@ export type SpellcheckWordChecker = (
 ) => Promise<readonly boolean[]>;
 
 export const spellcheckCompartment = new Compartment();
-const spellcheckRefresh = StateEffect.define<DecorationSet>();
+const spellcheckRefresh = StateEffect.define<DecorationSet | null>();
 
 const misspelledMark = Decoration.mark({
   class: 'cm-spellcheck-misspelled',
@@ -49,7 +49,8 @@ export function spellcheckExtension(options: SpellcheckOptions) {
         for (const transaction of update.transactions) {
           for (const effect of transaction.effects) {
             if (effect.is(spellcheckRefresh)) {
-              this.decorations = effect.value;
+              if (effect.value === null) void this.refresh();
+              else this.decorations = effect.value;
             }
           }
         }
@@ -191,4 +192,32 @@ export function collectSpellcheckWords(
     }
   }
   return ranges;
+}
+
+
+/** Return the misspelled token containing a document position, if any. */
+export function getMisspelledWordAt(
+  view: EditorView,
+  position: number,
+): SpellcheckWordRange | null {
+  const marks = view.dom.querySelectorAll<HTMLElement>('.cm-spellcheck-misspelled');
+  for (const mark of marks) {
+    const textNode = mark.firstChild;
+    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) continue;
+    try {
+      const from = view.posAtDOM(textNode, 0);
+      const to = view.posAtDOM(textNode, textNode.textContent?.length ?? 0);
+      if (from <= position && position < to) {
+        return { word: view.state.sliceDoc(from, to), from, to };
+      }
+    } catch {
+      // Ignore marks that CodeMirror is replacing during a view update.
+    }
+  }
+  return null;
+}
+
+/** Re-run the async checker after the personal dictionary changes. */
+export function refreshSpellcheck(view: EditorView): void {
+  view.dispatch({ effects: spellcheckRefresh.of(null) });
 }
