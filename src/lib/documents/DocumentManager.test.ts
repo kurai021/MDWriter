@@ -67,6 +67,24 @@ describe('DocumentManager', () => {
     expect(manager.getDocument(document.id)?.dirty).toBe(false);
   });
 
+  it('reconfigures spellchecking without mutating Markdown source', () => {
+    const manager = createManager();
+    const document = manager.createUntitled();
+    const source = '# Palabra\ntexto con una palabra';
+
+    const state = manager
+      .getEditorState(document.id)
+      .update({ changes: { from: 0, insert: source } }).state;
+    manager.updateEditorState(document.id, state);
+
+    manager.setSpellcheck(true, 'es', async (words) =>
+      words.map((word) => word === 'Palabra' || word === 'texto'),
+    );
+
+    expect(manager.getEditorState(document.id).doc.toString()).toBe(source);
+    expect(manager.getDocument(document.id)?.dirty).toBe(true);
+  });
+
   it('does not close a dirty document without force', () => {
     const manager = createManager();
     const document = manager.createUntitled();
