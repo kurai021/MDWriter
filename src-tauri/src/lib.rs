@@ -2,8 +2,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use tauri::{Emitter, Manager};
 use tauri::path::BaseDirectory;
+use tauri::{Emitter, Manager};
 
 use tauri_plugin_fs::FsExt;
 
@@ -24,27 +24,45 @@ async fn spellcheck_words(
         return Err(format!("Unsupported spellcheck language: {language}"));
     }
 
-    let aff_path = app.path().resolve(format!("spellcheck/{language}.aff"), BaseDirectory::Resource)
+    let aff_path = app
+        .path()
+        .resolve(format!("spellcheck/{language}.aff"), BaseDirectory::Resource)
         .map_err(|error| error.to_string())?;
-    let dic_path = app.path().resolve(format!("spellcheck/{language}.dic"), BaseDirectory::Resource)
+    let dic_path = app
+        .path()
+        .resolve(format!("spellcheck/{language}.dic"), BaseDirectory::Resource)
         .map_err(|error| error.to_string())?;
     let dictionaries = state.0.clone();
 
     tauri::async_runtime::spawn_blocking(move || {
         let dictionary = {
-            let mut cache = dictionaries.lock().map_err(|_| "Spellcheck dictionary cache is poisoned".to_string())?;
+            let mut cache = dictionaries
+                .lock()
+                .map_err(|_| "Spellcheck dictionary cache is poisoned".to_string())?;
+
             if let Some(dictionary) = cache.get(&language) {
                 Arc::clone(dictionary)
             } else {
-                let aff = std::fs::read_to_string(&aff_path).map_err(|error| format!("Could not read {}: {error}", aff_path.display()))?;
-                let dic = std::fs::read_to_string(&dic_path).map_err(|error| format!("Could not read {}: {error}", dic_path.display()))?;
-                let dictionary = Arc::new(spellbook::Dictionary::new(&aff, &dic).map_err(|error| format!("Could not parse {language} dictionary: {error:?}"))?);
+                let aff = std::fs::read_to_string(&aff_path)
+                    .map_err(|error| format!("Could not read {}: {error}", aff_path.display()))?;
+                let dic = std::fs::read_to_string(&dic_path)
+                    .map_err(|error| format!("Could not read {}: {error}", dic_path.display()))?;
+                let dictionary = Arc::new(
+                    spellbook::Dictionary::new(&aff, &dic)
+                        .map_err(|error| format!("Could not parse {language} dictionary: {error:?}"))?,
+                );
                 cache.insert(language.clone(), Arc::clone(&dictionary));
                 dictionary
             }
         };
-        Ok(words.iter().map(|word| dictionary.check(word)).collect())
-    }).await.map_err(|error| error.to_string())?
+
+        Ok(words
+            .iter()
+            .map(|word| dictionary.check(word))
+            .collect())
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 fn markdown_paths(args: impl IntoIterator<Item = String>, cwd: &Path) -> Vec<String> {
