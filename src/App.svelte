@@ -802,6 +802,10 @@
     const unsubscribePrefs = preferencesService.subscribe((value) => {
       prefs = value;
     });
+    const unsubscribePersonalDictionary = personalDictionary.subscribe((value) => {
+      personalWords = value;
+    });
+    void personalDictionary.ready;
     const detachKeymap = attachKeymap(window, {
       registry,
       bindings: () => effectiveBindings,
@@ -845,6 +849,7 @@
       cancelled = true;
       unsubscribe();
       unsubscribePrefs();
+      unsubscribePersonalDictionary();
       detachKeymap();
       detachClose?.();
       media?.removeEventListener?.('change', handleMediaChange);
