@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import CommandPalette from './lib/components/CommandPalette.svelte';
+  import PersonalDictionaryDialog from './lib/components/PersonalDictionaryDialog.svelte';
   import CloseDocumentDialog from './lib/components/CloseDocumentDialog.svelte';
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
@@ -145,6 +146,7 @@
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'search.find', key: 'Mod+F', context: 'editor' },
+    { command: 'spellcheck.addToDictionary', key: 'Mod+Shift+A', context: 'editor' },
     { command: 'search.replace', key: 'Mod+H', context: 'editor' },
     { command: 'document.undo', key: 'Mod+Z', context: 'search' },
     { command: 'document.redo', key: 'Mod+Shift+Z', context: 'search' },
@@ -453,6 +455,13 @@
     },
   });
 
+  registry.register({
+    id: 'spellcheck.addToDictionary',
+    title: 'Add to Personal Dictionary',
+    category: 'Edit',
+    contexts: ['editor'],
+    handler: () => editorCommands.addMisspelledWord((word) => personalDictionary.add(word)),
+  });
   registry.register({
     id: 'search.find',
     title: 'Find in Document',
@@ -777,6 +786,12 @@
   }
 
   onMount(() => {
+    editorCommands.setContextMenuHandler((word, x, y) => {
+      spellingContext = { word, x: Math.min(x, window.innerWidth - 230), y: Math.min(y, window.innerHeight - 70) };
+    });
+    const closeSpellingContext = () => (spellingContext = null);
+    window.addEventListener('pointerdown', closeSpellingContext);
+    window.addEventListener('keydown', closeSpellingContext);
     let restoring = true;
     let cancelled = false;
     let detachClose: (() => void) | undefined;
@@ -844,6 +859,9 @@
     return () => {
       cancelled = true;
       unsubscribe();
+      editorCommands.setContextMenuHandler(null);
+      window.removeEventListener('pointerdown', closeSpellingContext);
+      window.removeEventListener('keydown', closeSpellingContext);
       unsubscribePrefs();
       unsubscribePersonalDictionary();
       detachKeymap();
@@ -1142,6 +1160,20 @@
   {/if}
 </div>
 
+{#if spellingContext}
+  <div class="spelling-context-menu" style={`left: ${spellingContext.x}px; top: ${spellingContext.y}px`} role="menu" onpointerdown={(event) => event.stopPropagation()}>
+    <button type="button" role="menuitem" onclick={() => {
+      const word = spellingContext?.word;
+      spellingContext = null;
+      if (word) void personalDictionary.add(word).then((added) => { if (added) editorCommands.refreshSpellcheckNow(); });
+    }}>Add “{spellingContext.word}” to Personal Dictionary</button>
+  </div>
+{/if}
+
+{#if personalDictionaryOpen}
+  <PersonalDictionaryDialog words={personalWords} onremove={(word) => personalDictionary.remove(word)} onclose={() => (personalDictionaryOpen = false)} />
+{/if}
+
 {#if paletteOpen}
   <CommandPalette {registry} bindings={effectiveBindings} />
 {/if}
@@ -1300,6 +1332,11 @@
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
   .settings-section { display: grid; gap: 0.65rem; }
+  .spelling-context-menu { position: fixed; z-index: 100; min-width: 13rem; max-width: 14rem; padding: .25rem; color: var(--text-primary); background: var(--surface-floating); border: 1px solid var(--glass-edge); border-radius: var(--radius-control); box-shadow: var(--shadow-floating); }
+  .spelling-context-menu button { width: 100%; padding: .5rem .6rem; color: inherit; text-align: left; background: transparent; border: 0; border-radius: calc(var(--radius-control) - 2px); cursor: pointer; font-size: .8rem; }
+  .spelling-context-menu button:hover { background: var(--state-hover); }
+  .manage-dictionary { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; width: 100%; padding: .5rem .6rem; color: var(--text-primary); text-align: left; background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
+  .manage-dictionary small { color: var(--text-muted); font-size: .7rem; }
   .personal-dictionary { display: grid; gap: 0.45rem; }
   .personal-dictionary-add { display: flex; width: 100%; min-width: 0; box-sizing: border-box; gap: 0.35rem; }
   .personal-dictionary-add input { display: block; width: 0; min-width: 0; max-width: 100%; flex: 1 1 0; box-sizing: border-box; padding: 0.35rem 0.45rem; color: var(--text-primary); background: var(--surface-workspace); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
