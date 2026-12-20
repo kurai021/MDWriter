@@ -460,7 +460,9 @@
     title: 'Add to Personal Dictionary',
     category: 'Edit',
     contexts: ['editor'],
-    handler: () => editorCommands.addMisspelledWord((word) => personalDictionary.add(word)),
+    handler: async () => {
+      await editorCommands.addMisspelledWord((word) => personalDictionary.add(word));
+    },
   });
   registry.register({
     id: 'search.find',

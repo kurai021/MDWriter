@@ -20,6 +20,8 @@ export type SpellcheckWordChecker = (
 export const spellcheckCompartment = new Compartment();
 const spellcheckRefresh = StateEffect.define<DecorationSet | null>();
 
+const misspelledRanges = new WeakMap<EditorView, readonly SpellcheckWordRange[]>();
+
 const misspelledMark = Decoration.mark({
   class: 'cm-spellcheck-misspelled',
   attributes: { 'aria-label': 'Possible spelling mistake' },
@@ -74,6 +76,7 @@ export function spellcheckExtension(options: SpellcheckOptions) {
         );
         if (!candidates.length) {
           this.decorations = Decoration.none;
+          misspelledRanges.set(this.view, []);
           return;
         }
 
@@ -97,10 +100,10 @@ export function spellcheckExtension(options: SpellcheckOptions) {
             return;
           }
           const builder = new RangeSetBuilder<Decoration>();
-          candidates.forEach((candidate, index) => {
-            if (valid[index] === false) {
-              builder.add(candidate.from, candidate.to, misspelledMark);
-            }
+          const misspelled = candidates.filter((candidate, index) => valid[index] === false);
+          misspelledRanges.set(this.view, misspelled);
+          misspelled.forEach((candidate) => {
+            builder.add(candidate.from, candidate.to, misspelledMark);
           });
           this.view.dispatch({
             effects: spellcheckRefresh.of(builder.finish()),
@@ -111,6 +114,7 @@ export function spellcheckExtension(options: SpellcheckOptions) {
             `[MDWriter spellcheck] Failed to check ${candidates.length} words (${options.language}).`,
             error,
           );
+          misspelledRanges.set(this.view, []);
           this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
         }
       }
@@ -200,21 +204,8 @@ export function getMisspelledWordAt(
   view: EditorView,
   position: number,
 ): SpellcheckWordRange | null {
-  const marks = view.dom.querySelectorAll<HTMLElement>('.cm-spellcheck-misspelled');
-  for (const mark of marks) {
-    const textNode = mark.firstChild;
-    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) continue;
-    try {
-      const from = view.posAtDOM(textNode, 0);
-      const to = view.posAtDOM(textNode, textNode.textContent?.length ?? 0);
-      if (from <= position && position < to) {
-        return { word: view.state.sliceDoc(from, to), from, to };
-      }
-    } catch {
-      // Ignore marks that CodeMirror is replacing during a view update.
-    }
-  }
-  return null;
+  const ranges = misspelledRanges.get(view) ?? [];
+  return ranges.find((range) => range.from <= position && position <= range.to) ?? null;
 }
 
 /** Re-run the async checker after the personal dictionary changes. */
