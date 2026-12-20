@@ -77,10 +77,17 @@ export function spellcheckExtension(options: SpellcheckOptions) {
         }
 
         try {
-          const valid = await options.checkWords(
-            candidates.map((item) => item.word),
-            options.language,
-          );
+          const words = candidates.map((item) => item.word);
+          const valid = await options.checkWords(words, options.language);
+          if (
+            !Array.isArray(valid) ||
+            valid.length !== words.length ||
+            valid.some((result) => typeof result !== 'boolean')
+          ) {
+            throw new Error(
+              `Spellcheck backend returned an invalid response for ${options.language}: expected ${words.length} booleans, received ${Array.isArray(valid) ? valid.length : typeof valid}`,
+            );
+          }
           if (
             this.destroyed ||
             generation !== this.generation ||
@@ -97,8 +104,12 @@ export function spellcheckExtension(options: SpellcheckOptions) {
           this.view.dispatch({
             effects: spellcheckRefresh.of(builder.finish()),
           });
-        } catch {
+        } catch (error) {
           if (this.destroyed || generation !== this.generation) return;
+          console.error(
+            `[MDWriter spellcheck] Failed to check ${candidates.length} words (${options.language}).`,
+            error,
+          );
           this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
         }
       }

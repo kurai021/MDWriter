@@ -46,6 +46,63 @@ describe('collectSpellcheckWords', () => {
 
 
 describe('spellcheckExtension', () => {
+  it('decorates Spanish misspellings returned by the checker', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const checkWords = vi.fn(async (words: readonly string[]) =>
+      words.map((word) => word === 'casa'),
+    );
+    const view = new EditorView({
+      parent,
+      state: EditorState.create({
+        doc: 'casa asdfghjkl',
+        extensions: [
+          spellcheckCompartment.of(
+            spellcheckExtension({ language: 'es', checkWords }),
+          ),
+        ],
+      }),
+    });
+    views.push(view);
+
+    await vi.waitFor(() => {
+      expect(
+        view.dom.querySelector('.cm-spellcheck-misspelled')?.textContent,
+      ).toBe('asdfghjkl');
+    });
+    expect(checkWords).toHaveBeenCalledWith(['casa', 'asdfghjkl'], 'es');
+    expect(view.state.doc.toString()).toBe('casa asdfghjkl');
+  });
+
+  it('reports malformed backend responses instead of failing silently', async () => {
+    const parent = document.createElement('div');
+    document.body.append(parent);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const view = new EditorView({
+      parent,
+      state: EditorState.create({
+        doc: 'palabra incorrecta',
+        extensions: [
+          spellcheckCompartment.of(
+            spellcheckExtension({
+              language: 'es',
+              checkWords: async () => [true],
+            }),
+          ),
+        ],
+      }),
+    });
+    views.push(view);
+
+    await vi.waitFor(() => {
+      expect(error).toHaveBeenCalledWith(
+        expect.stringContaining('[MDWriter spellcheck] Failed to check 2 words (es).'),
+        expect.any(Error),
+      );
+    });
+    error.mockRestore();
+  });
+
   it('decorates misspelled words without changing document content', async () => {
     const parent = document.createElement('div');
     document.body.append(parent);
