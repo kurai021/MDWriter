@@ -22,6 +22,7 @@ tauri-plugin-persisted-scope = "2.5.0"
 tauri-plugin-store = "2.5.1"
 tauri-plugin-single-instance = "2"
 trash = "5.4.2"
+spellbook = "=0.4.2"
 
 [profile.release]
 codegen-units = 1
