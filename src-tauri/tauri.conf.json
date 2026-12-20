@@ -29,6 +29,12 @@
   },
   "bundle": {
     "active": true,
+    "resources": {
+      "resources/spellcheck/en.aff": "spellcheck/en.aff",
+      "resources/spellcheck/en.dic": "spellcheck/en.dic",
+      "resources/spellcheck/es.aff": "spellcheck/es.aff",
+      "resources/spellcheck/es.dic": "spellcheck/es.dic"
+    },
     "targets": ["appimage", "deb"],
     "icon": [
       "icons/32x32.png",
