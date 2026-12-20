@@ -862,7 +862,8 @@
         <input
           type="checkbox"
           checked={prefs.spellcheckEnabled}
-          onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)}
+          onchange={(event) =>
+            setSpellcheckEnabled(event.currentTarget.checked)}
           aria-label="Enable experimental spell checking"
         />
         Spellcheck
@@ -871,7 +872,8 @@
         class="spellcheck-language"
         value={prefs.spellcheckLanguage}
         disabled={!prefs.spellcheckEnabled}
-        onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}
+        onchange={(event) =>
+          setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}
         aria-label="Spellcheck language"
       >
         <option value="es">Español</option>
