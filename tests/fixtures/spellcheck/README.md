@@ -1,81 +1,45 @@
-# Spellcheck dictionary evaluation samples
+# Corpus de evaluación de diccionarios para Spellbook
 
-These are short, attribution-preserving excerpts used only to compare candidate
-Hunspell dictionaries. They are deliberately small: each sample is roughly a
-page or less, not a full-book corpus.
+Este directorio sustituye por completo el corpus anterior de evaluación de spellcheck.
 
-## Sources
+## Diseño de las pruebas
 
-| Fixture | Work and author | Selected passage | Source |
-|---|---|---|---|
-| `es-literary.txt` | *Tres novelas ejemplares y un prólogo* — Miguel de Unamuno (1920) | Prologue, section II, pp. 13–15 | [Project Gutenberg eBook 55916](https://www.gutenberg.org/files/55916/55916-h/55916-h.htm) |
-| `es-scientific.txt` | *Reglas y consejos sobre investigación científica* — Santiago Ramón y Cajal (1923 edition) | Scientific-method discussion, pp. 100–103 | [Project Gutenberg eBook 66373](https://www.gutenberg.org/files/66373/66373-h/66373-h.htm) |
-| `en-literary.txt` | “The Purloined Letter” — Edgar Allan Poe (1844) | Opening scene | [Project Gutenberg eBook 2148](https://www.gutenberg.org/files/2148/2148-h/2148-h.htm) |
-| `en-scientific.txt` | *On the Origin of Species* — Charles Darwin (1859) | Introduction | [Project Gutenberg eBook 1228](https://www.gutenberg.org/files/1228/1228-h/1228-h.htm) |
+Hay **cinco rondas independientes**. Cada ronda contiene las mismas cuatro categorías: literatura en inglés, texto científico/técnico en inglés, literatura en español y texto científico/técnico en español. Cada diccionario candidato se prueba contra las cuatro muestras en todas las rondas.
 
-## Round 2 — independent source passages
+Las 20 muestras son fragmentos continuos de las ediciones en texto plano de Project Gutenberg enlazadas abajo. Se selecciona un límite natural de párrafo y se conserva el fragmento de origen. Este repositorio no añade, elimina, reescribe, normaliza, corrige ni edita palabras dentro de las muestras. Se conservan los saltos de línea, puntuación, mayúsculas, acentos, formas históricas y convenciones de cada fuente.
 
-Round 2 keeps the same four categories and the same dictionary candidates,
-while using different works and passages. The fixture files under
-`round-2/` are contiguous excerpts copied directly from the official UTF-8
-plain-text downloads. No words, spelling, punctuation, or orthography were
-normalized or corrected by this evaluation. Excerpts are cut at a source line
-boundary; source line wrapping is retained.
+No hay listas de palabras escritas a mano, vocabulario añadido, listas de typos, respuestas esperadas, listas de exclusión ni excepciones por diccionario. Nombres propios, términos técnicos, préstamos, abreviaturas y grafías históricas permanecen en las muestras. Una palabra marcada **no es automáticamente un error ortográfico**: significa que el diccionario candidato no la aceptó.
 
-| Fixture | Work and author | Selected passage | Source |
-|---|---|---|---|
-| `round-2/es-literary.txt` | *La gaviota* — Fernán Caballero (1849) | Chapter I, opening scene | [Project Gutenberg eBook 23600](https://www.gutenberg.org/ebooks/23600.txt.utf-8) |
-| `round-2/es-scientific.txt` | *Cosmografía* — Amédée (Amadeo) Guillemin (Spanish edition, 1889) | §1, “Objeto de la Cosmografía” | [Project Gutenberg eBook 20930](https://www.gutenberg.org/ebooks/20930.txt.utf-8) |
-| `round-2/en-literary.txt` | *Sense and Sensibility* — Jane Austen (1811; 1902 illustrated edition transcription) | Chapter I, opening | [Project Gutenberg eBook 21839](https://www.gutenberg.org/ebooks/21839.txt.utf-8) |
-| `round-2/en-scientific.txt` | *The Chemical History of a Candle* — Michael Faraday (lectures delivered 1848; 1908 edition) | Lecture I, opening | [Project Gutenberg eBook 14474](https://www.gutenberg.org/ebooks/14474.txt.utf-8) |
+## Fuentes
 
-The Guillemin text retains historical spellings and accents (for example,
-`á`, `ó`, and `fué`). These are properties of the source edition, not edits
-made to the fixture. The literary passage is from the primary Spanish text of
-Fernán Caballero; no spelling normalization or corrections were applied by
-this project. Project Gutenberg identifies the works as public domain in the
-United States; check local copyright law before reuse elsewhere.
+| Ronda | Muestra | Obra y autor | Pasaje | Fuente original |
+|---:|---|---|---|---|
+| 1 | `en-literary` | *The Scarlet Letter* — Nathaniel Hawthorne | Chapter I, The Prison Door | [eBook 33](https://www.gutenberg.org/cache/epub/33/pg33.txt) |
+| 2 | `en-literary` | *Frankenstein; or, The Modern Prometheus* — Mary Wollstonecraft Shelley | Letter I | [eBook 84](https://www.gutenberg.org/cache/epub/84/pg84.txt) |
+| 3 | `en-literary` | *The Adventures of Sherlock Holmes* — Arthur Conan Doyle | A Scandal in Bohemia | [eBook 1661](https://www.gutenberg.org/cache/epub/1661/pg1661.txt) |
+| 4 | `en-literary` | *The Time Machine* — H. G. Wells | Chapter I, Introduction | [eBook 35](https://www.gutenberg.org/cache/epub/35/pg35.txt) |
+| 5 | `en-literary` | *Wuthering Heights* — Emily Brontë | Chapter I | [eBook 768](https://www.gutenberg.org/cache/epub/768/pg768.txt) |
+| 1 | `en-scientific` | *The Natural History of Selborne* — Gilbert White | Letter I to Thomas Pennant | [eBook 1408](https://www.gutenberg.org/cache/epub/1408/pg1408.txt) |
+| 2 | `en-scientific` | *Astronomy* — Agnes M. Clerke; Section IV by J. E. Gore | Section IV, Chapter I, The Stars and Constellations | [eBook 77516](https://www.gutenberg.org/cache/epub/77516/pg77516.txt) |
+| 3 | `en-scientific` | *The Geological History of Plants* — Sir John William Dawson | Chapter I | [eBook 51021](https://www.gutenberg.org/cache/epub/51021/pg51021.txt) |
+| 4 | `en-scientific` | *The Physical Basis of Mind* — George Henry Lewes | Preface | [eBook 60212](https://www.gutenberg.org/cache/epub/60212/pg60212.txt) |
+| 5 | `en-scientific` | *The Andes and the Amazon; Or, Across the Continent of South America* — James Orton | Chapter VII, Geological History of South America | [eBook 19209](https://www.gutenberg.org/cache/epub/19209/pg19209.txt) |
+| 1 | `es-literary` | *La Regenta* — Leopoldo Alas «Clarín» | Prólogo | [eBook 17073](https://www.gutenberg.org/cache/epub/17073/pg17073.txt) |
+| 2 | `es-literary` | *Pepita Jiménez* — Juan Valera | Narración inicial | [eBook 17223](https://www.gutenberg.org/cache/epub/17223/pg17223.txt) |
+| 3 | `es-literary` | *Fortunata y Jacinta: dos historias de casadas* — Benito Pérez Galdós | Parte primera, inicio | [eBook 17013](https://www.gutenberg.org/cache/epub/17013/pg17013.txt) |
+| 4 | `es-literary` | *Misericordia* — Benito Pérez Galdós | Capítulo I | [eBook 21831](https://www.gutenberg.org/cache/epub/21831/pg21831.txt) |
+| 5 | `es-literary` | *La Tribuna* — Emilia Pardo Bazán | Prólogo | [eBook 17491](https://www.gutenberg.org/cache/epub/17491/pg17491.txt) |
+| 1 | `es-scientific` | *El Mar* — Jules Michelet | Libro primero, I, El mar desde la playa | [eBook 26284](https://www.gutenberg.org/cache/epub/26284/pg26284.txt) |
+| 2 | `es-scientific` | *Catálogo Instructivo de las Colecciones Mineralógicas* — Enrique Martín Hermitte y G. Bodenbender | I, Caracteres morfológicos | [eBook 20159](https://www.gutenberg.org/cache/epub/20159/pg20159.txt) |
+| 3 | `es-scientific` | *Socialismo y ciencia positiva (Darwin-Spencer-Marx)* — Enrico Ferri; traducción de Roberto J. Payró | Primera parte, capítulo I | [eBook 54282](https://www.gutenberg.org/cache/epub/54282/pg54282.txt) |
+| 4 | `es-scientific` | *Historia de América desde sus tiempos más remotos hasta nuestros días, tomo I* — Juan Ortega Rubio | Capítulo I, Unidad y variedad de la especie humana | [eBook 57960](https://www.gutenberg.org/cache/epub/57960/pg57960.txt) |
+| 5 | `es-scientific` | *Historia natural y moral de las Indias, vol. 1* — José de Acosta | Libro primero, capítulo primero | [eBook 70219](https://www.gutenberg.org/cache/epub/70219/pg70219.txt) |
 
-## Five-round comparison
+## Notas de procedencia
 
-The evaluation is planned as five independent rounds. Each round uses new
-source passages but keeps the same literary/scientific categories, candidate
-dictionaries, and typo-control lists. Round 1 is retained as the initial
-baseline; round 2 is the first round with source passages copied without
-orthographic normalization by this project. The script reports each round
-separately so results can be reviewed cumulatively rather than tuned to a
-single passage. No source vocabulary is added to dictionaries and no flagged
-words are removed to improve a candidate's score.
+- La transcripción de *The Andes and the Amazon* declara que conserva la acentuación y la ortografía originales.
+- La transcripción de *El Mar* declara que la ortografía original no fue actualizada.
+- La transcripción de *Historia natural y moral de las Indias* explica que no se corrigieron los errores tipográficos, de puntuación ni de ortografía evidentes de la edición antigua.
+- Los demás fragmentos se extraen directamente de los archivos de texto de Project Gutenberg enlazados. Este proyecto no modifica su ortografía.
 
-## Public-domain and editorial notes
-
-The underlying works are public domain. The authors died in 1936 (Unamuno),
-1934 (Ramón y Cajal), 1849 (Poe), and 1882 (Darwin). Panama's Law 64 of 2012,
-Article 59, establishes a general term of the author's life plus 70 years;
-Article 64 states that works whose economic rights have expired enter the
-public domain. These authors' works are beyond that term, including the
-longer transitional period applicable to older works.
-
-Project Gutenberg identifies these eBooks as public domain in the United
-States. Its own guidance asks users outside the United States to verify local
-law; the Panama term above is the additional local check. We are not copying
-Project Gutenberg's trademark, ebook wrapper, illustrations, or editorial
-front matter into the fixtures.
-
-The Cajal transcription states that spelling was updated to the RAE rules
-published in 2010. The Unamuno excerpt is kept close to the source; one
-historical accentuation (`sólo`) was normalized to modern `solo` so that
-the test does not penalize a dictionary for following current orthography.
-Minor OCR/transcription artifacts and page furniture have been omitted.
-No modern translations or copyrighted secondary editions are used.
-
-## Evaluation cautions
-
-- These are representative samples, not a complete language corpus.
-- Proper names, foreign expressions, initials, and historical spellings must
-  be reviewed separately rather than blindly counted as dictionary failures.
-- The English science sample intentionally retains British forms such as
-  `honoured`; this helps reveal how dialect-specific dictionaries behave.
-- A high recognition rate is not sufficient by itself. Candidate dictionaries
-  must also flag deliberately misspelled control words.
-- Record the exact dictionary release and source revision used for every run.
+El corpus abarca épocas y registros diferentes. Las formas literarias y científicas antiguas pueden aparecer como desconocidas para diccionarios modernos; deben analizarse como vocabulario de la fuente, no contarse automáticamente como falsos positivos o errores reales.

@@ -1,35 +1,165 @@
-=1. Objeto de la Cosmografía=.--Cuando durante el día está el cielo libre
-de nubes y de brumas, parece una bóveda transparente, de color azulado
-brillante (ese azulado especial llamado \_celeste\_), sobre la cual se
-mueve, desde su orto hasta su ocaso, el disco del \_Sol\_. Así que este
-astro desaparece debajo del horizonte, el cielo se oscurece poco á poco,
-toma tono azul más profundo, y empiezan á distinguirse, acá y acullá,
-unos puntos luminosos cuyo número va aumentando á medida que la noche se
-hace más completa.
-Esos puntos luminosos, cuyo brillo no es idéntico, son las \_estrellas\_.
-La \_Luna\_ se deja ver también en el cielo, ya bajo la forma de un sector
-esférico, que vulgarmente se llama \_media luna\_, ya bajo la de un pedazo
-de círculo más ó menos recortado, ya bajo la de un círculo completo.
-El Sol, la Luna y las estrellas son \_astros\_ ó \_cuerpos celestes\_. Pero
-pronto se verá que la Tierra que habitamos es también un astro, y que se
-mueve en los espacios, lo mismo que los restantes cuerpos análogos.
-La =Cosmografía= tiene por objeto el estudio de todos esos cuerpos, de sus
-formas y dimensiones, de su aspecto y movimientos.
-=2. Salida y ocaso de los astros=.--Todo el mundo ha visto salir el Sol
-por las mañanas de debajo del horizonte, elevarse poco á poco en el
-cielo durante la primera mitad del día, y luego descender, acabando por
-ocultarse en un punto del horizonte opuesto al de su orto.
-Examinando con cuidado las estrellas en el curso de la noche, se observa
-que están animadas de un movimiento análogo al del Sol. Véselas salir
-sucesivamente por la misma parte que aquél, subir por la bóveda celeste,
-y luego descender, para ocultarse por el opuesto.
-Cada estrella describe una línea curva, un arco de círculo más ó menos
-grande, y todas juntas parecen moverse como si la bóveda del cielo
-girara toda entera de \_oriente\_ (parte del orto) al \_occidente\_ (parte
-por donde se efectúa el ocaso).
-De ahí resulta que las estrellas ocupan siempre las mismas posiciones
-relativas. Las figuras que estos cuerpos forman en el cielo, y que son
-fáciles de reconocer examinando los más brillantes de ellos, permanecen
-siendo siempre las mismas, no sólo durante cada noche, sino durante
-todas las noches del año.
-Por eso se las denomina \_estrellas fijas\_, porque parece que están
+
+I. CARACTERES MORFOLÓGICOS
+
+
+CRISTALES--(sueltos ó en agregados).
+
+Cubo de Pirita de    No 5a   No 5a*
+hierro
+Deltoedro del        » 92
+Analcima
+Dodecaedro           » 72    » 34* y 34a*
+rómbico, Deltoedro
+ó combinación de
+los dos (Granate)
+Pirámide hexagonal   » 26a
+del Cuarzo
+Pirámide hexagonal   » 26    » 16*
+con prisma del
+Cuarzo
+Romboedro del        » 43    » 23* y 24*
+Espato calizo
+Escalenoedro del     » 44
+Espato calizo
+Cristales rómbicos   » 64
+(prisma con
+pinacoide) de la
+Baritina
+Prisma monoclínico   » 59
+con hemipirámide
+(incompleta) del
+Yeso
+Prisma monoclínico   » 90
+del Feldespato
+
+NOTA.--Los números con estrella se refleren á la colección escolar
+primaria, los otros á la colección escolar secundaria.
+
+TEXTURA DE DE LOS AGREGADOS. (Forma interior)
+
+1)  _Agregados
+granulosos._
+(Grano grueso,
+medio grueso y
+fino, con
+transiciones al
+fibroso y
+laminar).
+Hierro magnético        » 35   » 19*
+Mármol                  » 50   » 43*
+Sal común               » 40   » 20*
+Yeso, etc               » 62   » 30*
+2)  _Agregados
+fibrosos_.--(Gruesos,
+medio
+gruesos,finos,
+paralelos,
+radiados,
+reticulados,
+etcétera).
+Yeso                    » 60   » 29*
+Boronatrocalcita        » 42   » 22*
+Asbesto                 » 84   » 36*
+3) _Agregados
+laminares_--hojosos,
+micáceos.
+Yeso                    » 61
+Mica                    » 74   » 33*
+Hematita, etc.          » 21
+4) _Agregados
+homogéncos_.
+Onix-Mármol             » 19   » 26*
+
+NOTA.--Los agregados compactos están en contraposición á los porosos.
+
+FORMAS EXTERIORES DE LOS AGREGADOS.
+
+1) _Estalactitas_    » 47
+2) _Alambres y
+chapas_:
+Oro, Plata, Cobre    » 2, 3, 4   » 2*, 3*, y 4*
+3) _Concreciones_:
+Tosca                » 51        » 44*
+Boronatrocalcita     » 42        » 22*
+4) _Drusas_.
+(Secreciones):
+Espato de cal        » 43
+Analcima             » 92
+5) _Costras,
+revestimientos,
+pegaduras_:
+Azurita              » 58        » 28*
+Descloizita          » 71
+6)
+_Eflorescencias_:
+Alumbre              » 65
+Sulfato de           » 66
+magnesio
+7) _Embutidas_:
+Granate en           » 73
+feldespato, etc.
+Hierro cromífero     » 36
+en Serpentina
+8) _Vetas ó          »  19
+filones_.
+(Agregados de
+orden superior)
+Galena, blenda,
+etc., con cuarzo ó
+espato de hierro,
+etc.
+FÓSILES.--(Formas
+orgánicas)
+Plantas fósiles      » 100       » 50*
+(carbonizadas)
+Madera fósil         »  34       » 18*
+silicificada
+Animales fósiles     »  99       » 49*
+SEUDOMORFISMO.
+(Epigenias):
+Hierro pardo en      »   6
+cubos, por
+descomposición de
+pirita de hierro
+MACLAS. (Gemelos),
+múltiples,
+caracterizados por
+estriamiento sobre
+los planos de
+clivaje.
+Espato de cal        »  45
+
+
+
+
+
+II. CARACTERES FÍSICOS
+
+
+CLIVAJE, (ó cruceros):
+
+A) Según la
+posición de los
+planos de clivaje:
+1)  _Octaédrico:_
+Hierro magnético     » 35
+2)  _Cúbico:_
+Galena               »  7        » 6*
+3)  _Romboédrico:_
+Espato de cal        » 45 y 46   » 23* y 24*
+4)  _Prismático:_
+Antimonita           » 12
+Enargita             » 17
+B) Según el grado
+de perfección:
+1) _Sumamente
+perfecto_:
+Mica                 » 74        » 33*
+2) _Muy perfecto_:
+Galena               » 7 y 8     » 6*
+Espato de cal        » 45 y 46   » 23* y 24*
+3) _Imperfecto ó
+muy imperfecto._
+Cuarzo               » 26 y 27   » 16*
+Granate              » 72
+
