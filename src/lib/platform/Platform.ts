@@ -72,6 +72,7 @@ export interface Platform {
   exists(path: string): Promise<boolean>;
   moveToTrash(path: string): Promise<void>;
   notify(options: NotificationOptions): Promise<void>;
+  checkSpellWords(words: readonly string[], language: 'en' | 'es'): Promise<boolean[]>;
   openExternal(url: string): Promise<void>;
   readJson<T>(key: string): Promise<T | undefined>;
   writeJson<T>(key: string, value: T): Promise<void>;
