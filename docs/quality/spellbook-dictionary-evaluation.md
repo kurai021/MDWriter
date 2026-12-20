@@ -20,13 +20,15 @@ Comparar la cobertura léxica de los diccionarios Hunspell candidatos para ingl�
 | Inglés | ESDB / SCOWL británico -ise (`en_GB-ise`) | [wordlist rel-2026.02.25](https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25) |
 | Inglés | ESDB / SCOWL británico large (`en_GB-large`) | [wordlist rel-2026.02.25](https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25) |
 
-Los siete candidatos permanecen constantes en las cinco rondas. La evaluación no ejecuta el programa de consola Hunspell: carga cada pareja `.aff` y `.dic` en `spellbook::Dictionary` y llama a `Dictionary::check` para cada token.
+Los siete candidatos permanecen constantes en las cinco rondas. La evaluación carga cada pareja `.aff` y `.dic` en `spellbook::Dictionary` y llama a `Dictionary::check` para cada token. No se ejecuta el programa de consola Hunspell.
 
 ## Matriz de cinco rondas
 
-Cada ronda comprueba cuatro muestras: literatura inglesa, texto científico/técnico inglés, literatura española y texto científico/técnico español. Las fuentes exactas y los pasajes están documentados en [el README del corpus](../../tests/fixtures/spellcheck/README.md).
+Cada ronda contiene cuatro muestras: literatura inglesa, texto científico/técnico inglés, literatura española y texto científico/técnico español.
 
-Cada fixture es un fragmento continuo de la edición `.txt` enlazada de Project Gutenberg. El proyecto no corrige, normaliza ni selecciona palabras individualmente dentro del fragmento.
+Los candidatos se prueban únicamente con las dos muestras de su idioma. Cada uno de los cuatro candidatos españoles comprueba los fragmentos literario y científico en español; cada uno de los tres candidatos ingleses comprueba los fragmentos literario y científico en inglés. Así se comparan diccionarios sobre el mismo contenido lingüístico sin penalizarlos por recibir muestras de otro idioma.
+
+Las fuentes exactas y los pasajes están documentados en [el README del corpus](../../tests/fixtures/spellcheck/README.md). Cada fixture es un fragmento continuo de la edición `.txt` enlazada de Project Gutenberg. El proyecto no corrige, normaliza ni selecciona palabras individualmente dentro del fragmento.
 
 ## Tokenización y mediciones
 
@@ -36,15 +38,15 @@ Cada fixture es un fragmento continuo de la edición `.txt` enlazada de Project 
 - La grafía y las mayúsculas originales de cada token se pasan a Spellbook. Las formas en minúsculas solo se usan para agrupar repeticiones en el informe.
 - No se excluyen palabras. Nombres propios, abreviaturas, préstamos, términos científicos y formas antiguas o regionales permanecen en el análisis.
 
-Para cada candidato y muestra, el runner informa el total de tokens, las apariciones de palabras marcadas, las formas marcadas únicas y sus frecuencias.
+Para cada candidato y muestra se informa el total de tokens, las apariciones de palabras marcadas, las formas marcadas únicas y sus frecuencias.
 
-Una forma marcada no se etiqueta como error. Puede ser un nombre propio, una forma regional o histórica válida, un término técnico o una palabra que falte en el diccionario candidato. No existe una lista de palabras esperadas ni una lista de typos insertados. Por tanto, estos resultados miden aceptación/cobertura del diccionario sobre las fuentes seleccionadas; por sí solos no establecen precisión ni exactitud en la detección de errores.
+Una forma marcada no se etiqueta como error. Puede ser un nombre propio, una forma regional o histórica válida, un término técnico o una palabra que falte en el diccionario candidato. No existe una lista de palabras esperadas ni una lista de typos insertados. Estos resultados miden aceptación/cobertura del diccionario sobre las fuentes seleccionadas; por sí solos no establecen precisión ni exactitud en la detección de errores.
 
 Spellbook sigue siendo un proyecto en evolución y su documentación advierte que algunas directivas complejas de composición de palabras pueden comportarse de forma incompleta. La prueba evalúa el comportamiento de esta versión concreta de Spellbook, no una implementación abstracta de Hunspell.
 
 ## Workflow de CI
 
-`.github/workflows/spellbook-dictionary-tests.yml` ejecuta cinco trabajos en matriz, uno por ronda. Cada trabajo descarga los mismos siete diccionarios fijados, compila el runner con la versión fijada de Spellbook y comprueba las cuatro muestras de esa ronda. Se publica un artefacto de texto por ronda:
+`.github/workflows/spellbook-dictionary-tests.yml` ejecuta cinco trabajos en matriz, uno por ronda. Cada trabajo descarga los mismos siete diccionarios fijados, compila el runner y comprueba los candidatos contra las muestras correspondientes a su idioma. Se publica un artefacto de texto por ronda:
 
 - `spellbook-dictionary-round-1`
 - `spellbook-dictionary-round-2`

@@ -59,34 +59,39 @@ install_dictionary "en-GB-large" "$ESDB_BASE/hunspell-en_GB-large-2026.02.25.zip
 echo
 echo "Spellbook dictionary evaluation — round $ROUND of 5"
 echo "Spellbook version: 0.4.2 (exact dependency pin)"
-echo "Same four original excerpts are checked by all candidates."
+echo "Spanish candidates are checked only against Spanish samples."
+echo "English candidates are checked only against English samples."
 echo "Flagged words are not classified as spelling errors."
 echo
 
 cargo build --release --manifest-path "$ROOT/tools/spellcheck-evaluation/Cargo.toml"
 RUNNER="$ROOT/tools/spellcheck-evaluation/target/release/spellbook-dictionary-evaluation"
 ROUND_DIR="$FIXTURES/round-$ROUND"
-SAMPLES=(
+
+EN_SAMPLES=(
   "$ROUND_DIR/en-literary.txt"
   "$ROUND_DIR/en-scientific.txt"
+)
+ES_SAMPLES=(
   "$ROUND_DIR/es-literary.txt"
   "$ROUND_DIR/es-scientific.txt"
 )
 
-for sample in "${SAMPLES[@]}"; do
+for sample in "${EN_SAMPLES[@]}" "${ES_SAMPLES[@]}"; do
   [[ -s "$sample" ]] || { echo "Missing or empty fixture: $sample" >&2; exit 1; }
 done
 
 echo "Dictionary archive SHA-256 checksums:"
 find "$DICT_DIR" -maxdepth 1 -type f -print0 | sort -z | xargs -0 sha256sum
 
-CANDIDATES=(
-  rla-es rla-es_ES rla-es_MX rla-es_PA
-  en-US en-GB-ise en-GB-large
-)
-
-for candidate in "${CANDIDATES[@]}"; do
+for candidate in rla-es rla-es_ES rla-es_MX rla-es_PA; do
   echo
-  echo "===== CANDIDATE: $candidate ====="
-  "$RUNNER" "$DICT_DIR/$candidate.aff" "$DICT_DIR/$candidate.dic" "${SAMPLES[@]}"
+  echo "===== SPANISH CANDIDATE: $candidate ====="
+  "$RUNNER" "$DICT_DIR/$candidate.aff" "$DICT_DIR/$candidate.dic" "${ES_SAMPLES[@]}"
+done
+
+for candidate in en-US en-GB-ise en-GB-large; do
+  echo
+  echo "===== ENGLISH CANDIDATE: $candidate ====="
+  "$RUNNER" "$DICT_DIR/$candidate.aff" "$DICT_DIR/$candidate.dic" "${EN_SAMPLES[@]}"
 done
