@@ -66,7 +66,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   theme: 'system',
   syntaxColors: true,
   spellcheckEnabled: false,
-  spellcheckLanguage: 'en',
+  spellcheckLanguage: 'es',
   keymapOverrides: [],
   showWordCount: true,
   showCharacterCount: false,
