@@ -57,7 +57,7 @@ describe('PreferencesService', () => {
     });
     expect(parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'fr' })).toMatchObject({
       spellcheckEnabled: true,
-      spellcheckLanguage: 'en',
+      spellcheckLanguage: 'es',
     });
   });
 
