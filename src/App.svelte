@@ -1306,7 +1306,8 @@
   .topbar-settings summary::-webkit-details-marker { display: none; }
   .topbar-settings-menu {
     position: absolute; z-index: 40; top: calc(100% + 0.55rem); right: 0;
-    display: grid; gap: 1rem; width: 16rem; padding: 1rem;
+    display: grid; gap: 1rem; width: min(16rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 1rem;
     color: var(--text-primary); background: var(--surface-chrome);
     border: 1px solid var(--border-subtle); border-radius: var(--radius-control);
     box-shadow: var(--shadow-chrome); -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
@@ -1314,10 +1315,10 @@
   }
   .settings-section { display: grid; gap: 0.65rem; }
   .personal-dictionary { display: grid; gap: 0.45rem; }
-  .personal-dictionary-add { display: flex; gap: 0.35rem; }
-  .personal-dictionary-add input { min-width: 0; flex: 1; padding: 0.35rem 0.45rem; color: var(--text-primary); background: var(--surface-workspace); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+  .personal-dictionary-add { display: flex; width: 100%; min-width: 0; box-sizing: border-box; gap: 0.35rem; }
+  .personal-dictionary-add input { display: block; width: 0; min-width: 0; max-width: 100%; flex: 1 1 0; box-sizing: border-box; padding: 0.35rem 0.45rem; color: var(--text-primary); background: var(--surface-workspace); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
   .personal-dictionary-add button, .personal-dictionary-list button { color: var(--text-secondary); background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
-  .personal-dictionary-add button { padding: 0.3rem 0.55rem; }
+  .personal-dictionary-add button { flex: 0 0 auto; padding: 0.3rem 0.55rem; }
   .personal-dictionary-add button:disabled, .personal-dictionary-add input:disabled { opacity: 0.45; cursor: default; }
   .personal-dictionary-list { display: grid; gap: 0.2rem; max-height: 8rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
   .personal-dictionary-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.78rem; }
