@@ -103,6 +103,13 @@
     transition: opacity 120ms ease;
   }
 
+  .editor-host :global(.cm-spellcheck-misspelled) {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--spellcheck-error, #d65b5b);
+    text-underline-offset: 3px;
+  }
+
   .editor-host :global(.cm-cursor) {
     border-left-color: var(--text-primary);
   }
