@@ -32,6 +32,8 @@
     "resources": {
       "resources/spellcheck/es.aff": "spellcheck/es.aff",
       "resources/spellcheck/es.dic": "spellcheck/es.dic",
+      "resources/spellcheck/en_GB-large.aff": "spellcheck/en_GB-large.aff",
+      "resources/spellcheck/en_GB-large.dic": "spellcheck/en_GB-large.dic",
       "resources/spellcheck/README.md": "spellcheck/README.md",
       "resources/spellcheck/RLA-ES-MPL-1.1.txt": "spellcheck/RLA-ES-MPL-1.1.txt"
     },

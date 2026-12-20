@@ -866,7 +866,7 @@
             setSpellcheckEnabled(event.currentTarget.checked)}
           aria-label="Enable experimental spell checking"
         />
-        Spellcheck
+        Spellcheck · experimental
       </label>
       <select
         class="spellcheck-language"
@@ -877,6 +877,7 @@
         aria-label="Spellcheck language"
       >
         <option value="es">Español</option>
+        <option value="en">English (UK)</option>
       </select>
       <button
         type="button"

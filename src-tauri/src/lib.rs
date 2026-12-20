@@ -24,13 +24,24 @@ async fn spellcheck_words(
         return Err(format!("Unsupported spellcheck language: {language}"));
     }
 
+    let dictionary_name = match language.as_str() {
+        "en" => "en_GB-large",
+        "es" => "es",
+        _ => unreachable!("language was validated above"),
+    };
     let aff_path = app
         .path()
-        .resolve(format!("spellcheck/{language}.aff"), BaseDirectory::Resource)
+        .resolve(
+            format!("spellcheck/{dictionary_name}.aff"),
+            BaseDirectory::Resource,
+        )
         .map_err(|error| error.to_string())?;
     let dic_path = app
         .path()
-        .resolve(format!("spellcheck/{language}.dic"), BaseDirectory::Resource)
+        .resolve(
+            format!("spellcheck/{dictionary_name}.dic"),
+            BaseDirectory::Resource,
+        )
         .map_err(|error| error.to_string())?;
     let dictionaries = state.0.clone();
 
