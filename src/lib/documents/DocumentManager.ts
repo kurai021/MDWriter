@@ -303,6 +303,7 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
         ),
       }).state;
     }
+    this.syncStore();
   }
 
   setWritingModes(modes: { focus?: boolean; typewriter?: boolean }): void {
