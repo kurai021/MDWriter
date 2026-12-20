@@ -932,7 +932,7 @@
                   Manage Personal Dictionary…
                   <small>{personalWords.length} words · shared</small>
                 </button>
-              </div>>
+              </div>
             </section>
           </div>
         </details>
@@ -1327,6 +1327,7 @@
   .topbar-settings-menu {
     position: absolute; z-index: 40; top: calc(100% + 0.55rem); right: 0;
     display: grid; gap: 1rem; width: min(16rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem); overflow-y: auto; overscroll-behavior: contain;
     max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 1rem;
     color: var(--text-primary); background: var(--surface-chrome);
     border: 1px solid var(--border-subtle); border-radius: var(--radius-control);
