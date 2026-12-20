@@ -81,7 +81,7 @@ export function parsePreferences(value: unknown): Preferences {
         : 'system',
     syntaxColors: candidate.syntaxColors !== false,
     spellcheckEnabled: candidate.spellcheckEnabled === true,
-    spellcheckLanguage: candidate.spellcheckLanguage === 'es' ? 'es' : 'en',
+    spellcheckLanguage: candidate.spellcheckLanguage === 'en' ? 'en' : 'es',
     keymapOverrides: Array.isArray(candidate.keymapOverrides)
       ? candidate.keymapOverrides.filter(isKeymapOverride)
       : [],
