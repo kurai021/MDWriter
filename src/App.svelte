@@ -230,6 +230,14 @@
       : 'light';
   }
 
+  function setSpellcheckEnabled(enabled: boolean): void {
+    void preferencesService.update({ spellcheckEnabled: enabled });
+  }
+
+  function setSpellcheckLanguage(language: 'en' | 'es'): void {
+    void preferencesService.update({ spellcheckLanguage: language });
+  }
+
   function setTheme(theme: ThemePreference): void {
     void preferencesService.update({ theme });
   }
@@ -715,6 +723,14 @@
   });
 
   $effect(() => {
+    manager.setSpellcheck(
+      prefs.spellcheckEnabled,
+      prefs.spellcheckLanguage,
+      (words, language) => platform.checkSpellWords(words, language),
+    );
+  });
+
+  $effect(() => {
     manager.setWritingModes({
       focus: prefs.focusMode,
       typewriter: prefs.typewriterMode,
@@ -842,6 +858,25 @@
           : ''}
       </span>
       <ThemeSelector value={prefs.theme} onchange={setTheme} />
+      <label class="spellcheck-control">
+        <input
+          type="checkbox"
+          checked={prefs.spellcheckEnabled}
+          onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)}
+          aria-label="Enable experimental spell checking"
+        />
+        Spellcheck
+      </label>
+      <select
+        class="spellcheck-language"
+        value={prefs.spellcheckLanguage}
+        disabled={!prefs.spellcheckEnabled}
+        onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}
+        aria-label="Spellcheck language"
+      >
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
       <button
         type="button"
         class="command-button"
