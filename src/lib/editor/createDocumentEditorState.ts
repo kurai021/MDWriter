@@ -7,7 +7,7 @@ import { EditorView, highlightActiveLine, keymap } from '@codemirror/view';
 import type { LineEnding } from '../platform';
 import { markdownKeymap } from './markdownCommands';
 import { editorTheme } from './editorTheme';
-import { spellcheckCompartment, type SpellcheckLanguage, type SpellcheckWordChecker } from './spellcheck';
+import { spellcheckCompartment } from './spellcheck';
 import {
   focusModeCompartment,
   focusModeExtension,
