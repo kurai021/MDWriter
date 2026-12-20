@@ -1961,6 +1961,7 @@ dependencies = [
  "tauri-plugin-persisted-scope",
  "tauri-plugin-store",
  "trash",
+ "spellbook",
 ]
 
 [[package]]
