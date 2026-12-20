@@ -2,6 +2,7 @@ import { writable, type Readable } from 'svelte/store';
 import type { EditorState } from '@codemirror/state';
 import type { LineEnding, TextFileContent } from '../platform';
 import { createDocumentEditorState } from '../editor/createDocumentEditorState';
+import { spellcheckCompartment, spellcheckExtension, type SpellcheckLanguage, type SpellcheckWordChecker } from '../editor/spellcheck';
 import { editorContent } from '../editor/editorContent';
 import {
   focusModeCompartment,
@@ -75,6 +76,7 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   private activeId: DocumentId | null = null;
   private untitledCounter = 0;
   private writingModes = { focus: false, typewriter: false };
+  private spellcheck = { enabled: false, language: 'en' as SpellcheckLanguage, checkWords: (words: readonly string[]) => Promise.resolve(words.map(() => true)) as SpellcheckWordChecker };
 
   constructor(options: DocumentManagerOptions = {}) {
     this.idFactory =
@@ -277,6 +279,18 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
     this.syncStore();
   }
 
+  setSpellcheck(enabled: boolean, language: SpellcheckLanguage, checkWords: SpellcheckWordChecker): void {
+    if (this.spellcheck.enabled === enabled && this.spellcheck.language === language && this.spellcheck.checkWords === checkWords) return;
+    this.spellcheck = { enabled, language, checkWords };
+    for (const record of this.records.values()) {
+      record.state = record.state.update({
+        effects: spellcheckCompartment.reconfigure(
+          enabled ? spellcheckExtension({ language, checkWords }) : [],
+        ),
+      }).state;
+    }
+  }
+
   setWritingModes(modes: { focus?: boolean; typewriter?: boolean }): void {
     const next = {
       focus: modes.focus ?? this.writingModes.focus,
@@ -346,6 +360,7 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
       lineEnding,
       focusMode: this.writingModes.focus,
       typewriterMode: this.writingModes.typewriter,
+      spellcheck: this.spellcheck.enabled ? spellcheckExtension({ language: this.spellcheck.language, checkWords: this.spellcheck.checkWords }) : [],
       onUpdate: (state) => {
         const record = this.records.get(id);
         if (!record) return;
