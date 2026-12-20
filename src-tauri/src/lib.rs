@@ -187,6 +187,18 @@ mod tests {
     }
 
     #[test]
+    fn bundled_spanish_dictionary_loads_and_checks_words() {
+        let aff = include_str!("../resources/spellcheck/es.aff");
+        let dic = include_str!("../resources/spellcheck/es.dic");
+        let dictionary = spellbook::Dictionary::new(aff, dic)
+            .expect("bundled RLA-ES dictionary should parse");
+
+        assert!(dictionary.check("casa"));
+        assert!(dictionary.check("Panamá"));
+        assert!(!dictionary.check("casaaa"));
+    }
+
+    #[test]
     fn cli_paths_accept_markdown_extensions_and_resolve_relative_paths() {
         let directory = temporary_directory("cli");
         let markdown = directory.join("notes with spaces.md");
