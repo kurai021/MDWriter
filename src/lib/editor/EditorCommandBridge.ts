@@ -2,6 +2,7 @@ import { redo, undo } from '@codemirror/commands';
 import { openSearchPanel } from '@codemirror/search';
 import { EditorView } from '@codemirror/view';
 import { runMarkdownCommand } from './markdownCommands';
+import { getMisspelledWordAt, refreshSpellcheck } from './spellcheck';
 
 export class EditorCommandBridge {
   private view: EditorView | null = null;
@@ -24,6 +25,21 @@ export class EditorCommandBridge {
 
   setContextMenuHandler(handler: ((word: string, x: number, y: number) => void) | null): void {
     this.contextMenuHandler = handler;
+  }
+
+  addMisspelledWord(add: (word: string) => Promise<boolean>): Promise<boolean> {
+    if (!this.view) return Promise.resolve(false);
+    const position = this.view.state.selection.main.head;
+    const range = getMisspelledWordAt(this.view, position);
+    if (!range) return Promise.resolve(false);
+    return add(range.word).then((added) => {
+      if (added && this.view) refreshSpellcheck(this.view);
+      return added;
+    });
+  }
+
+  refreshSpellcheckNow(): void {
+    if (this.view) refreshSpellcheck(this.view);
   }
 
   run(id: string): boolean {
