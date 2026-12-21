@@ -1,5 +1,37 @@
 :root,
 html[data-theme='light'] {
+  /* HANJI brand primitives. Keep these six values stable across themes. */
+  --hanji-brand-graphite: #202326;
+  --hanji-brand-paper: #f3f0e9;
+  --hanji-brand-terracotta: #b65c3c;
+  --hanji-brand-stone: #9a9b96;
+  --hanji-brand-teal: #087e8b;
+  --hanji-brand-sage: #6ba368;
+
+  /* Semantic foundations. Existing UI styles remain unchanged in this phase. */
+  --hanji-color-canvas: var(--canvas);
+  --hanji-color-surface: var(--surface-workspace);
+  --hanji-color-surface-raised: var(--surface-floating);
+  --hanji-color-text: var(--text-primary);
+  --hanji-color-text-secondary: var(--text-secondary);
+  --hanji-color-text-muted: var(--text-muted);
+  --hanji-color-border: var(--border-subtle);
+  --hanji-color-border-strong: var(--border-strong);
+  --hanji-color-action: var(--hanji-brand-terracotta);
+  --hanji-color-information: var(--hanji-brand-teal);
+  --hanji-color-success: var(--hanji-brand-sage);
+  --hanji-color-neutral: var(--hanji-brand-stone);
+
+  /* Existing foundations exposed through the HANJI token namespace. */
+  --hanji-font-ui: var(--font-ui);
+  --hanji-font-editor: var(--font-editor);
+  --hanji-font-reading: var(--font-reading);
+  --hanji-radius-control: var(--radius-control);
+  --hanji-radius-code: var(--radius-code);
+  --hanji-radius-floating: var(--radius-floating);
+  --hanji-shadow-chrome: var(--shadow-chrome);
+  --hanji-shadow-floating: var(--shadow-floating);
+  --hanji-shadow-palette: var(--shadow-palette);
   font-family:
     Inter,
     ui-sans-serif,
