@@ -8,7 +8,7 @@ html[data-theme='light'] {
   --hanji-brand-teal: #087e8b;
   --hanji-brand-sage: #6ba368;
 
-  /* Semantic foundations. Existing UI styles remain unchanged in this phase. */
+  /* Semantic foundations. These tokens guide future styling without prescribing it. */
   --hanji-color-canvas: var(--canvas);
   --hanji-color-surface: var(--surface-workspace);
   --hanji-color-surface-raised: var(--surface-floating);
@@ -17,10 +17,29 @@ html[data-theme='light'] {
   --hanji-color-text-muted: var(--text-muted);
   --hanji-color-border: var(--border-subtle);
   --hanji-color-border-strong: var(--border-strong);
-  --hanji-color-action: var(--hanji-brand-terracotta);
-  --hanji-color-information: var(--hanji-brand-teal);
-  --hanji-color-success: var(--hanji-brand-sage);
-  --hanji-color-neutral: var(--hanji-brand-stone);
+
+  /*
+   * Accent roles:
+   * - brand is the unchanged identity color above;
+   * - foreground is tuned for readable text and icons on the theme foundation;
+   * - subtle is a low-emphasis tint for fills and state backgrounds.
+   * Choose by context; these are useful defaults, not mandatory assignments.
+   */
+  --hanji-terracotta-foreground: #a8573a;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 10%);
+  --hanji-teal-foreground: #097986;
+  --hanji-teal-subtle: rgb(8 126 139 / 10%);
+  --hanji-sage-foreground: #517651;
+  --hanji-sage-subtle: rgb(107 163 104 / 10%);
+
+  /* Stone is intentionally quiet: reserve it for decorative structure. */
+  --hanji-stone-line: rgb(154 155 150 / 28%);
+  --hanji-stone-detail: rgb(154 155 150 / 42%);
+
+  --hanji-color-action: var(--hanji-terracotta-foreground);
+  --hanji-color-information: var(--hanji-teal-foreground);
+  --hanji-color-success: var(--hanji-sage-foreground);
+  --hanji-color-neutral: var(--hanji-stone-detail);
 
   /* Existing foundations exposed through the HANJI token namespace. */
   --hanji-font-ui: var(--font-ui);
@@ -275,6 +294,16 @@ select {
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Keep system-selected dark mode aligned with the explicit dark theme. */
+    --hanji-terracotta-foreground: #c1765a;
+    --hanji-terracotta-subtle: rgb(182 92 60 / 18%);
+    --hanji-teal-foreground: #38969e;
+    --hanji-teal-subtle: rgb(8 126 139 / 18%);
+    --hanji-sage-foreground: #6ba368;
+    --hanji-sage-subtle: rgb(107 163 104 / 18%);
+    --hanji-stone-line: rgb(154 155 150 / 24%);
+    --hanji-stone-detail: rgb(154 155 150 / 38%);
+
     color: var(--text-primary);
     background: var(--canvas);
     color-scheme: dark;
@@ -339,6 +368,16 @@ select {
 }
 
 html[data-theme='dark'] {
+  /* Dark-theme accent foregrounds are tuned independently from the light theme. */
+  --hanji-terracotta-foreground: #c1765a;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 18%);
+  --hanji-teal-foreground: #38969e;
+  --hanji-teal-subtle: rgb(8 126 139 / 18%);
+  --hanji-sage-foreground: #6ba368;
+  --hanji-sage-subtle: rgb(107 163 104 / 18%);
+  --hanji-stone-line: rgb(154 155 150 / 24%);
+  --hanji-stone-detail: rgb(154 155 150 / 38%);
+
   color: var(--text-primary);
   background: var(--canvas);
   color-scheme: dark;
