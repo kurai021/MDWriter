@@ -92,7 +92,7 @@ describe('MDWriter application shell', () => {
     platform.openFileQueue.push('/notes/outline.md');
     render(App, { props: { platform } });
 
-    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
     await screen.findByRole('tab', { name: /outline\.md/ });
 
     const editor = screen.getByRole('textbox', { name: 'Markdown editor' });
@@ -114,7 +114,7 @@ describe('MDWriter application shell', () => {
     platform.openFileQueue.push('/notes/a.md');
     render(App, { props: { platform } });
 
-    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
     expect(await screen.findByRole('tab', { name: /a.md/ })).toBeTruthy();
   });
 
@@ -123,7 +123,7 @@ describe('MDWriter application shell', () => {
     platform.openFileQueue.push('/missing/a.md');
     render(App, { props: { platform } });
 
-    await fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Open file' }));
 
     await waitFor(() =>
       expect(screen.getByRole('alert').textContent).toContain(
