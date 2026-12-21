@@ -100,7 +100,7 @@ export function spellcheckExtension(options: SpellcheckOptions) {
             return;
           }
           const builder = new RangeSetBuilder<Decoration>();
-          const misspelled = candidates.filter((candidate, index) => valid[index] === false);
+          const misspelled = candidates.filter((_, index) => valid[index] === false);
           misspelledRanges.set(this.view, misspelled);
           misspelled.forEach((candidate) => {
             builder.add(candidate.from, candidate.to, misspelledMark);
