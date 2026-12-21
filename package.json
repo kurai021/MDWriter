@@ -18,7 +18,9 @@
     "format": "prettier --write \"src/**/*.{ts,svelte,css}\" \"*.{ts,js,json}\"",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml"
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "predev": "node scripts/prepare-fonts.mjs",
+    "prebuild": "node scripts/prepare-fonts.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",

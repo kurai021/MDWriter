@@ -15,6 +15,7 @@ scope and release caveats.
   highlighting.
 - Tabs, local file tree, CRUD, recents, and Quick Open.
 - Zen, Focus, and Typewriter writing modes.
+- Curated, offline editor and reading typefaces with persistent independent selectors.
 - Command palette, conventional keymaps, and configurable keymap overrides.
 - In-document search and replace, including regular expressions and replace all.
 - Dirty-state protection, external change detection, and session recovery.

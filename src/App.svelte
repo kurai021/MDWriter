@@ -6,6 +6,7 @@
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
   import ThemeSelector from './lib/components/ThemeSelector.svelte';
+  import FontSelector from './lib/components/FontSelector.svelte';
   import {
     applyKeymapOverrides,
     attachKeymap,
@@ -50,6 +51,10 @@
     PreferencesService,
     writingModePatch,
     type Preferences,
+    type EditorFontPreference,
+    type ReadingFontPreference,
+    EDITOR_FONT_OPTIONS,
+    READING_FONT_OPTIONS,
     type ThemePreference,
     type WritingMode,
   } from './lib/preferences';
@@ -245,6 +250,29 @@
 
   function setSpellcheckLanguage(language: 'en' | 'es'): void {
     void preferencesService.update({ spellcheckLanguage: language });
+  }
+
+  function setEditorFont(editorFont: EditorFontPreference): void {
+    void preferencesService.update({ editorFont });
+  }
+
+  function setReadingFont(readingFont: ReadingFontPreference): void {
+    void preferencesService.update({ readingFont });
+  }
+
+  function applyTypography(): void {
+    const editor =
+      EDITOR_FONT_OPTIONS.find((option) => option.value === prefs.editorFont) ??
+      EDITOR_FONT_OPTIONS[0];
+    const reading =
+      READING_FONT_OPTIONS.find((option) => option.value === prefs.readingFont) ??
+      READING_FONT_OPTIONS[0];
+    document.documentElement.style.setProperty('--font-editor', editor.family);
+    document.documentElement.style.setProperty(
+      '--font-editor-variation-settings',
+      'variationSettings' in editor ? editor.variationSettings : 'normal',
+    );
+    document.documentElement.style.setProperty('--font-reading', reading.family);
   }
 
   function setTheme(theme: ThemePreference): void {
@@ -780,6 +808,7 @@
 
   $effect(() => {
     applyTheme();
+    applyTypography();
     document.documentElement.style.setProperty(
       '--editor-font-size',
       `${prefs.fontSize}px`,
@@ -930,6 +959,25 @@
             <section class="settings-section">
               <h2>Appearance</h2>
               <label class="settings-field"><span>Theme</span><ThemeSelector value={prefs.theme} onchange={setTheme} /></label>
+            </section>
+            <section class="settings-section">
+              <h2>Typography</h2>
+              <FontSelector
+                label="Editor font"
+                value={prefs.editorFont}
+                options={EDITOR_FONT_OPTIONS}
+                sample="const thought = 'Hello, world';"
+                onchange={(value) =>
+                  setEditorFont(value as EditorFontPreference)}
+              />
+              <FontSelector
+                label="Preview font"
+                value={prefs.readingFont}
+                options={READING_FONT_OPTIONS}
+                sample="A quiet page for ideas."
+                onchange={(value) =>
+                  setReadingFont(value as ReadingFontPreference)}
+              />
             </section>
             <section class="settings-section">
               <h2>Editor</h2>

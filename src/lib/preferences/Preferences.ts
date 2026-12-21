@@ -2,6 +2,12 @@ import type { CommandContext } from '../commands/CommandRegistry';
 
 export type LayoutMode = 'split' | 'editor';
 export type ThemePreference = 'system' | 'light' | 'dark';
+export type EditorFontPreference =
+  | 'commit-mono'
+  | 'recursive-mono'
+  | 'ibm-plex-mono'
+  | 'dm-mono';
+export type ReadingFontPreference = 'literata' | 'source-serif-4';
 
 export interface KeymapOverride {
   command: string;
@@ -17,6 +23,8 @@ export interface Preferences {
   focusMode: boolean;
   typewriterMode: boolean;
   fontSize: number;
+  editorFont: EditorFontPreference;
+  readingFont: ReadingFontPreference;
   theme: ThemePreference;
   syntaxColors: boolean;
   spellcheckEnabled: boolean;
@@ -63,6 +71,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   focusMode: false,
   typewriterMode: false,
   fontSize: 16,
+  editorFont: 'commit-mono',
+  readingFont: 'literata',
   theme: 'system',
   syntaxColors: true,
   spellcheckEnabled: false,

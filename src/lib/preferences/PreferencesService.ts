@@ -75,6 +75,12 @@ export function parsePreferences(value: unknown): Preferences {
     focusMode: candidate.focusMode === true,
     typewriterMode: candidate.typewriterMode === true,
     fontSize: clamp(candidate.fontSize, 10, 32, 16),
+    editorFont: isEditorFont(candidate.editorFont)
+      ? candidate.editorFont
+      : 'commit-mono',
+    readingFont: isReadingFont(candidate.readingFont)
+      ? candidate.readingFont
+      : 'literata',
     theme:
       candidate.theme === 'light' || candidate.theme === 'dark'
         ? candidate.theme
@@ -128,4 +134,21 @@ function isKeymapOverride(
   return (
     typeof candidate.command === 'string' && typeof candidate.key === 'string'
   );
+}
+
+function isEditorFont(
+  value: unknown,
+): value is Preferences['editorFont'] {
+  return (
+    value === 'commit-mono' ||
+    value === 'recursive-mono' ||
+    value === 'ibm-plex-mono' ||
+    value === 'dm-mono'
+  );
+}
+
+function isReadingFont(
+  value: unknown,
+): value is Preferences['readingFont'] {
+  return value === 'literata' || value === 'source-serif-4';
 }

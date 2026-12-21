@@ -189,6 +189,8 @@
     padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 35vh;
     color: var(--text-primary);
     line-height: 1.72;
+    font-family: var(--font-reading);
+    font-optical-sizing: auto;
     overflow-wrap: break-word;
   }
 

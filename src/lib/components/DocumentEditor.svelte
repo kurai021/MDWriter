@@ -102,6 +102,7 @@
     overflow: auto;
     font-family: var(--font-editor);
     font-size: var(--editor-font-size, 16px);
+    font-variation-settings: var(--font-editor-variation-settings, normal);
     line-height: 1.7;
   }
 

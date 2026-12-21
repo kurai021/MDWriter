@@ -51,11 +51,15 @@ describe('PreferencesService', () => {
   it('keeps experimental spellchecking disabled unless explicitly enabled', () => {
     expect(DEFAULT_PREFERENCES.spellcheckEnabled).toBe(false);
     expect(parsePreferences({}).spellcheckEnabled).toBe(false);
-    expect(parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'es' })).toMatchObject({
+    expect(
+      parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'es' }),
+    ).toMatchObject({
       spellcheckEnabled: true,
       spellcheckLanguage: 'es',
     });
-    expect(parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'fr' })).toMatchObject({
+    expect(
+      parsePreferences({ spellcheckEnabled: true, spellcheckLanguage: 'fr' }),
+    ).toMatchObject({
       spellcheckEnabled: true,
       spellcheckLanguage: 'es',
     });
@@ -117,6 +121,43 @@ describe('PreferencesService', () => {
       zenMode: true,
       focusMode: false,
       typewriterMode: false,
+    });
+  });
+});
+
+
+describe('typography preferences', () => {
+  it('defaults to Commit Mono and Literata', () => {
+    expect(DEFAULT_PREFERENCES).toMatchObject({
+      editorFont: 'commit-mono',
+      readingFont: 'literata',
+    });
+  });
+
+  it('validates stored font identifiers and falls back safely', () => {
+    expect(
+      parsePreferences({ editorFont: 'unknown', readingFont: 'unknown' }),
+    ).toMatchObject({ editorFont: 'commit-mono', readingFont: 'literata' });
+    expect(
+      parsePreferences({ editorFont: 'dm-mono', readingFont: 'source-serif-4' }),
+    ).toMatchObject({ editorFont: 'dm-mono', readingFont: 'source-serif-4' });
+  });
+
+  it('persists independent editor and reading font choices', async () => {
+    const platform = new MemoryPlatform();
+    const service = new PreferencesService(platform);
+    await service.ready;
+    await service.update({
+      editorFont: 'ibm-plex-mono',
+      readingFont: 'source-serif-4',
+    });
+    await service.flush();
+
+    const reloaded = new PreferencesService(platform);
+    await reloaded.ready;
+    expect(reloaded.getSnapshot()).toMatchObject({
+      editorFont: 'ibm-plex-mono',
+      readingFont: 'source-serif-4',
     });
   });
 });

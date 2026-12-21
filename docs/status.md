@@ -23,6 +23,7 @@
 - Active-document search and replacement through CodeMirror's search panel:
   case-sensitive, whole-word, regular-expression, next/previous, replace one,
   and replace all; replacements remain part of the normal undo history.
+- Independent, persistent typography selectors for Commit Mono, Recursive Mono, IBM Plex Mono, DM Mono, Literata, and Source Serif 4; font files and licenses are bundled locally for offline use.
 - Light/dark/system theme with a visible selector, `Ctrl+Shift+L` toggle,
   themed CodeMirror/dialog/preview surfaces, and configurable editor font size.
 - Graphite / Milk Glass material system: subtle ambient background, translucent
