@@ -58,19 +58,16 @@ async fn spellcheck_words(
                     .map_err(|error| format!("Could not read {}: {error}", aff_path.display()))?;
                 let dic = std::fs::read_to_string(&dic_path)
                     .map_err(|error| format!("Could not read {}: {error}", dic_path.display()))?;
-                let dictionary = Arc::new(
-                    spellbook::Dictionary::new(&aff, &dic)
-                        .map_err(|error| format!("Could not parse {language} dictionary: {error:?}"))?,
-                );
+                let dictionary =
+                    Arc::new(spellbook::Dictionary::new(&aff, &dic).map_err(|error| {
+                        format!("Could not parse {language} dictionary: {error:?}")
+                    })?);
                 cache.insert(language.clone(), Arc::clone(&dictionary));
                 dictionary
             }
         };
 
-        Ok(words
-            .iter()
-            .map(|word| dictionary.check(word))
-            .collect())
+        Ok(words.iter().map(|word| dictionary.check(word)).collect())
     })
     .await
     .map_err(|error| error.to_string())?
@@ -201,8 +198,8 @@ mod tests {
     fn bundled_spanish_dictionary_loads_and_checks_words() {
         let aff = include_str!("../resources/spellcheck/es.aff");
         let dic = include_str!("../resources/spellcheck/es.dic");
-        let dictionary = spellbook::Dictionary::new(aff, dic)
-            .expect("bundled RLA-ES dictionary should parse");
+        let dictionary =
+            spellbook::Dictionary::new(aff, dic).expect("bundled RLA-ES dictionary should parse");
 
         assert!(dictionary.check("casa"));
         assert!(dictionary.check("Panamá"));
