@@ -136,9 +136,7 @@ function isKeymapOverride(
   );
 }
 
-function isEditorFont(
-  value: unknown,
-): value is Preferences['editorFont'] {
+function isEditorFont(value: unknown): value is Preferences['editorFont'] {
   return (
     value === 'commit-mono' ||
     value === 'recursive-mono' ||
@@ -147,8 +145,6 @@ function isEditorFont(
   );
 }
 
-function isReadingFont(
-  value: unknown,
-): value is Preferences['readingFont'] {
+function isReadingFont(value: unknown): value is Preferences['readingFont'] {
   return value === 'literata' || value === 'source-serif-4';
 }

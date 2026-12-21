@@ -83,7 +83,9 @@
   let personalWords = $state<readonly string[]>([]);
   let personalDictionaryOpen = $state(false);
   let preferencesMenu: HTMLDetailsElement;
-  let spellingContext = $state<{ word: string; x: number; y: number } | null>(null);
+  let spellingContext = $state<{ word: string; x: number; y: number } | null>(
+    null,
+  );
   let paletteOpen = $state(false);
   let quickOpenOpen = $state(false);
   let helpOpen = $state(false);
@@ -153,7 +155,11 @@
     { command: 'quickOpen.show', key: 'Mod+P', context: 'window' },
     { command: 'quickOpen.close', key: 'Escape', context: 'quickOpen' },
     { command: 'search.find', key: 'Mod+F', context: 'editor' },
-    { command: 'spellcheck.addToDictionary', key: 'Mod+Shift+A', context: 'editor' },
+    {
+      command: 'spellcheck.addToDictionary',
+      key: 'Mod+Shift+A',
+      context: 'editor',
+    },
     { command: 'search.replace', key: 'Mod+H', context: 'editor' },
     { command: 'document.undo', key: 'Mod+Z', context: 'search' },
     { command: 'document.redo', key: 'Mod+Shift+Z', context: 'search' },
@@ -265,14 +271,18 @@
       EDITOR_FONT_OPTIONS.find((option) => option.value === prefs.editorFont) ??
       EDITOR_FONT_OPTIONS[0];
     const reading =
-      READING_FONT_OPTIONS.find((option) => option.value === prefs.readingFont) ??
-      READING_FONT_OPTIONS[0];
+      READING_FONT_OPTIONS.find(
+        (option) => option.value === prefs.readingFont,
+      ) ?? READING_FONT_OPTIONS[0];
     document.documentElement.style.setProperty('--font-editor', editor.family);
     document.documentElement.style.setProperty(
       '--font-editor-variation-settings',
       'variationSettings' in editor ? editor.variationSettings : 'normal',
     );
-    document.documentElement.style.setProperty('--font-reading', reading.family);
+    document.documentElement.style.setProperty(
+      '--font-reading',
+      reading.family,
+    );
   }
 
   function setTheme(theme: ThemePreference): void {
@@ -499,7 +509,9 @@
     category: 'Edit',
     contexts: ['editor'],
     handler: async () => {
-      await editorCommands.addMisspelledWord((word) => personalDictionary.add(word));
+      await editorCommands.addMisspelledWord((word) =>
+        personalDictionary.add(word),
+      );
     },
   });
   registry.register({
@@ -828,7 +840,11 @@
 
   onMount(() => {
     editorCommands.setContextMenuHandler((word, x, y) => {
-      spellingContext = { word, x: Math.min(x, window.innerWidth - 230), y: Math.min(y, window.innerHeight - 70) };
+      spellingContext = {
+        word,
+        x: Math.min(x, window.innerWidth - 230),
+        y: Math.min(y, window.innerHeight - 70),
+      };
     });
     const closeSpellingContext = () => (spellingContext = null);
     const handlePreferencesEscape = (event: KeyboardEvent) => {
@@ -861,9 +877,11 @@
     const unsubscribePrefs = preferencesService.subscribe((value) => {
       prefs = value;
     });
-    const unsubscribePersonalDictionary = personalDictionary.subscribe((value) => {
-      personalWords = value;
-    });
+    const unsubscribePersonalDictionary = personalDictionary.subscribe(
+      (value) => {
+        personalWords = value;
+      },
+    );
     void personalDictionary.ready;
     const detachKeymap = attachKeymap(window, {
       registry,
@@ -930,35 +948,73 @@
     <header class="topbar">
       <span class="brand">MDWriter</span>
       <div class="file-actions" aria-label="File actions">
-        <button type="button" class="icon-button" aria-label="Open file"
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Open file"
           title={`Open file (${formatKeybinding('Mod+O', 'linux')})`}
-          onclick={() => registry.execute('file.open')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5h-17z" /><path d="M3.5 7.5V5.5h7l2 2" /></svg>
+          onclick={() => registry.execute('file.open')}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 7.5h6l2 2h9v9.5h-17z" /><path
+              d="M3.5 7.5V5.5h7l2 2"
+            />
+          </svg>
         </button>
-        <button type="button" class="icon-button" aria-label="Save file"
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Save file"
           title={`Save file (${formatKeybinding('Mod+S', 'linux')})`}
-          disabled={!activeDocument} onclick={() => registry.execute('file.save')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h12l3.5 3.5v13.5h-17v-17z" /><path d="M8 3.5v6h8v-6M8 20.5v-7h8v7" /></svg>
+          disabled={!activeDocument}
+          onclick={() => registry.execute('file.save')}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3.5h12l3.5 3.5v13.5h-17v-17z" /><path
+              d="M8 3.5v6h8v-6M8 20.5v-7h8v7"
+            />
+          </svg>
         </button>
       </div>
       <span class="document-title">
-        {activeDocument?.name ?? 'No document'}{activeDocument?.dirty ? ' •' : ''}
+        {activeDocument?.name ?? 'No document'}{activeDocument?.dirty
+          ? ' •'
+          : ''}
       </span>
       <div class="topbar-tools">
-        <button type="button" class="command-button" aria-label="Open command palette"
+        <button
+          type="button"
+          class="command-button"
+          aria-label="Open command palette"
           title={`Command palette (${formatKeybinding('Mod+Shift+P', 'linux')})`}
-          onclick={() => registry.execute('palette.show')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
+          onclick={() => registry.execute('palette.show')}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+          </svg>
           <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
         </button>
         <details bind:this={preferencesMenu} class="topbar-settings">
           <summary aria-label="Preferences" title="Preferences">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path
+                d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"
+              />
+            </svg>
           </summary>
-          <div class="topbar-settings-menu" role="group" aria-label="Preferences">
+          <div
+            class="topbar-settings-menu"
+            role="group"
+            aria-label="Preferences"
+          >
             <section class="settings-section">
               <h2>Appearance</h2>
-              <label class="settings-field"><span>Theme</span><ThemeSelector value={prefs.theme} onchange={setTheme} /></label>
+              <label class="settings-field">
+                <span>Theme</span><ThemeSelector
+                  value={prefs.theme}
+                  onchange={setTheme}
+                />
+              </label>
             </section>
             <section class="settings-section">
               <h2>Typography</h2>
@@ -982,19 +1038,35 @@
             <section class="settings-section">
               <h2>Editor</h2>
               <label class="settings-check">
-                <input type="checkbox" checked={prefs.spellcheckEnabled}
-                  onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
+                <input
+                  type="checkbox"
+                  checked={prefs.spellcheckEnabled}
+                  onchange={(event) =>
+                    setSpellcheckEnabled(event.currentTarget.checked)}
+                />
                 <span>Spellcheck<small>Experimental</small></span>
               </label>
               <label class="settings-field">
                 <span>Language</span>
-                <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled}
-                  onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
-                  <option value="es">Español</option><option value="en">English (UK)</option>
+                <select
+                  value={prefs.spellcheckLanguage}
+                  disabled={!prefs.spellcheckEnabled}
+                  onchange={(event) =>
+                    setSpellcheckLanguage(
+                      event.currentTarget.value as 'en' | 'es',
+                    )}
+                >
+                  <option value="es">Español</option><option value="en">
+                    English (UK)
+                  </option>
                 </select>
               </label>
               <div class="personal-dictionary" aria-label="Personal dictionary">
-                <button type="button" class="manage-dictionary" onclick={() => (personalDictionaryOpen = true)}>
+                <button
+                  type="button"
+                  class="manage-dictionary"
+                  onclick={() => (personalDictionaryOpen = true)}
+                >
                   Manage Personal Dictionary…
                   <small>{personalWords.length} words · shared</small>
                 </button>
@@ -1229,17 +1301,35 @@
 </div>
 
 {#if spellingContext}
-  <div class="spelling-context-menu" style={`left: ${spellingContext.x}px; top: ${spellingContext.y}px`} role="menu" onpointerdown={(event) => event.stopPropagation()}>
-    <button type="button" role="menuitem" onclick={() => {
-      const word = spellingContext?.word;
-      spellingContext = null;
-      if (word) void personalDictionary.add(word).then((added) => { if (added) editorCommands.refreshSpellcheckNow(); });
-    }}>Add “{spellingContext.word}” to Personal Dictionary</button>
+  <div
+    class="spelling-context-menu"
+    style={`left: ${spellingContext.x}px; top: ${spellingContext.y}px`}
+    role="menu"
+    onpointerdown={(event) => event.stopPropagation()}
+  >
+    <button
+      type="button"
+      role="menuitem"
+      onclick={() => {
+        const word = spellingContext?.word;
+        spellingContext = null;
+        if (word)
+          void personalDictionary.add(word).then((added) => {
+            if (added) editorCommands.refreshSpellcheckNow();
+          });
+      }}
+    >
+      Add “{spellingContext.word}” to Personal Dictionary
+    </button>
   </div>
 {/if}
 
 {#if personalDictionaryOpen}
-  <PersonalDictionaryDialog words={personalWords} onremove={(word) => personalDictionary.remove(word)} onclose={() => (personalDictionaryOpen = false)} />
+  <PersonalDictionaryDialog
+    words={personalWords}
+    onremove={(word) => personalDictionary.remove(word)}
+    onclose={() => (personalDictionaryOpen = false)}
+  />
 {/if}
 
 {#if paletteOpen}
@@ -1370,66 +1460,250 @@
     letter-spacing: -0.02em;
   }
 
-  .file-actions, .topbar-tools { display: flex; align-items: center; gap: 0.25rem; flex: none; }
-  .icon-button, .command-button, .topbar-settings summary {
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--text-secondary); background: transparent; border: 1px solid transparent;
-    border-radius: var(--radius-control); cursor: pointer;
-    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+  .file-actions,
+  .topbar-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: none;
   }
-  .icon-button { width: 2rem; height: 2rem; padding: 0.4rem; }
-  .icon-button svg, .command-button svg, .topbar-settings summary svg {
-    width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor;
-    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  .icon-button,
+  .command-button,
+  .topbar-settings summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      background 120ms ease,
+      border-color 120ms ease;
   }
-  .icon-button:hover:not(:disabled), .command-button:hover,
-  .topbar-settings summary:hover, .topbar-settings[open] summary {
-    color: var(--text-primary); background: var(--state-hover); border-color: var(--border-subtle);
+  .icon-button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.4rem;
   }
-  .icon-button:disabled { cursor: default; opacity: 0.4; }
-  .topbar-settings { position: relative; }
-  .topbar-settings summary { width: 2rem; height: 2rem; list-style: none; }
-  .topbar-settings summary::-webkit-details-marker { display: none; }
+  .icon-button svg,
+  .command-button svg,
+  .topbar-settings summary svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .icon-button:hover:not(:disabled),
+  .command-button:hover,
+  .topbar-settings summary:hover,
+  .topbar-settings[open] summary {
+    color: var(--text-primary);
+    background: var(--state-hover);
+    border-color: var(--border-subtle);
+  }
+  .icon-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  .topbar-settings {
+    position: relative;
+  }
+  .topbar-settings summary {
+    width: 2rem;
+    height: 2rem;
+    list-style: none;
+  }
+  .topbar-settings summary::-webkit-details-marker {
+    display: none;
+  }
   .topbar-settings-menu {
-    position: absolute; z-index: 40; top: calc(100% + 0.55rem); right: 0;
-    display: grid; gap: 1rem; width: min(16rem, calc(100vw - 2rem));
-    max-height: calc(100vh - 4rem); overflow-y: auto; overscroll-behavior: contain;
-    max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 1rem;
-    color: var(--text-primary); background: var(--surface-chrome);
-    border: 1px solid var(--border-subtle); border-radius: var(--radius-control);
-    box-shadow: var(--shadow-chrome); -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    display: grid;
+    gap: 1rem;
+    width: min(16rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    padding: 1rem;
+    color: var(--text-primary);
+    background: var(--surface-chrome);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-chrome);
+    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
-  .settings-section { display: grid; gap: 0.65rem; }
-  .spelling-context-menu { position: fixed; z-index: 100; min-width: 13rem; max-width: 14rem; padding: .25rem; color: var(--text-primary); background: var(--surface-floating); border: 1px solid var(--glass-edge); border-radius: var(--radius-control); box-shadow: var(--shadow-floating); }
-  .spelling-context-menu button { width: 100%; padding: .5rem .6rem; color: inherit; text-align: left; background: transparent; border: 0; border-radius: calc(var(--radius-control) - 2px); cursor: pointer; font-size: .8rem; }
-  .spelling-context-menu button:hover { background: var(--state-hover); }
-  .manage-dictionary { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; width: 100%; padding: .5rem .6rem; color: var(--text-primary); text-align: left; background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
-  .manage-dictionary small { color: var(--text-muted); font-size: .7rem; }
-  .personal-dictionary { display: grid; gap: 0.45rem; }
-  .personal-dictionary-add { display: flex; width: 100%; min-width: 0; box-sizing: border-box; gap: 0.35rem; }
-  .personal-dictionary-add input { display: block; width: 0; min-width: 0; max-width: 100%; flex: 1 1 0; box-sizing: border-box; padding: 0.35rem 0.45rem; color: var(--text-primary); background: var(--surface-workspace); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
-  .personal-dictionary-add button, .personal-dictionary-list button { color: var(--text-secondary); background: transparent; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
-  .personal-dictionary-add button { flex: 0 0 auto; padding: 0.3rem 0.55rem; }
-  .personal-dictionary-add button:disabled, .personal-dictionary-add input:disabled { opacity: 0.45; cursor: default; }
-  .personal-dictionary-list { display: grid; gap: 0.2rem; max-height: 8rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
-  .personal-dictionary-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.78rem; }
-  .personal-dictionary-list button { width: 1.4rem; height: 1.4rem; }
-  .personal-dictionary-empty { margin: 0; color: var(--text-muted); font-size: 0.72rem; }
-  .settings-section + .settings-section { padding-top: 0.85rem; border-top: 1px solid var(--border-subtle); }
-  .settings-section h2 {
-    margin: 0; color: var(--text-muted); font-size: 0.68rem; font-weight: 650;
-    letter-spacing: 0.08em; text-transform: uppercase;
+  .settings-section {
+    display: grid;
+    gap: 0.65rem;
   }
-  .settings-field { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; color: var(--text-secondary); font-size: 0.82rem; }
-  .settings-field select {
-    max-width: 9rem; padding: 0.3rem 0.4rem; color: var(--text-primary);
-    background: var(--surface-workspace); border: 1px solid var(--border-subtle);
+  .spelling-context-menu {
+    position: fixed;
+    z-index: 100;
+    min-width: 13rem;
+    max-width: 14rem;
+    padding: 0.25rem;
+    color: var(--text-primary);
+    background: var(--surface-floating);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-floating);
+  }
+  .spelling-context-menu button {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    color: inherit;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: calc(var(--radius-control) - 2px);
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .spelling-context-menu button:hover {
+    background: var(--state-hover);
+  }
+  .manage-dictionary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    color: var(--text-primary);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  .manage-dictionary small {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+  .personal-dictionary {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .personal-dictionary-add {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 0.35rem;
+  }
+  .personal-dictionary-add input {
+    display: block;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    padding: 0.35rem 0.45rem;
+    color: var(--text-primary);
+    background: var(--surface-workspace);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-control);
   }
-  .settings-check { display: flex; align-items: center; gap: 0.6rem; color: var(--text-primary); font-size: 0.84rem; cursor: pointer; }
-  .settings-check input { accent-color: var(--text-primary); }
-  .settings-check small { display: block; margin-top: 0.1rem; color: var(--text-muted); font-size: 0.68rem; }
+  .personal-dictionary-add button,
+  .personal-dictionary-list button {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  .personal-dictionary-add button {
+    flex: 0 0 auto;
+    padding: 0.3rem 0.55rem;
+  }
+  .personal-dictionary-add button:disabled,
+  .personal-dictionary-add input:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .personal-dictionary-list {
+    display: grid;
+    gap: 0.2rem;
+    max-height: 8rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .personal-dictionary-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+  }
+  .personal-dictionary-list button {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .personal-dictionary-empty {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+  .settings-section + .settings-section {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .settings-section h2 {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .settings-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+  .settings-field select {
+    max-width: 9rem;
+    padding: 0.3rem 0.4rem;
+    color: var(--text-primary);
+    background: var(--surface-workspace);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+  }
+  .settings-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .settings-check input {
+    accent-color: var(--text-primary);
+  }
+  .settings-check small {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+  }
 
   .document-title {
     min-width: 0;
@@ -1441,8 +1715,15 @@
     white-space: nowrap;
   }
 
-  .command-button { gap: 0.45rem; padding: 0.35rem 0.5rem; font-size: 0.78rem; }
-  .command-button kbd { color: var(--text-muted); font-size: 0.68rem; }
+  .command-button {
+    gap: 0.45rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.78rem;
+  }
+  .command-button kbd {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+  }
 
   kbd {
     font-family: inherit;

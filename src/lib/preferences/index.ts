@@ -13,7 +13,11 @@ export {
 } from './Preferences';
 export { PreferencesService, parsePreferences } from './PreferencesService';
 
-export { PersonalDictionaryService, normalizePersonalWord, parsePersonalDictionary } from './PersonalDictionaryService';
+export {
+  PersonalDictionaryService,
+  normalizePersonalWord,
+  parsePersonalDictionary,
+} from './PersonalDictionaryService';
 
 export {
   EDITOR_FONT_OPTIONS,

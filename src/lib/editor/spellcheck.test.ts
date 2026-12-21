@@ -32,7 +32,11 @@ describe('collectSpellcheckWords', () => {
       '<span>palabra</span>',
     ].join('\n');
     expect(collectSpellcheckWords(text).map(({ word }) => word)).toEqual([
-      'Texto', 'normal', 'y', 'enlace', 'palabra',
+      'Texto',
+      'normal',
+      'y',
+      'enlace',
+      'palabra',
     ]);
   });
 
@@ -43,7 +47,6 @@ describe('collectSpellcheckWords', () => {
     ]);
   });
 });
-
 
 describe('spellcheckExtension', () => {
   it('decorates Spanish misspellings returned by the checker', async () => {
@@ -96,7 +99,9 @@ describe('spellcheckExtension', () => {
 
     await vi.waitFor(() => {
       expect(error).toHaveBeenCalledWith(
-        expect.stringContaining('[MDWriter spellcheck] Failed to check 2 words (es).'),
+        expect.stringContaining(
+          '[MDWriter spellcheck] Failed to check 2 words (es).',
+        ),
         expect.any(Error),
       );
     });

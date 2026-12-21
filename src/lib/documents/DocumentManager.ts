@@ -2,7 +2,12 @@ import { writable, type Readable } from 'svelte/store';
 import type { EditorState } from '@codemirror/state';
 import type { LineEnding, TextFileContent } from '../platform';
 import { createDocumentEditorState } from '../editor/createDocumentEditorState';
-import { spellcheckCompartment, spellcheckExtension, type SpellcheckLanguage, type SpellcheckWordChecker } from '../editor/spellcheck';
+import {
+  spellcheckCompartment,
+  spellcheckExtension,
+  type SpellcheckLanguage,
+  type SpellcheckWordChecker,
+} from '../editor/spellcheck';
 import { editorContent } from '../editor/editorContent';
 import {
   focusModeCompartment,
@@ -79,7 +84,8 @@ export class DocumentManager implements Readable<DocumentManagerSnapshot> {
   private spellcheck = {
     enabled: false,
     language: 'es' as SpellcheckLanguage,
-    checkWords: ((words: readonly string[]) => Promise.resolve(words.map(() => true))) as SpellcheckWordChecker,
+    checkWords: ((words: readonly string[]) =>
+      Promise.resolve(words.map(() => true))) as SpellcheckWordChecker,
   };
 
   constructor(options: DocumentManagerOptions = {}) {

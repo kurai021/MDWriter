@@ -6,10 +6,14 @@ import { getMisspelledWordAt, refreshSpellcheck } from './spellcheck';
 
 export class EditorCommandBridge {
   private view: EditorView | null = null;
-  private contextMenuHandler: ((word: string, x: number, y: number) => void) | null = null;
+  private contextMenuHandler:
+    ((word: string, x: number, y: number) => void) | null = null;
   private readonly handleContextMenu = (event: MouseEvent): void => {
     if (!this.view || !this.contextMenuHandler) return;
-    const position = this.view.posAtCoords({ x: event.clientX, y: event.clientY });
+    const position = this.view.posAtCoords({
+      x: event.clientX,
+      y: event.clientY,
+    });
     if (position === null) return;
     const range = getMisspelledWordAt(this.view, position);
     if (!range) return;
@@ -23,7 +27,9 @@ export class EditorCommandBridge {
     this.view?.dom.addEventListener('contextmenu', this.handleContextMenu);
   }
 
-  setContextMenuHandler(handler: ((word: string, x: number, y: number) => void) | null): void {
+  setContextMenuHandler(
+    handler: ((word: string, x: number, y: number) => void) | null,
+  ): void {
     this.contextMenuHandler = handler;
   }
 

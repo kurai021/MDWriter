@@ -125,7 +125,6 @@ describe('PreferencesService', () => {
   });
 });
 
-
 describe('typography preferences', () => {
   it('defaults to Commit Mono and Literata', () => {
     expect(DEFAULT_PREFERENCES).toMatchObject({
@@ -139,7 +138,10 @@ describe('typography preferences', () => {
       parsePreferences({ editorFont: 'unknown', readingFont: 'unknown' }),
     ).toMatchObject({ editorFont: 'commit-mono', readingFont: 'literata' });
     expect(
-      parsePreferences({ editorFont: 'dm-mono', readingFont: 'source-serif-4' }),
+      parsePreferences({
+        editorFont: 'dm-mono',
+        readingFont: 'source-serif-4',
+      }),
     ).toMatchObject({ editorFont: 'dm-mono', readingFont: 'source-serif-4' });
   });
 

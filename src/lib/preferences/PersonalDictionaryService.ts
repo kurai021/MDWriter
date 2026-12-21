@@ -2,7 +2,8 @@ import { writable, type Readable } from 'svelte/store';
 import type { Platform } from '../platform';
 
 const STORAGE_KEY = 'spellcheck-personal-dictionary';
-const WORD_PATTERN = /^[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*$/u;
+const WORD_PATTERN =
+  /^[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*$/u;
 
 export function normalizePersonalWord(value: string): string {
   return value.normalize('NFC').trim();
@@ -42,7 +43,9 @@ export class PersonalDictionaryService implements Readable<readonly string[]> {
   }
 
   has(word: string): boolean {
-    return this.words.some((entry) => comparisonKey(entry) === comparisonKey(word));
+    return this.words.some(
+      (entry) => comparisonKey(entry) === comparisonKey(word),
+    );
   }
 
   async add(word: string): Promise<boolean> {
@@ -68,7 +71,10 @@ export class PersonalDictionaryService implements Readable<readonly string[]> {
       this.words = parsePersonalDictionary(stored);
       this.store.set(this.words);
     } catch (error) {
-      console.error('[MDWriter spellcheck] Could not load personal dictionary.', error);
+      console.error(
+        '[MDWriter spellcheck] Could not load personal dictionary.',
+        error,
+      );
     }
   }
 

@@ -1,15 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryPlatform } from '../platform';
-import { normalizePersonalWord, parsePersonalDictionary, PersonalDictionaryService } from './PersonalDictionaryService';
+import {
+  normalizePersonalWord,
+  parsePersonalDictionary,
+  PersonalDictionaryService,
+} from './PersonalDictionaryService';
 
 describe('personal dictionary', () => {
   it('normalizes Unicode and deduplicates without losing display casing', () => {
     expect(normalizePersonalWord(' cafe\u0301 ')).toBe('café');
-    expect(parsePersonalDictionary(['Richard', 'richard', 'acción', 'acción'])).toEqual(['acción', 'Richard']);
+    expect(
+      parsePersonalDictionary(['Richard', 'richard', 'acción', 'acción']),
+    ).toEqual(['acción', 'Richard']);
   });
 
   it('rejects empty values and text that is not a single word', () => {
-    expect(parsePersonalDictionary(['', 'two words', 'valid-word', 'bad!'])).toEqual(['valid-word']);
+    expect(
+      parsePersonalDictionary(['', 'two words', 'valid-word', 'bad!']),
+    ).toEqual(['valid-word']);
   });
 
   it('persists one shared list across service instances', async () => {

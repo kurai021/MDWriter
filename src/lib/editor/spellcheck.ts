@@ -1,8 +1,4 @@
-import {
-  Compartment,
-  RangeSetBuilder,
-  StateEffect,
-} from '@codemirror/state';
+import { Compartment, RangeSetBuilder, StateEffect } from '@codemirror/state';
 import {
   Decoration,
   EditorView,
@@ -20,7 +16,10 @@ export type SpellcheckWordChecker = (
 export const spellcheckCompartment = new Compartment();
 const spellcheckRefresh = StateEffect.define<DecorationSet | null>();
 
-const misspelledRanges = new WeakMap<EditorView, readonly SpellcheckWordRange[]>();
+const misspelledRanges = new WeakMap<
+  EditorView,
+  readonly SpellcheckWordRange[]
+>();
 
 const misspelledMark = Decoration.mark({
   class: 'cm-spellcheck-misspelled',
@@ -100,7 +99,9 @@ export function spellcheckExtension(options: SpellcheckOptions) {
             return;
           }
           const builder = new RangeSetBuilder<Decoration>();
-          const misspelled = candidates.filter((_, index) => valid[index] === false);
+          const misspelled = candidates.filter(
+            (_, index) => valid[index] === false,
+          );
           misspelledRanges.set(this.view, misspelled);
           misspelled.forEach((candidate) => {
             builder.add(candidate.from, candidate.to, misspelledMark);
@@ -115,7 +116,9 @@ export function spellcheckExtension(options: SpellcheckOptions) {
             error,
           );
           misspelledRanges.set(this.view, []);
-          this.view.dispatch({ effects: spellcheckRefresh.of(Decoration.none) });
+          this.view.dispatch({
+            effects: spellcheckRefresh.of(Decoration.none),
+          });
         }
       }
     },
@@ -198,14 +201,16 @@ export function collectSpellcheckWords(
   return ranges;
 }
 
-
 /** Return the misspelled token containing a document position, if any. */
 export function getMisspelledWordAt(
   view: EditorView,
   position: number,
 ): SpellcheckWordRange | null {
   const ranges = misspelledRanges.get(view) ?? [];
-  return ranges.find((range) => range.from <= position && position <= range.to) ?? null;
+  return (
+    ranges.find((range) => range.from <= position && position <= range.to) ??
+    null
+  );
 }
 
 /** Re-run the async checker after the personal dictionary changes. */

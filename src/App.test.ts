@@ -60,7 +60,9 @@ describe('MDWriter application shell', () => {
   it('opens and closes the command palette from the UI', async () => {
     render(App);
 
-    await fireEvent.click(screen.getByRole('button', { name: 'Open command palette' }));
+    await fireEvent.click(
+      screen.getByRole('button', { name: 'Open command palette' }),
+    );
     expect(await screen.findByRole('dialog')).toBeTruthy();
 
     await fireEvent.keyDown(
@@ -75,7 +77,9 @@ describe('MDWriter application shell', () => {
   it('opens the document outline from the command palette', async () => {
     render(App);
 
-    await fireEvent.click(screen.getByRole('button', { name: 'Open command palette' }));
+    await fireEvent.click(
+      screen.getByRole('button', { name: 'Open command palette' }),
+    );
     const input = screen.getByRole('combobox', { name: 'Search commands' });
     await fireEvent.input(input, { target: { value: 'document outline' } });
     await fireEvent.keyDown(input, { key: 'Enter' });
