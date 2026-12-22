@@ -73,5 +73,5 @@
   .preview-sample .sample-title { font-size: 1.15em; line-height: 1.15; }
   .preview-sample .sample-list { font-size: 0.82em; }
   .preview-sample code { width: fit-content; padding: 0.08rem 0.2rem; background: var(--surface-inset); border-radius: 3px; font-family: var(--font-editor); font-size: 0.82em; }
-  @media (max-width: 420px) { .font-options { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .font-options { grid-template-columns: 1fr; } }
 </style>

@@ -1103,7 +1103,7 @@
             </section>
           </div>
           <footer class="preferences-dialog-footer">
-            <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Cancel</button>
+            <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Close</button>
             <button type="button" class="typography-accept" onclick={acceptTypographyEdit}>Apply typography</button>
           </footer>
         </section>
