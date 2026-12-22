@@ -299,6 +299,15 @@
     }
   }
 
+  async function removePersonalWord(word: string): Promise<void> {
+    try {
+      const removed = await personalDictionary.remove(word);
+      if (removed) editorCommands.refreshSpellcheckNow();
+    } catch (error) {
+      dictionaryError = errorMessage(error);
+    }
+  }
+
   function applyTypography(): void {
     const editor =
       EDITOR_FONT_OPTIONS.find((option) => option.value === prefs.editorFont) ??
@@ -1145,7 +1154,7 @@
                   <input class="dictionary-search" type="search" aria-label="Search personal dictionary" placeholder="Filter saved words…" bind:value={dictionarySearch} />
                   <ul class="dictionary-word-list">
                     {#each filteredPersonalWords as word (word)}
-                      <li><span>{word}</span><button type="button" aria-label={'Remove ' + word} onclick={() => { void personalDictionary.remove(word).then(() => editorCommands.refreshSpellcheckNow()); }}>Remove</button></li>
+                      <li><span>{word}</span><button type="button" aria-label={'Remove ' + word} onclick={() => void removePersonalWord(word)}>Remove</button></li>
                     {:else}
                       <li class="dictionary-empty">{dictionarySearch ? 'No matching words.' : 'No words saved yet. Add one above or from the editor.'}</li>
                     {/each}

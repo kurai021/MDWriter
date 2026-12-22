@@ -61,5 +61,4 @@
   .editor-glyphs { color: var(--text-primary); font-size: 0.85rem; }
   .preview-glyphs { color: var(--text-primary); font-size: 0.92rem; font-weight: 650; }
   .font-selected-mark { grid-column: 2; grid-row: 1 / span 2; color: var(--hanji-terracotta-foreground); font-size: 0.75rem; }
-  @media (max-width: 560px) { .font-options { grid-template-columns: 1fr; } }
 </style>
