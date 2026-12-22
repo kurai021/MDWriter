@@ -4,7 +4,7 @@ import FontSelector from './FontSelector.svelte';
 import { EDITOR_FONT_OPTIONS } from '../preferences';
 
 describe('FontSelector', () => {
-  it('compares available families and reports a provisional choice', async () => {
+  it('compares available families and applies a selected choice', async () => {
     const onchange = vi.fn();
     render(FontSelector, {
       props: {

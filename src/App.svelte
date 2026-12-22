@@ -264,6 +264,26 @@
     preferencesOpen = false;
   }
 
+  function handlePreferencesTabKeydown(event: KeyboardEvent): void {
+    const tabs: Array<'appearance' | 'typography' | 'editor'> = [
+      'appearance',
+      'typography',
+      'editor',
+    ];
+    const current = tabs.indexOf(preferencesTab);
+    let next: number | null = null;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    preferencesTab = tabs[next];
+    void tick().then(() =>
+      document.getElementById('preferences-tab-' + preferencesTab)?.focus(),
+    );
+  }
+
   function setEditorFont(font: EditorFontPreference): void {
     void preferencesService.update({ editorFont: font });
   }
@@ -1073,7 +1093,7 @@
             </div>
             <button type="button" class="preferences-close" aria-label="Close preferences" onclick={closePreferences}>×</button>
           </header>
-          <nav class="preferences-tabs" role="tablist" aria-label="Preference categories">
+          <nav class="preferences-tabs" role="tablist" aria-label="Preference categories" onkeydown={handlePreferencesTabKeydown}>
             <button type="button" role="tab" id="preferences-tab-appearance" aria-selected={preferencesTab === 'appearance'} aria-controls="preferences-panel" class:active={preferencesTab === 'appearance'} onclick={() => (preferencesTab = 'appearance')}>Appearance</button>
             <button type="button" role="tab" id="preferences-tab-typography" aria-selected={preferencesTab === 'typography'} aria-controls="preferences-panel" class:active={preferencesTab === 'typography'} onclick={() => (preferencesTab = 'typography')}>Typography</button>
             <button type="button" role="tab" id="preferences-tab-editor" aria-selected={preferencesTab === 'editor'} aria-controls="preferences-panel" class:active={preferencesTab === 'editor'} onclick={() => (preferencesTab = 'editor')}>Editor</button>
