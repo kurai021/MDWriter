@@ -1,3 +1,5 @@
+@import url('./commit-mono.css');
+
 @font-face {
   font-family: 'Inter';
   src: url('./InterVariable.woff2') format('woff2');
@@ -5,8 +7,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@import url('./commit-mono.css');
-
 @font-face {
   font-family: 'Recursive Mono';
   src: url('./Recursive-Variable.ttf') format('truetype');
