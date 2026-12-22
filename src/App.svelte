@@ -1044,8 +1044,10 @@
           </svg>
         </button>
       </div>
+    </header>
+  {/if}
 
-    {#if preferencesOpen}
+  {#if preferencesOpen}
       <div class="preferences-overlay" role="presentation" onclick={(event) => {
         if (event.target === event.currentTarget) closePreferences();
       }}>
@@ -1158,8 +1160,6 @@
           </footer>
         </section>
       </div>
-    {/if}
-    </header>
   {/if}
 
   {#if fileError}
