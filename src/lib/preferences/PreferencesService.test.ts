@@ -143,6 +143,7 @@ describe('typography preferences', () => {
         readingFont: 'source-serif-4',
       }),
     ).toMatchObject({ editorFont: 'dm-mono', readingFont: 'source-serif-4' });
+    expect(parsePreferences({ readingFont: 'alegreya' }).readingFont).toBe('alegreya');
   });
 
   it('persists independent editor and reading font choices', async () => {

@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('./InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 @import url('./commit-mono.css');
 
 @font-face {
@@ -33,6 +40,13 @@
   src: url('./DMMono-Medium.ttf') format('truetype');
   font-style: normal;
   font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./Alegreya-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {

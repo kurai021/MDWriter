@@ -40,4 +40,9 @@ export const READING_FONT_OPTIONS = [
     label: 'Source Serif 4',
     family: "'Source Serif 4', Georgia, serif",
   },
+  {
+    value: 'alegreya',
+    label: 'Alegreya',
+    family: "'Alegreya', Georgia, serif",
+  },
 ] as const satisfies readonly TypographyFontOption[];

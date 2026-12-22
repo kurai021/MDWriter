@@ -146,5 +146,5 @@ function isEditorFont(value: unknown): value is Preferences['editorFont'] {
 }
 
 function isReadingFont(value: unknown): value is Preferences['readingFont'] {
-  return value === 'literata' || value === 'source-serif-4';
+  return value === 'literata' || value === 'source-serif-4' || value === 'alegreya';
 }

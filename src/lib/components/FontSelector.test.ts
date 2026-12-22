@@ -4,25 +4,25 @@ import FontSelector from './FontSelector.svelte';
 import { EDITOR_FONT_OPTIONS } from '../preferences';
 
 describe('FontSelector', () => {
-  it('shows the current choice and reports changes', async () => {
+  it('compares available families and reports a provisional choice', async () => {
     const onchange = vi.fn();
     render(FontSelector, {
       props: {
-        label: 'Editor font',
+        label: 'Editor',
+        kind: 'editor',
         value: 'commit-mono',
         options: EDITOR_FONT_OPTIONS,
-        sample: 'const note = 42;',
+        sample: '# Una página en blanco\nEscribir también es **pensar**.',
         onchange,
       },
     });
 
-    const select = screen.getByRole('combobox', {
-      name: 'Editor font',
-    }) as HTMLSelectElement;
-    expect(select.value).toBe('commit-mono');
-    expect(screen.getByText('const note = 42;')).toBeTruthy();
+    expect(screen.getByText('Commit Mono')).toBeTruthy();
+    expect(screen.getByText('Recursive Mono')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Commit Mono/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('# Una página en blanco')).toBeTruthy();
 
-    await fireEvent.change(select, { target: { value: 'dm-mono' } });
+    await fireEvent.click(screen.getByRole('button', { name: /DM Mono/ }));
     expect(onchange).toHaveBeenCalledWith('dm-mono');
   });
 });

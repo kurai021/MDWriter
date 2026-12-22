@@ -80,6 +80,9 @@
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
+  let draftEditorFont = $state<EditorFontPreference>(DEFAULT_PREFERENCES.editorFont);
+  let draftReadingFont = $state<ReadingFontPreference>(DEFAULT_PREFERENCES.readingFont);
+  let draftFontSize = $state(DEFAULT_PREFERENCES.fontSize);
   let personalWords = $state<readonly string[]>([]);
   let personalDictionaryOpen = $state(false);
   let preferencesMenu: HTMLDetailsElement;
@@ -258,12 +261,24 @@
     void preferencesService.update({ spellcheckLanguage: language });
   }
 
-  function setEditorFont(editorFont: EditorFontPreference): void {
-    void preferencesService.update({ editorFont });
+  function beginTypographyEdit(): void {
+    draftEditorFont = prefs.editorFont;
+    draftReadingFont = prefs.readingFont;
+    draftFontSize = prefs.fontSize;
   }
 
-  function setReadingFont(readingFont: ReadingFontPreference): void {
-    void preferencesService.update({ readingFont });
+  function acceptTypographyEdit(): void {
+    void preferencesService.update({
+      editorFont: draftEditorFont,
+      readingFont: draftReadingFont,
+      fontSize: draftFontSize,
+    });
+    preferencesMenu.open = false;
+  }
+
+  function cancelTypographyEdit(): void {
+    beginTypographyEdit();
+    preferencesMenu.open = false;
   }
 
   function applyTypography(): void {
@@ -500,6 +515,7 @@
     title: 'Toggle Preferences',
     category: 'View',
     handler: () => {
+      if (!preferencesMenu.open) beginTypographyEdit();
       preferencesMenu.open = !preferencesMenu.open;
     },
   });
@@ -850,7 +866,7 @@
     const handlePreferencesEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !preferencesMenu?.open) return;
       event.preventDefault();
-      preferencesMenu.open = false;
+      cancelTypographyEdit();
       preferencesMenu.querySelector('summary')?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
@@ -995,7 +1011,7 @@
           <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
         </button>
         <details bind:this={preferencesMenu} class="topbar-settings">
-          <summary aria-label="Preferences" title="Preferences">
+          <summary aria-label="Preferences" title="Preferences" onclick={beginTypographyEdit}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path
                 d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"
@@ -1019,21 +1035,40 @@
             <section class="settings-section">
               <h2>Typography</h2>
               <FontSelector
-                label="Editor font"
-                value={prefs.editorFont}
+                label="Editor"
+                kind="editor"
+                value={draftEditorFont}
                 options={EDITOR_FONT_OPTIONS}
-                sample="const thought = 'Hello, world';"
+                sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
                 onchange={(value) =>
-                  setEditorFont(value as EditorFontPreference)}
+                  (draftEditorFont = value as EditorFontPreference)}
               />
               <FontSelector
-                label="Preview font"
-                value={prefs.readingFont}
+                label="Preview"
+                kind="preview"
+                value={draftReadingFont}
                 options={READING_FONT_OPTIONS}
-                sample="A quiet page for ideas."
+                sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
                 onchange={(value) =>
-                  setReadingFont(value as ReadingFontPreference)}
+                  (draftReadingFont = value as ReadingFontPreference)}
               />
+              <label class="font-size-control">
+                <span>Editor size</span>
+                <output>{draftFontSize}px</output>
+                <input
+                  type="range"
+                  min="10"
+                  max="32"
+                  step="1"
+                  value={draftFontSize}
+                  oninput={(event) =>
+                    (draftFontSize = Number(event.currentTarget.value))}
+                />
+              </label>
+              <div class="typography-actions">
+                <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Cancel</button>
+                <button type="button" class="typography-accept" onclick={acceptTypographyEdit}>Accept</button>
+              </div>
             </section>
             <section class="settings-section">
               <h2>Editor</h2>

@@ -4,7 +4,7 @@ export type LayoutMode = 'split' | 'editor';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type EditorFontPreference =
   'commit-mono' | 'recursive-mono' | 'ibm-plex-mono' | 'dm-mono';
-export type ReadingFontPreference = 'literata' | 'source-serif-4';
+export type ReadingFontPreference = 'literata' | 'source-serif-4' | 'alegreya';
 
 export interface KeymapOverride {
   command: string;
