@@ -74,7 +74,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   readingFont: 'literata',
   theme: 'system',
   themeTransition: 'simple',
-  syntaxColors: true;
+  syntaxColors: true,
   spellcheckEnabled: false,
   spellcheckLanguage: 'es',
   keymapOverrides: [],
