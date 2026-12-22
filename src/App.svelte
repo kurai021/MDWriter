@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import CommandPalette from './lib/components/CommandPalette.svelte';
-  import PersonalDictionaryDialog from './lib/components/PersonalDictionaryDialog.svelte';
   import CloseDocumentDialog from './lib/components/CloseDocumentDialog.svelte';
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
@@ -80,11 +79,11 @@
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
-  let draftEditorFont = $state<EditorFontPreference>(DEFAULT_PREFERENCES.editorFont);
-  let draftReadingFont = $state<ReadingFontPreference>(DEFAULT_PREFERENCES.readingFont);
-  let draftFontSize = $state(DEFAULT_PREFERENCES.fontSize);
+  let preferencesTab = $state<'appearance' | 'typography' | 'editor'>('appearance');
+  let dictionarySearch = $state('');
+  let dictionaryEntry = $state('');
+  let dictionaryError = $state('');
   let personalWords = $state<readonly string[]>([]);
-  let personalDictionaryOpen = $state(false);
   let preferencesOpen = $state(false);
   let spellingContext = $state<{ word: string; x: number; y: number } | null>(
     null,
@@ -261,24 +260,43 @@
     void preferencesService.update({ spellcheckLanguage: language });
   }
 
-  function beginTypographyEdit(): void {
-    draftEditorFont = prefs.editorFont;
-    draftReadingFont = prefs.readingFont;
-    draftFontSize = prefs.fontSize;
-  }
-
-  function acceptTypographyEdit(): void {
-    void preferencesService.update({
-      editorFont: draftEditorFont,
-      readingFont: draftReadingFont,
-      fontSize: draftFontSize,
-    });
+  function closePreferences(): void {
     preferencesOpen = false;
   }
 
-  function cancelTypographyEdit(): void {
-    beginTypographyEdit();
-    preferencesOpen = false;
+  function setEditorFont(font: EditorFontPreference): void {
+    void preferencesService.update({ editorFont: font });
+  }
+
+  function setReadingFont(font: ReadingFontPreference): void {
+    void preferencesService.update({ readingFont: font });
+  }
+
+  function setFontSize(size: number): void {
+    void preferencesService.update({ fontSize: Math.min(32, Math.max(10, size)) });
+  }
+
+  const filteredPersonalWords = $derived(
+    personalWords.filter((word) =>
+      word.toLocaleLowerCase().includes(dictionarySearch.trim().toLocaleLowerCase()),
+    ),
+  );
+
+  async function addPersonalWord(): Promise<void> {
+    const word = dictionaryEntry.trim();
+    if (!word) return;
+    try {
+      const added = await personalDictionary.add(word);
+      if (added) {
+        dictionaryEntry = '';
+        dictionaryError = '';
+        editorCommands.refreshSpellcheckNow();
+      } else {
+        dictionaryError = 'Enter a valid word that is not already in the dictionary.';
+      }
+    } catch (error) {
+      dictionaryError = errorMessage(error);
+    }
   }
 
   function applyTypography(): void {
@@ -515,7 +533,6 @@
     title: 'Toggle Preferences',
     category: 'View',
     handler: () => {
-      if (!preferencesOpen) beginTypographyEdit();
       preferencesOpen = !preferencesOpen;
     },
   });
@@ -866,7 +883,7 @@
     const handlePreferencesEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !preferencesOpen) return;
       event.preventDefault();
-      cancelTypographyEdit();
+      closePreferences();
       document.querySelector<HTMLButtonElement>('.topbar-settings-trigger')?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
@@ -1018,7 +1035,6 @@
           aria-haspopup="dialog"
           aria-expanded={preferencesOpen}
           onclick={() => {
-            beginTypographyEdit();
             preferencesOpen = true;
           }}
         >
@@ -1031,7 +1047,7 @@
 
     {#if preferencesOpen}
       <div class="preferences-overlay" role="presentation" onclick={(event) => {
-        if (event.target === event.currentTarget) cancelTypographyEdit();
+        if (event.target === event.currentTarget) closePreferences();
       }}>
         <section
           class="preferences-dialog"
@@ -1044,67 +1060,101 @@
               <p class="preferences-eyebrow">HANJI</p>
               <h2 id="preferences-title">Preferences</h2>
             </div>
-            <button type="button" class="preferences-close" aria-label="Close preferences" onclick={cancelTypographyEdit}>×</button>
+            <button type="button" class="preferences-close" aria-label="Close preferences" onclick={closePreferences}>×</button>
           </header>
-          <div class="preferences-dialog-content">
-            <section class="settings-section">
-              <h2>Appearance</h2>
-              <label class="settings-field">
-                <span>Theme</span>
-                <ThemeSelector value={prefs.theme} onchange={setTheme} />
-              </label>
-            </section>
-            <section class="settings-section">
-              <h2>Typography</h2>
-              <FontSelector
-                label="Editor"
-                kind="editor"
-                value={draftEditorFont}
-                options={EDITOR_FONT_OPTIONS}
-                sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
-                onchange={(value) => (draftEditorFont = value as EditorFontPreference)}
-              />
-              <FontSelector
-                label="Preview"
-                kind="preview"
-                value={draftReadingFont}
-                options={READING_FONT_OPTIONS}
-                sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
-                onchange={(value) => (draftReadingFont = value as ReadingFontPreference)}
-              />
-              <label class="font-size-control">
-                <span>Editor size</span>
-                <span class="font-size-value">{draftFontSize}px</span>
-                <input type="range" min="10" max="32" step="1" value={draftFontSize}
-                  oninput={(event) => (draftFontSize = Number(event.currentTarget.value))} />
-              </label>
-            </section>
-            <section class="settings-section">
-              <h2>Editor</h2>
-              <label class="settings-check">
-                <input type="checkbox" checked={prefs.spellcheckEnabled}
-                  onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
-                <span>Spellcheck<small>Experimental</small></span>
-              </label>
-              <label class="settings-field">
-                <span>Language</span>
-                <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled}
-                  onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
-                  <option value="es">Español</option>
-                  <option value="en">English (UK)</option>
-                </select>
-              </label>
-              <div class="personal-dictionary" aria-label="Personal dictionary">
-                <button type="button" class="manage-dictionary" onclick={() => (personalDictionaryOpen = true)}>
-                  Manage Personal Dictionary…
-                  <small>{personalWords.length} words · shared</small>
-                </button>
-              </div>
-            </section>
+          <nav class="preferences-tabs" role="tablist" aria-label="Preference categories">
+            <button type="button" role="tab" id="preferences-tab-appearance" aria-selected={preferencesTab === 'appearance'} aria-controls="preferences-panel" class:active={preferencesTab === 'appearance'} onclick={() => (preferencesTab = 'appearance')}>Appearance</button>
+            <button type="button" role="tab" id="preferences-tab-typography" aria-selected={preferencesTab === 'typography'} aria-controls="preferences-panel" class:active={preferencesTab === 'typography'} onclick={() => (preferencesTab = 'typography')}>Typography</button>
+            <button type="button" role="tab" id="preferences-tab-editor" aria-selected={preferencesTab === 'editor'} aria-controls="preferences-panel" class:active={preferencesTab === 'editor'} onclick={() => (preferencesTab = 'editor')}>Editor</button>
+          </nav>
+          <div class="preferences-dialog-content" id="preferences-panel" role="tabpanel" aria-labelledby={'preferences-tab-' + preferencesTab}>
+            {#if preferencesTab === 'appearance'}
+              <section class="settings-section preferences-panel-section">
+                <div class="preferences-section-heading">
+                  <h3>Appearance</h3>
+                  <p>Choose the atmosphere of your writing space.</p>
+                </div>
+                <label class="settings-field">
+                  <span>Theme</span>
+                  <ThemeSelector value={prefs.theme} onchange={setTheme} />
+                </label>
+              </section>
+            {:else if preferencesTab === 'typography'}
+              <section class="settings-section preferences-panel-section">
+                <div class="preferences-section-heading">
+                  <h3>Typography</h3>
+                  <p>Choose the voice of your editor and reading view.</p>
+                </div>
+                <FontSelector
+                  label="Editor"
+                  kind="editor"
+                  value={prefs.editorFont}
+                  options={EDITOR_FONT_OPTIONS}
+                  sample="The quick brown fox · Una página"
+                  onchange={(value) => setEditorFont(value as EditorFontPreference)}
+                />
+                <FontSelector
+                  label="Preview"
+                  kind="preview"
+                  value={prefs.readingFont}
+                  options={READING_FONT_OPTIONS}
+                  sample="Una página en blanco · pensar"
+                  onchange={(value) => setReadingFont(value as ReadingFontPreference)}
+                />
+                <div class="editor-size-setting">
+                  <div class="editor-size-heading">
+                    <label for="editor-font-size">Editor size</label>
+                    <output for="editor-font-size">{prefs.fontSize}px</output>
+                  </div>
+                  <div class="editor-size-controls">
+                    <button type="button" aria-label="Decrease editor font size" disabled={prefs.fontSize <= 10} onclick={() => setFontSize(prefs.fontSize - 1)}>−</button>
+                    <input id="editor-font-size" type="range" min="10" max="32" step="1" value={prefs.fontSize} oninput={(event) => setFontSize(Number(event.currentTarget.value))} />
+                    <button type="button" aria-label="Increase editor font size" disabled={prefs.fontSize >= 32} onclick={() => setFontSize(prefs.fontSize + 1)}>+</button>
+                    <input class="editor-size-number" type="number" min="10" max="32" step="1" aria-label="Editor font size in pixels" value={prefs.fontSize} onchange={(event) => setFontSize(Number(event.currentTarget.value))} />
+                  </div>
+                </div>
+              </section>
+            {:else}
+              <section class="settings-section preferences-panel-section">
+                <div class="preferences-section-heading">
+                  <h3>Editor</h3>
+                  <p>Spelling and personal vocabulary.</p>
+                </div>
+                <label class="settings-check">
+                  <input type="checkbox" checked={prefs.spellcheckEnabled} onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
+                  <span>Spellcheck<small>Experimental</small></span>
+                </label>
+                <label class="settings-field">
+                  <span>Language</span>
+                  <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled} onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
+                    <option value="es">Español</option>
+                    <option value="en">English (UK)</option>
+                  </select>
+                </label>
+                <div class="dictionary-panel">
+                  <div class="dictionary-heading">
+                    <div><h3>Personal dictionary</h3><span>{personalWords.length} {personalWords.length === 1 ? 'word' : 'words'} · shared across languages</span></div>
+                  </div>
+                  <form class="dictionary-add" onsubmit={(event) => { event.preventDefault(); void addPersonalWord(); }}>
+                    <input aria-label="Add a word" placeholder="Add a word…" bind:value={dictionaryEntry} />
+                    <button type="submit" disabled={!dictionaryEntry.trim()}>Add</button>
+                  </form>
+                  {#if dictionaryError}<p class="dictionary-error" role="alert">{dictionaryError}</p>{/if}
+                  <input class="dictionary-search" type="search" aria-label="Search personal dictionary" placeholder="Filter saved words…" bind:value={dictionarySearch} />
+                  <ul class="dictionary-word-list">
+                    {#each filteredPersonalWords as word (word)}
+                      <li><span>{word}</span><button type="button" aria-label={'Remove ' + word} onclick={() => { void personalDictionary.remove(word).then(() => editorCommands.refreshSpellcheckNow()); }}>Remove</button></li>
+                    {:else}
+                      <li class="dictionary-empty">{dictionarySearch ? 'No matching words.' : 'No words saved yet. Add one above or from the editor.'}</li>
+                    {/each}
+                  </ul>
+                </div>
+              </section>
+            {/if}
           </div>
           <footer class="preferences-dialog-footer">
-            <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Close</button>
-            <button type="button" class="typography-accept" onclick={acceptTypographyEdit}>Apply typography</button>
+            <span>Changes are saved automatically.</span>
+            <button type="button" class="preferences-done" onclick={closePreferences}>Done</button>
           </footer>
         </section>
       </div>
@@ -1358,13 +1408,7 @@
   </div>
 {/if}
 
-{#if personalDictionaryOpen}
-  <PersonalDictionaryDialog
-    words={personalWords}
-    onremove={(word) => personalDictionary.remove(word)}
-    onclose={() => (personalDictionaryOpen = false)}
-  />
-{/if}
+
 
 {#if paletteOpen}
   <CommandPalette {registry} bindings={effectiveBindings} />
@@ -1545,88 +1589,161 @@
   .preferences-dialog {
     display: flex;
     flex-direction: column;
-    width: min(48rem, 100%);
-    max-height: min( min(56rem, calc(100dvh - 2rem)), 92dvh);
+    width: min(46rem, 100%);
+    height: min(34rem, calc(100dvh - 2rem));
     min-height: 0;
     overflow: hidden;
     color: var(--text-primary);
-    background: var(--surface-chrome-fallback);
+    background: var(--surface-floating);
     border: 1px solid var(--border-strong);
     border-radius: calc(var(--radius-control) * 1.6);
-    box-shadow: var(--shadow-palette);
+    box-shadow: var(--shadow-floating);
   }
-  .preferences-dialog-header,
-  .preferences-dialog-footer {
+  .preferences-dialog-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex: none;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
+    padding: 0.9rem 1.2rem;
     background: var(--surface-chrome);
-  }
-  .preferences-dialog-header {
     border-bottom: 1px solid var(--border-subtle);
   }
   .preferences-eyebrow {
-    margin: 0 0 0.15rem;
+    margin: 0 0 0.12rem;
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 650;
     letter-spacing: 0.14em;
   }
-  .preferences-dialog-header h2 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
+  .preferences-dialog-header h2 { margin: 0; font-size: 1.08rem; font-weight: 600; }
   .preferences-close {
-    width: 2rem;
-    height: 2rem;
-    color: var(--text-secondary);
-    background: var(--state-hover);
-    border: 1px solid var(--border-subtle);
-    border-radius: 50%;
-    font-size: 1.25rem;
+    width: 1.9rem; height: 1.9rem; color: var(--text-secondary);
+    background: var(--state-hover); border: 1px solid var(--border-subtle);
+    border-radius: 50%; font-size: 1.15rem; cursor: pointer;
+  }
+  .preferences-tabs {
+    display: flex;
+    flex: none;
+    gap: 0.2rem;
+    padding: 0.45rem 1.1rem 0;
+    background: var(--surface-chrome);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .preferences-tabs button {
+    position: relative;
+    padding: 0.55rem 0.8rem 0.65rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: 0.78rem;
     cursor: pointer;
   }
+  .preferences-tabs button:hover { color: var(--text-primary); }
+  .preferences-tabs button.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--hanji-terracotta-foreground);
+  }
   .preferences-dialog-content {
-    display: grid;
-    gap: 1.15rem;
+    flex: 1;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 1.25rem;
+    padding: 1.2rem 1.35rem;
+    background: var(--surface-floating);
   }
+  .preferences-panel-section { max-width: 40rem; margin: 0 auto; }
+  .preferences-section-heading { display: grid; gap: 0.25rem; margin-bottom: 0.8rem; }
+  .preferences-section-heading h3,
+  .dictionary-heading h3 { margin: 0; color: var(--text-primary); font-size: 0.9rem; font-weight: 620; }
+  .preferences-section-heading p { margin: 0; color: var(--text-muted); font-size: 0.74rem; }
   .preferences-dialog-footer {
-    justify-content: flex-end;
+    display: flex; align-items: center; justify-content: space-between;
+    flex: none; gap: 1rem; padding: 0.65rem 1.2rem;
+    color: var(--text-muted); background: var(--surface-chrome);
+    border-top: 1px solid var(--border-subtle); font-size: 0.68rem;
+  }
+  .preferences-done {
+    padding: 0.38rem 0.85rem; color: var(--text-primary);
+    background: var(--surface-floating); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control); font: inherit; cursor: pointer;
+  }
+  .preferences-dialog :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .settings-section { display: grid; gap: 0.9rem; }
+  .settings-field {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    color: var(--text-secondary); font-size: 0.82rem;
+  }
+  .settings-field select,
+  .dictionary-add input,
+  .dictionary-search {
+    min-width: 0; padding: 0.42rem 0.6rem; color: var(--text-primary);
+    background: var(--surface-inset); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control); font: inherit; font-size: 0.78rem;
+    color-scheme: inherit;
+  }
+  .settings-field select { width: 10rem; }
+  .settings-field select:disabled { opacity: 0.48; }
+  .settings-check { display: flex; align-items: center; gap: 0.6rem; color: var(--text-primary); font-size: 0.84rem; cursor: pointer; }
+  .settings-check input { accent-color: var(--hanji-terracotta-foreground); }
+  .settings-check small { display: block; color: var(--text-muted); font-size: 0.65rem; }
+  .editor-size-setting {
+    display: grid; gap: 0.55rem; padding: 0.75rem 0.85rem;
+    background: var(--surface-chrome); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+  }
+  .editor-size-heading { display: flex; align-items: baseline; justify-content: space-between; }
+  .editor-size-heading label { color: var(--text-secondary); font-size: 0.78rem; }
+  .editor-size-heading output { color: var(--text-primary); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+  .editor-size-controls { display: flex; align-items: center; gap: 0.5rem; }
+  .editor-size-controls button {
+    width: 1.7rem; height: 1.7rem; flex: none; color: var(--text-secondary);
+    background: var(--surface-inset); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control); cursor: pointer;
+  }
+  .editor-size-controls button:disabled { opacity: 0.4; cursor: default; }
+  .editor-size-controls input[type='range'] { min-width: 3rem; flex: 1; accent-color: var(--hanji-terracotta-foreground); }
+  .editor-size-controls .editor-size-number {
+    width: 3.5rem; padding: 0.3rem; color: var(--text-primary);
+    background: var(--surface-inset); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control); font: inherit; font-size: 0.76rem;
+    text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .dictionary-panel {
+    display: grid; gap: 0.55rem; padding-top: 0.8rem;
     border-top: 1px solid var(--border-subtle);
   }
-  .preferences-dialog-footer button {
-    padding: 0.45rem 0.85rem;
-    border-radius: var(--radius-control);
-    font: inherit;
-    font-size: 0.8rem;
-    cursor: pointer;
+  .dictionary-heading { display: flex; justify-content: space-between; }
+  .dictionary-heading span { color: var(--text-muted); font-size: 0.66rem; }
+  .dictionary-add { display: flex; gap: 0.45rem; }
+  .dictionary-add input { flex: 1; }
+  .dictionary-add button,
+  .dictionary-word-list button {
+    padding: 0.35rem 0.6rem; color: var(--text-secondary);
+    background: var(--surface-chrome); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control); font: inherit; font-size: 0.72rem; cursor: pointer;
   }
-  .preferences-dialog-footer .typography-cancel {
-    color: var(--text-secondary);
-    background: transparent;
-    border: 1px solid var(--border-subtle);
+  .dictionary-add button:disabled { opacity: 0.4; cursor: default; }
+  .dictionary-search { width: 100%; box-sizing: border-box; }
+  .dictionary-word-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.8rem; max-height: 10rem; overflow-y: auto;
+    margin: 0; padding: 0.1rem 0; list-style: none;
   }
-  .preferences-dialog-footer .typography-accept {
-    color: var(--surface-workspace);
-    background: var(--hanji-terracotta-foreground);
-    border: 1px solid transparent;
+  .dictionary-word-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    min-width: 0; padding: 0.2rem 0.35rem; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle); font-size: 0.76rem;
   }
-  .preferences-dialog :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-  .settings-section {
-    display: grid;
-    gap: 0.65rem;
+  .dictionary-word-list li span { overflow: hidden; text-overflow: ellipsis; }
+  .dictionary-word-list button { padding: 0.18rem 0.4rem; }
+  .dictionary-empty { grid-column: 1 / -1; color: var(--text-muted) !important; }
+  .dictionary-error { margin: 0; color: var(--error); font-size: 0.7rem; }
+  @media (max-width: 600px) {
+    .preferences-dialog { width: 100%; height: min(38rem, calc(100dvh - 1rem)); }
+    .preferences-dialog-content { padding: 0.9rem; }
+    .dictionary-word-list { grid-template-columns: 1fr; }
   }
   .spelling-context-menu {
     position: fixed;
