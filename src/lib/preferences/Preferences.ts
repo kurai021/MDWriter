@@ -67,7 +67,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   zenMode: false,
   focusMode: false,
   typewriterMode: false,
-  fontSize: 16,
+  fontSize: 14,
   editorFont: 'commit-mono',
   readingFont: 'literata',
   theme: 'system',
