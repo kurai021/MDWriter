@@ -1796,13 +1796,34 @@
   }
 
   .command-button {
+    width: auto;
+    min-width: 2rem;
     gap: 0.45rem;
     padding: 0.35rem 0.5rem;
     font-size: 0.78rem;
+    white-space: nowrap;
   }
   .command-button kbd {
     color: var(--text-muted);
     font-size: 0.68rem;
+  }
+  @media (max-width: 560px) {
+    .topbar {
+      gap: 0.35rem;
+      padding-inline: 0.45rem;
+    }
+    .topbar-tools {
+      margin-left: auto;
+      gap: 0.2rem;
+    }
+    .command-button {
+      width: 2rem;
+      min-width: 2rem;
+      padding: 0.35rem;
+    }
+    .command-button kbd {
+      display: none;
+    }
   }
 
   kbd {
