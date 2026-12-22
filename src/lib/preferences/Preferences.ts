@@ -2,7 +2,7 @@ import type { CommandContext } from '../commands/CommandRegistry';
 
 export type LayoutMode = 'split' | 'editor';
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type ThemeTransitionPreference = 'simple' | 'soft' | 'circular' | 'layered';
+export type ThemeTransitionPreference = 'simple' | 'soft' | 'crossfade' | 'circular' | 'circular-top-right' | 'layered';
 export type EditorFontPreference =
   'commit-mono' | 'recursive-mono' | 'ibm-plex-mono' | 'dm-mono';
 export type ReadingFontPreference = 'literata' | 'source-serif-4' | 'alegreya';

@@ -5,6 +5,7 @@
   import DocumentEditor from './lib/components/DocumentEditor.svelte';
   import TabBar from './lib/components/TabBar.svelte';
   import ThemeSelector from './lib/components/ThemeSelector.svelte';
+  import ThemeTransitionSelector from './lib/components/ThemeTransitionSelector.svelte';
   import FontSelector from './lib/components/FontSelector.svelte';
   import {
     applyKeymapOverrides,
@@ -923,32 +924,40 @@
       return;
     }
 
-    if (transition === 'circular') {
+    if (transition === 'circular' || transition === 'circular-top-right' || transition === 'crossfade') {
       const transitionDocument = document as Document & {
         startViewTransition?: (callback: () => void) => { finished: Promise<void> };
       };
       if (transitionDocument.startViewTransition) {
         const trigger = document.querySelector<HTMLElement>('.theme-picker .theme-trigger');
         const bounds = trigger?.getBoundingClientRect();
-        const x = bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
-        const y = bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
+        const fromCorner = transition === 'circular-top-right';
+        const x = fromCorner ? window.innerWidth : bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
+        const y = fromCorner ? 0 : bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
         root.style.setProperty('--theme-reveal-x', `${x}px`);
         root.style.setProperty('--theme-reveal-y', `${y}px`);
+        root.style.setProperty('--theme-transition-duration', transition === 'crossfade' ? '520ms' : '1040ms');
+        root.dataset.themeViewTransition = transition;
         try {
           const view = transitionDocument.startViewTransition(updateTheme);
-          const clearRevealOrigin = () => {
+          const clearTransitionState = () => {
             root.style.removeProperty('--theme-reveal-x');
             root.style.removeProperty('--theme-reveal-y');
+            root.style.removeProperty('--theme-transition-duration');
+            delete root.dataset.themeViewTransition;
           };
-          void view.finished.then(clearRevealOrigin, clearRevealOrigin);
+          void view.finished.then(clearTransitionState, clearTransitionState);
           return;
         } catch {
-          // Older or partially implemented WebViews fall back to the soft transition.
+          delete root.dataset.themeViewTransition;
+          root.style.removeProperty('--theme-reveal-x');
+          root.style.removeProperty('--theme-reveal-y');
+          root.style.removeProperty('--theme-transition-duration');
         }
       }
     }
 
-    const effectiveTransition = transition === 'circular' ? 'soft' : transition;
+    const effectiveTransition = transition === 'circular' || transition === 'circular-top-right' || transition === 'crossfade' ? 'soft' : transition;
     root.dataset.themeTransition = effectiveTransition;
     root.dataset.themeTransitionActive = 'true';
     updateTheme();
@@ -1171,15 +1180,7 @@
                 </label>
                 <label class="settings-field">
                   <span>Theme transition</span>
-                  <select
-                    value={prefs.themeTransition}
-                    onchange={(event) => setThemeTransition(event.currentTarget.value as ThemeTransitionPreference)}
-                  >
-                    <option value="simple">Simple · No animation</option>
-                    <option value="soft">Soft · Gentle fade</option>
-                    <option value="circular">Circular · Radial reveal</option>
-                    <option value="layered">Layered · Surfaces in sequence</option>
-                  </select>
+                  <ThemeTransitionSelector value={prefs.themeTransition} onchange={setThemeTransition} />
                 </label>
                 <p class="theme-motion-note">
                   Reduced motion is respected automatically. When enabled by your system, HANJI uses the simple transition.

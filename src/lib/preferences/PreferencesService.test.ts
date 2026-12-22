@@ -69,6 +69,8 @@ describe('PreferencesService', () => {
     expect(parsePreferences({}).themeTransition).toBe('simple');
     expect(parsePreferences({ themeTransition: 'invalid' }).themeTransition).toBe('simple');
     expect(parsePreferences({ themeTransition: 'circular' }).themeTransition).toBe('circular');
+    expect(parsePreferences({ themeTransition: 'circular-top-right' }).themeTransition).toBe('circular-top-right');
+    expect(parsePreferences({ themeTransition: 'crossfade' }).themeTransition).toBe('crossfade');
 
     const platform = new MemoryPlatform();
     const service = new PreferencesService(platform);

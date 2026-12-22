@@ -2303,9 +2303,21 @@ html[data-theme-transition-active='true'][data-theme-transition='layered'] .pref
 }
 
 ::view-transition-old(root) { animation: none; }
-::view-transition-new(root) {
-  animation: hanji-theme-circular-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+html[data-theme-view-transition='circular']::view-transition-new(root),
+html[data-theme-view-transition='circular-top-right']::view-transition-new(root) {
+  animation: hanji-theme-circular-reveal var(--theme-transition-duration, 1040ms) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+html[data-theme-view-transition='crossfade']::view-transition-old(root) {
+  animation: hanji-theme-crossfade-out var(--theme-transition-duration, 520ms) ease-in both;
+}
+
+html[data-theme-view-transition='crossfade']::view-transition-new(root) {
+  animation: hanji-theme-crossfade-in var(--theme-transition-duration, 520ms) ease-out both;
+}
+
+@keyframes hanji-theme-crossfade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hanji-theme-crossfade-in { from { opacity: 0; } to { opacity: 1; } }
 
 .theme-motion-note {
   margin: 0.2rem 0 0;
@@ -2323,4 +2335,6 @@ html[data-theme-transition-active='true'][data-theme-transition='layered'] .pref
   }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none !important; }
+  html[data-theme-view-transition]::view-transition-old(root),
+  html[data-theme-view-transition]::view-transition-new(root) { animation: none !important; }
 }

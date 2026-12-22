@@ -153,5 +153,5 @@ function isReadingFont(value: unknown): value is Preferences['readingFont'] {
 }
 
 function isThemeTransition(value: unknown): value is Preferences['themeTransition'] {
-  return value === 'simple' || value === 'soft' || value === 'circular' || value === 'layered';
+  return value === 'simple' || value === 'soft' || value === 'crossfade' || value === 'circular' || value === 'circular-top-right' || value === 'layered';
 }
