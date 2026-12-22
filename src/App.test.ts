@@ -271,6 +271,7 @@ describe('MDWriter application shell', () => {
     await waitFor(() =>
       expect(document.documentElement.dataset.theme).toBe('light'),
     );
+    await fireEvent.click(screen.getByRole('button', { name: 'Preferences' }));
     const selector = screen.getByRole('button', { name: 'Theme: System' });
     await fireEvent.click(selector);
     await fireEvent.click(
