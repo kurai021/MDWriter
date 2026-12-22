@@ -85,7 +85,7 @@
   let draftFontSize = $state(DEFAULT_PREFERENCES.fontSize);
   let personalWords = $state<readonly string[]>([]);
   let personalDictionaryOpen = $state(false);
-  let preferencesMenu: HTMLDetailsElement;
+  let preferencesOpen = $state(false);
   let spellingContext = $state<{ word: string; x: number; y: number } | null>(
     null,
   );
@@ -273,12 +273,12 @@
       readingFont: draftReadingFont,
       fontSize: draftFontSize,
     });
-    preferencesMenu.open = false;
+    preferencesOpen = false;
   }
 
   function cancelTypographyEdit(): void {
     beginTypographyEdit();
-    preferencesMenu.open = false;
+    preferencesOpen = false;
   }
 
   function applyTypography(): void {
@@ -515,8 +515,8 @@
     title: 'Toggle Preferences',
     category: 'View',
     handler: () => {
-      if (!preferencesMenu.open) beginTypographyEdit();
-      preferencesMenu.open = !preferencesMenu.open;
+      if (!preferencesOpen) beginTypographyEdit();
+      preferencesOpen = !preferencesOpen;
     },
   });
   registry.register({
@@ -864,10 +864,10 @@
     });
     const closeSpellingContext = () => (spellingContext = null);
     const handlePreferencesEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !preferencesMenu?.open) return;
+      if (event.key !== 'Escape' || !preferencesOpen) return;
       event.preventDefault();
       cancelTypographyEdit();
-      preferencesMenu.querySelector('summary')?.focus();
+      document.querySelector<HTMLButtonElement>('.topbar-settings-trigger')?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
@@ -1010,26 +1010,48 @@
           </svg>
           <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
         </button>
-        <details bind:this={preferencesMenu} class="topbar-settings">
-          <summary aria-label="Preferences" title="Preferences" onclick={beginTypographyEdit}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path
-                d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"
-              />
-            </svg>
-          </summary>
-          <div
-            class="topbar-settings-menu"
-            role="group"
-            aria-label="Preferences"
-          >
+        <button
+          type="button"
+          class="topbar-settings-trigger"
+          aria-label="Preferences"
+          title="Preferences"
+          aria-haspopup="dialog"
+          aria-expanded={preferencesOpen}
+          onclick={() => {
+            beginTypographyEdit();
+            preferencesOpen = true;
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+            <path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z" />
+          </svg>
+        </button>details>
+      </div>
+
+    {#if preferencesOpen}
+      <div class="preferences-overlay" role="presentation" onclick={(event) => {
+        if (event.target === event.currentTarget) cancelTypographyEdit();
+      }}>
+        <section
+          class="preferences-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="preferences-title"
+        >
+          <header class="preferences-dialog-header">
+            <div>
+              <p class="preferences-eyebrow">HANJI</p>
+              <h2 id="preferences-title">Preferences</h2>
+            </div>
+            <button type="button" class="preferences-close" aria-label="Close preferences" onclick={cancelTypographyEdit}>×</button>
+          </header>
+          <div class="preferences-dialog-content">
             <section class="settings-section">
               <h2>Appearance</h2>
               <label class="settings-field">
-                <span>Theme</span><ThemeSelector
-                  value={prefs.theme}
-                  onchange={setTheme}
-                />
+                <span>Theme</span>
+                <ThemeSelector value={prefs.theme} onchange={setTheme} />
               </label>
             </section>
             <section class="settings-section">
@@ -1040,8 +1062,7 @@
                 value={draftEditorFont}
                 options={EDITOR_FONT_OPTIONS}
                 sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
-                onchange={(value) =>
-                  (draftEditorFont = value as EditorFontPreference)}
+                onchange={(value) => (draftEditorFont = value as EditorFontPreference)}
               />
               <FontSelector
                 label="Preview"
@@ -1049,67 +1070,45 @@
                 value={draftReadingFont}
                 options={READING_FONT_OPTIONS}
                 sample={"# Una página en blanco\nEscribir también es **pensar**.\n- Ideas claras\n- Palabras precisas\nuna frase"}
-                onchange={(value) =>
-                  (draftReadingFont = value as ReadingFontPreference)}
+                onchange={(value) => (draftReadingFont = value as ReadingFontPreference)}
               />
               <label class="font-size-control">
                 <span>Editor size</span>
                 <output>{draftFontSize}px</output>
-                <input
-                  type="range"
-                  min="10"
-                  max="32"
-                  step="1"
-                  value={draftFontSize}
-                  oninput={(event) =>
-                    (draftFontSize = Number(event.currentTarget.value))}
-                />
+                <input type="range" min="10" max="32" step="1" value={draftFontSize}
+                  oninput={(event) => (draftFontSize = Number(event.currentTarget.value))} />
               </label>
-              <div class="typography-actions">
-                <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Cancel</button>
-                <button type="button" class="typography-accept" onclick={acceptTypographyEdit}>Accept</button>
-              </div>
             </section>
             <section class="settings-section">
               <h2>Editor</h2>
               <label class="settings-check">
-                <input
-                  type="checkbox"
-                  checked={prefs.spellcheckEnabled}
-                  onchange={(event) =>
-                    setSpellcheckEnabled(event.currentTarget.checked)}
-                />
+                <input type="checkbox" checked={prefs.spellcheckEnabled}
+                  onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
                 <span>Spellcheck<small>Experimental</small></span>
               </label>
               <label class="settings-field">
                 <span>Language</span>
-                <select
-                  value={prefs.spellcheckLanguage}
-                  disabled={!prefs.spellcheckEnabled}
-                  onchange={(event) =>
-                    setSpellcheckLanguage(
-                      event.currentTarget.value as 'en' | 'es',
-                    )}
-                >
-                  <option value="es">Español</option><option value="en">
-                    English (UK)
-                  </option>
+                <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled}
+                  onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
+                  <option value="es">Español</option>
+                  <option value="en">English (UK)</option>
                 </select>
               </label>
               <div class="personal-dictionary" aria-label="Personal dictionary">
-                <button
-                  type="button"
-                  class="manage-dictionary"
-                  onclick={() => (personalDictionaryOpen = true)}
-                >
+                <button type="button" class="manage-dictionary" onclick={() => (personalDictionaryOpen = true)}>
                   Manage Personal Dictionary…
                   <small>{personalWords.length} words · shared</small>
                 </button>
               </div>
             </section>
           </div>
-        </details>
+          <footer class="preferences-dialog-footer">
+            <button type="button" class="typography-cancel" onclick={cancelTypographyEdit}>Cancel</button>
+            <button type="button" class="typography-accept" onclick={acceptTypographyEdit}>Apply typography</button>
+          </footer>
+        </section>
       </div>
+    {/if}
     </header>
   {/if}
 
@@ -1504,28 +1503,20 @@
   }
   .icon-button,
   .command-button,
-  .topbar-settings summary {
+  .topbar-settings-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 2rem;
+    height: 2rem;
     color: var(--text-secondary);
     background: transparent;
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     cursor: pointer;
-    transition:
-      color 120ms ease,
-      background 120ms ease,
-      border-color 120ms ease;
+    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
   }
-  .icon-button {
-    width: 2rem;
-    height: 2rem;
-    padding: 0.4rem;
-  }
-  .icon-button svg,
-  .command-button svg,
-  .topbar-settings summary svg {
+  .topbar-settings-trigger svg {
     width: 1.1rem;
     height: 1.1rem;
     fill: none;
@@ -1534,50 +1525,104 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .icon-button:hover:not(:disabled),
-  .command-button:hover,
-  .topbar-settings summary:hover,
-  .topbar-settings[open] summary {
+  .topbar-settings-trigger:hover,
+  .topbar-settings-trigger[aria-expanded='true'] {
     color: var(--text-primary);
     background: var(--state-hover);
     border-color: var(--border-subtle);
   }
-  .icon-button:disabled {
-    cursor: default;
-    opacity: 0.4;
+  .preferences-overlay {
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.65rem, 3vw, 2rem);
+    background: rgb(18 16 13 / 42%);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
   }
-  .topbar-settings {
-    position: relative;
+  .preferences-dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(48rem, 100%);
+    max-height: min( min(56rem, calc(100dvh - 2rem)), 92dvh);
+    min-height: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    background: var(--surface-chrome-fallback);
+    border: 1px solid var(--border-strong);
+    border-radius: calc(var(--radius-control) * 1.6);
+    box-shadow: var(--shadow-palette);
   }
-  .topbar-settings summary {
+  .preferences-dialog-header,
+  .preferences-dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface-chrome);
+  }
+  .preferences-dialog-header {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .preferences-eyebrow {
+    margin: 0 0 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.62rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+  }
+  .preferences-dialog-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .preferences-close {
     width: 2rem;
     height: 2rem;
-    list-style: none;
+    color: var(--text-secondary);
+    background: var(--state-hover);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
   }
-  .topbar-settings summary::-webkit-details-marker {
-    display: none;
-  }
-  .topbar-settings-menu {
-    position: absolute;
-    z-index: 40;
-    top: calc(100% + 0.55rem);
-    right: 0;
+  .preferences-dialog-content {
     display: grid;
-    gap: 1rem;
-    width: min(16rem, calc(100vw - 2rem));
-    max-height: calc(100vh - 4rem);
+    gap: 1.15rem;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    max-width: calc(100vw - 2rem);
-    box-sizing: border-box;
-    padding: 1rem;
-    color: var(--text-primary);
-    background: var(--surface-chrome);
-    border: 1px solid var(--border-subtle);
+    padding: 1.25rem;
+  }
+  .preferences-dialog-footer {
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .preferences-dialog-footer button {
+    padding: 0.45rem 0.85rem;
     border-radius: var(--radius-control);
-    box-shadow: var(--shadow-chrome);
-    -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
-    backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .preferences-dialog-footer .typography-cancel {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+  }
+  .preferences-dialog-footer .typography-accept {
+    color: var(--surface-workspace);
+    background: var(--hanji-terracotta-foreground);
+    border: 1px solid transparent;
+  }
+  .preferences-dialog :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
   .settings-section {
     display: grid;

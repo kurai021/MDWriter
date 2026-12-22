@@ -57,7 +57,7 @@
   .font-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
   .font-option {
     min-width: 0; display: grid; gap: 0.45rem; padding: 0.55rem;
-    color: var(--text-primary); text-align: left; background: var(--surface-workspace);
+    color: var(--text-primary); text-align: left; background: var(--surface-chrome);
     border: 1px solid var(--border-subtle); border-radius: var(--radius-control);
     cursor: pointer; transition: border-color 120ms ease, background 120ms ease;
   }
