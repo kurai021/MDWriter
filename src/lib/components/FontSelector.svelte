@@ -55,8 +55,8 @@
   .font-option:hover { border-color: var(--border-strong); }
   .font-option.selected { background: var(--hanji-terracotta-subtle); border-color: var(--hanji-terracotta-foreground); }
   .font-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .font-option-name { font-size: 0.72rem; font-weight: 620; }
-  .font-option-sample { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.45rem; min-width: 0; overflow: hidden; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.25; }
+  .font-option-name { grid-column: 1; grid-row: 1; min-width: 0; font-size: 0.72rem; font-weight: 620; }
+  .font-option-sample { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.45rem; min-width: 0; overflow: hidden; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.25; }
   .font-option-sample > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .editor-glyphs { color: var(--text-primary); font-size: 0.85rem; }
   .preview-glyphs { color: var(--text-primary); font-size: 0.92rem; font-weight: 650; }
