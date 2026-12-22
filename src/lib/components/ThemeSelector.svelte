@@ -160,7 +160,7 @@
   .theme-picker {
     position: relative;
     flex: none;
-    z-index: 30;
+    z-index: 50;
   }
 
   .theme-trigger {

@@ -7,6 +7,7 @@
   let root = $state<HTMLDivElement>();
   let trigger = $state<HTMLButtonElement>();
   let menu = $state<HTMLDivElement>();
+  let menuPosition = $state('');
   const options: { value: ThemeTransitionPreference; label: string; detail: string }[] = [
     { value: 'simple', label: 'Simple', detail: 'No animation' },
     { value: 'soft', label: 'Soft', detail: 'Gentle color transition' },
@@ -16,7 +17,18 @@
     { value: 'layered', label: 'Layered', detail: 'Surfaces transition in sequence' },
   ];
   const selected = $derived(options.find((option) => option.value === value) ?? options[0]);
-  async function openMenu(): Promise<void> { open = true; await tick(); menu?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus(); }
+  async function openMenu(): Promise<void> {
+    open = true;
+    await tick();
+    const bounds = trigger?.getBoundingClientRect();
+    if (bounds) {
+      const top = bounds.bottom + 7;
+      const right = Math.max(8, window.innerWidth - bounds.right);
+      const maxHeight = Math.max(120, window.innerHeight - top - 12);
+      menuPosition = `top: ${top}px; right: ${right}px; max-height: ${maxHeight}px;`;
+    }
+    menu?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+  }
   async function closeMenu(restoreFocus = false): Promise<void> { open = false; if (restoreFocus) { await tick(); trigger?.focus(); } }
   function toggleMenu(): void { if (open) void closeMenu(); else void openMenu(); }
   function choose(next: ThemeTransitionPreference): void { onchange(next); void closeMenu(true); }
@@ -43,7 +55,7 @@
     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg>
   </button>
   {#if open}
-    <div bind:this={menu} class="transition-menu" role="menu" aria-label="Theme transition" onkeydown={onMenuKeydown}>
+    <div bind:this={menu} class="transition-menu" style={menuPosition} role="menu" aria-label="Theme transition" onkeydown={onMenuKeydown}>
       {#each options as option (option.value)}
         <button type="button" role="menuitemradio" aria-checked={value === option.value} data-transition-option class="transition-option" onclick={() => choose(option.value)}>
           <span class="transition-check" aria-hidden="true">
@@ -56,11 +68,11 @@
   {/if}
 </div>
 <style>
-  .transition-picker { position: relative; flex: none; z-index: 30; }
+  .transition-picker { position: relative; flex: none; z-index: 20; }
   .transition-trigger { display: inline-flex; min-width: 13.5rem; align-items: center; justify-content: space-between; gap: .8rem; padding: .34rem .55rem .34rem .7rem; color: var(--text-secondary); background: var(--surface-floating); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); box-shadow: inset 0 1px 0 var(--glass-highlight); font: inherit; cursor: pointer; transition: color 120ms ease, border-color 120ms ease, background 120ms ease; }
   .transition-trigger:hover, .transition-trigger[aria-expanded='true'] { color: var(--text-primary); background: var(--state-hover); border-color: var(--border-strong); }
   .transition-trigger svg { width: .72rem; height: .72rem; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: .72; }
-  .transition-menu { position: absolute; top: calc(100% + .45rem); right: 0; z-index: 100; width: 16rem; max-height: 19rem; overflow-y: auto; padding: .32rem; color: var(--text-primary); background: var(--surface-floating); border: 1px solid var(--border-strong); border-radius: .72rem; box-shadow: var(--shadow-floating); -webkit-backdrop-filter: blur(18px) saturate(115%); backdrop-filter: blur(18px) saturate(115%); }
+  .transition-menu { position: fixed; z-index: 1000; width: 16rem; max-height: 19rem; overflow-y: auto; padding: .32rem; color: var(--text-primary); background: var(--surface-floating); border: 1px solid var(--border-strong); border-radius: .72rem; box-shadow: var(--shadow-floating); -webkit-backdrop-filter: blur(18px) saturate(115%); backdrop-filter: blur(18px) saturate(115%); }
   .transition-option { width: 100%; display: flex; align-items: center; gap: .55rem; padding: .48rem .5rem; color: var(--text-secondary); background: transparent; border: 1px solid transparent; border-radius: .42rem; text-align: left; font: inherit; cursor: pointer; }
   .transition-option:hover, .transition-option:focus-visible, .transition-option[aria-checked='true'] { color: var(--text-primary); background: var(--state-hover); }
   .transition-option[aria-checked='true'] { border-color: var(--border-subtle); }
