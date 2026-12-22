@@ -2144,6 +2144,9 @@ html[data-theme='dark'] .theme-picker .theme-menu {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-floating);
+  /* Avoid nested backdrop-filter creating a backdrop root over the modal scrim. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 html[data-theme='dark'] .theme-picker .theme-trigger:hover,
