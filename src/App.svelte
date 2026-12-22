@@ -1074,7 +1074,7 @@
               />
               <label class="font-size-control">
                 <span>Editor size</span>
-                <output>{draftFontSize}px</output>
+                <span class="font-size-value">{draftFontSize}px</span>
                 <input type="range" min="10" max="32" step="1" value={draftFontSize}
                   oninput={(event) => (draftFontSize = Number(event.currentTarget.value))} />
               </label>

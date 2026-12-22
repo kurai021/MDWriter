@@ -20,7 +20,7 @@ describe('FontSelector', () => {
     expect(screen.getByText('Commit Mono')).toBeTruthy();
     expect(screen.getByText('Recursive Mono')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Commit Mono/ }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText('# Una página en blanco')).toBeTruthy();
+    expect(screen.getAllByText('# Una página en blanco')).toHaveLength(4);
 
     await fireEvent.click(screen.getByRole('button', { name: /DM Mono/ }));
     expect(onchange).toHaveBeenCalledWith('dm-mono');
