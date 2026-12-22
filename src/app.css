@@ -1789,3 +1789,50 @@ html[data-theme='light'][data-syntax-colors='true'] {
   --syntax-property: #806b4c;
   --syntax-punctuation: var(--text-secondary);
 }
+
+
+/* Keep the file actions visible in the light editorial chrome. */
+html[data-theme='light'] .topbar .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  opacity: 1;
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button:hover:not(:disabled),
+html[data-theme='light'] .topbar .file-actions .icon-button:focus-visible {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button:disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
