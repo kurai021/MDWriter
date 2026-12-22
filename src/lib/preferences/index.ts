@@ -9,6 +9,7 @@ export {
   type LayoutMode,
   type Preferences,
   type ThemePreference,
+  type ThemeTransitionPreference,
   type WritingMode,
 } from './Preferences';
 export { PreferencesService, parsePreferences } from './PreferencesService';

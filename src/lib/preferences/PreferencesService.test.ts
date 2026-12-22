@@ -65,6 +65,22 @@ describe('PreferencesService', () => {
     });
   });
 
+  it('validates and persists theme transition preferences', async () => {
+    expect(parsePreferences({}).themeTransition).toBe('simple');
+    expect(parsePreferences({ themeTransition: 'invalid' }).themeTransition).toBe('simple');
+    expect(parsePreferences({ themeTransition: 'circular' }).themeTransition).toBe('circular');
+
+    const platform = new MemoryPlatform();
+    const service = new PreferencesService(platform);
+    await service.ready;
+    await service.update({ themeTransition: 'layered' });
+    await service.flush();
+
+    const reloaded = new PreferencesService(platform);
+    await reloaded.ready;
+    expect(reloaded.getSnapshot().themeTransition).toBe('layered');
+  });
+
   it('accepts explicit syntax color preferences', () => {
     expect(parsePreferences({ syntaxColors: false }).syntaxColors).toBe(false);
     expect(parsePreferences({ syntaxColors: true }).syntaxColors).toBe(true);

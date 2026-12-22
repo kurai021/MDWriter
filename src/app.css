@@ -2262,3 +2262,65 @@ html[data-theme='dark'][data-syntax-colors='true'] {
   --syntax-property: #d8c596;
   --syntax-punctuation: var(--text-secondary);
 }
+
+
+/* HANJI — optional theme transitions. Reduced motion always wins. */
+html[data-theme-transition-active='true'][data-theme-transition='soft'] body,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .topbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .tabbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .statusbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .preview-shell,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog-footer {
+  transition: background-color 420ms ease, color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered'] body,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .preview-shell {
+  transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1), color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .topbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .tabbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .statusbar {
+  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, border-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog-footer {
+  transition: background-color 360ms ease 170ms, color 360ms ease 170ms, border-color 360ms ease 170ms;
+}
+
+@keyframes hanji-theme-circular-reveal {
+  from { clip-path: circle(0 at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)); }
+  to { clip-path: circle(160vmax at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)); }
+}
+
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  animation: hanji-theme-circular-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.theme-motion-note {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transition-active] *,
+  html[data-theme-transition-active] *::before,
+  html[data-theme-transition-active] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}

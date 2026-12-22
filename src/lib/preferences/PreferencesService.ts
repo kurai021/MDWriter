@@ -85,6 +85,9 @@ export function parsePreferences(value: unknown): Preferences {
       candidate.theme === 'light' || candidate.theme === 'dark'
         ? candidate.theme
         : 'system',
+    themeTransition: isThemeTransition(candidate.themeTransition)
+      ? candidate.themeTransition
+      : 'simple',
     syntaxColors: candidate.syntaxColors !== false,
     spellcheckEnabled: candidate.spellcheckEnabled === true,
     spellcheckLanguage: candidate.spellcheckLanguage === 'en' ? 'en' : 'es',
@@ -147,4 +150,8 @@ function isEditorFont(value: unknown): value is Preferences['editorFont'] {
 
 function isReadingFont(value: unknown): value is Preferences['readingFont'] {
   return value === 'literata' || value === 'source-serif-4' || value === 'alegreya';
+}
+
+function isThemeTransition(value: unknown): value is Preferences['themeTransition'] {
+  return value === 'simple' || value === 'soft' || value === 'circular' || value === 'layered';
 }

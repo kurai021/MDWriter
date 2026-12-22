@@ -55,6 +55,7 @@
     EDITOR_FONT_OPTIONS,
     READING_FONT_OPTIONS,
     type ThemePreference,
+    type ThemeTransitionPreference,
     type WritingMode,
   } from './lib/preferences';
 
@@ -349,6 +350,10 @@
 
   function setTheme(theme: ThemePreference): void {
     void preferencesService.update({ theme });
+  }
+
+  function setThemeTransition(themeTransition: ThemeTransitionPreference): void {
+    void preferencesService.update({ themeTransition });
   }
 
   function toggleTheme(): void {
@@ -895,9 +900,64 @@
     ).matches;
     const theme =
       prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme;
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.syntaxColors = String(prefs.syntaxColors);
-    document.documentElement.style.colorScheme = theme;
+    const root = document.documentElement;
+    const previousTheme = root.dataset.theme;
+    const updateTheme = () => {
+      root.dataset.theme = theme;
+      root.dataset.syntaxColors = String(prefs.syntaxColors);
+      root.style.colorScheme = theme;
+    };
+
+    if (!previousTheme || previousTheme === theme) {
+      updateTheme();
+      return;
+    }
+
+    const reducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const transition = reducedMotion ? 'simple' : prefs.themeTransition;
+
+    if (transition === 'simple') {
+      updateTheme();
+      return;
+    }
+
+    if (transition === 'circular') {
+      const transitionDocument = document as Document & {
+        startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+      };
+      if (transitionDocument.startViewTransition) {
+        const trigger = document.querySelector<HTMLElement>('.theme-picker .theme-trigger');
+        const bounds = trigger?.getBoundingClientRect();
+        const x = bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
+        const y = bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
+        root.style.setProperty('--theme-reveal-x', `${x}px`);
+        root.style.setProperty('--theme-reveal-y', `${y}px`);
+        try {
+          const view = transitionDocument.startViewTransition(updateTheme);
+          const clearRevealOrigin = () => {
+            root.style.removeProperty('--theme-reveal-x');
+            root.style.removeProperty('--theme-reveal-y');
+          };
+          void view.finished.then(clearRevealOrigin, clearRevealOrigin);
+          return;
+        } catch {
+          // Older or partially implemented WebViews fall back to the soft transition.
+        }
+      }
+    }
+
+    const effectiveTransition = transition === 'circular' ? 'soft' : transition;
+    root.dataset.themeTransition = effectiveTransition;
+    root.dataset.themeTransitionActive = 'true';
+    updateTheme();
+    window.setTimeout(() => {
+      if (root.dataset.themeTransition === effectiveTransition) {
+        delete root.dataset.themeTransitionActive;
+        delete root.dataset.themeTransition;
+      }
+    }, effectiveTransition === 'layered' ? 760 : 560);
   }
 
   onMount(() => {
@@ -1109,6 +1169,21 @@
                   <span>Theme</span>
                   <ThemeSelector value={prefs.theme} onchange={setTheme} />
                 </label>
+                <label class="settings-field">
+                  <span>Theme transition</span>
+                  <select
+                    value={prefs.themeTransition}
+                    onchange={(event) => setThemeTransition(event.currentTarget.value as ThemeTransitionPreference)}
+                  >
+                    <option value="simple">Simple · No animation</option>
+                    <option value="soft">Soft · Gentle fade</option>
+                    <option value="circular">Circular · Radial reveal</option>
+                    <option value="layered">Layered · Surfaces in sequence</option>
+                  </select>
+                </label>
+                <p class="theme-motion-note">
+                  Reduced motion is respected automatically. When enabled by your system, HANJI uses the simple transition.
+                </p>
               </section>
             {:else if preferencesTab === 'typography'}
               <section class="settings-section preferences-panel-section">

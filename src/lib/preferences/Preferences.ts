@@ -2,6 +2,7 @@ import type { CommandContext } from '../commands/CommandRegistry';
 
 export type LayoutMode = 'split' | 'editor';
 export type ThemePreference = 'system' | 'light' | 'dark';
+export type ThemeTransitionPreference = 'simple' | 'soft' | 'circular' | 'layered';
 export type EditorFontPreference =
   'commit-mono' | 'recursive-mono' | 'ibm-plex-mono' | 'dm-mono';
 export type ReadingFontPreference = 'literata' | 'source-serif-4' | 'alegreya';
@@ -23,6 +24,7 @@ export interface Preferences {
   editorFont: EditorFontPreference;
   readingFont: ReadingFontPreference;
   theme: ThemePreference;
+  themeTransition: ThemeTransitionPreference;
   syntaxColors: boolean;
   spellcheckEnabled: boolean;
   spellcheckLanguage: 'en' | 'es';
@@ -71,7 +73,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   editorFont: 'commit-mono',
   readingFont: 'literata',
   theme: 'system',
-  syntaxColors: true,
+  themeTransition: 'simple',
+  syntaxColors: true;
   spellcheckEnabled: false,
   spellcheckLanguage: 'es',
   keymapOverrides: [],
