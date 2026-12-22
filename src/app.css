@@ -1856,3 +1856,406 @@ html[data-theme='light'] .preferences-dialog .preferences-done:focus-visible {
   outline: 2px solid var(--hanji-terracotta-foreground);
   outline-offset: 3px;
 }
+
+
+/* HANJI — dark theme refinement: matte graphite, quiet layers, readable ink. */
+html[data-theme='dark'] {
+  --canvas: #17191b;
+  --surface-workspace: #202326;
+  --surface-preview: #25282b;
+  --surface-chrome: #1d2022;
+  --surface-chrome-fallback: #1d2022;
+  --surface-floating: #292d30;
+  --surface-floating-fallback: #292d30;
+  --surface-tab-active: #25282b;
+  --surface-inset: rgb(243 240 233 / 5%);
+
+  --border-subtle: rgb(243 240 233 / 9%);
+  --border-strong: rgb(243 240 233 / 16%);
+  --text-primary: #e8e6e0;
+  --text-secondary: #b5b5af;
+  --text-muted: #92948f;
+  --state-hover: rgb(243 240 233 / 5%);
+  --state-active: rgb(243 240 233 / 9%);
+  --selection: rgb(8 126 139 / 25%);
+  --active-line: rgb(8 126 139 / 8%);
+  --focus-ring: rgb(193 118 90 / 72%);
+  --error: #e6a39a;
+
+  --hanji-terracotta-foreground: #d18a6e;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 20%);
+  --hanji-teal-foreground: #55b4bd;
+  --hanji-teal-subtle: rgb(8 126 139 / 20%);
+  --hanji-sage-foreground: #8cbd87;
+  --hanji-sage-subtle: rgb(107 163 104 / 18%);
+  --hanji-stone-line: rgb(154 155 150 / 24%);
+  --hanji-stone-detail: rgb(154 155 150 / 38%);
+
+  --glass-highlight: transparent;
+  --glass-edge: var(--border-subtle);
+  --glass-top-light: transparent;
+  --glass-bottom-shade: transparent;
+  --shadow-chrome: 0 1px 2px rgb(0 0 0 / 18%);
+  --shadow-floating: 0 14px 36px rgb(0 0 0 / 34%);
+  --shadow-palette: 0 20px 52px rgb(0 0 0 / 42%);
+
+  --hanji-color-action: var(--hanji-terracotta-foreground);
+  --hanji-color-information: var(--hanji-teal-foreground);
+  --hanji-color-success: var(--hanji-sage-foreground);
+}
+
+html[data-theme='dark'] body {
+  background: var(--canvas);
+  background-image: none;
+  background-attachment: initial;
+}
+
+html[data-theme='dark'] body::before,
+html[data-theme='dark'] body::after,
+html[data-theme='dark'] .decoration {
+  display: none;
+}
+
+html[data-theme='dark'] .split-view {
+  position: relative;
+  isolation: isolate;
+  background: var(--canvas);
+  background-image: none;
+}
+
+html[data-theme='dark'] .split-view .split-pane {
+  background: transparent;
+}
+
+html[data-theme='dark'] .split-view .divider {
+  background: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .split-view .divider:hover,
+html[data-theme='dark'] .split-view .divider:focus-visible {
+  background: var(--hanji-teal-subtle);
+  box-shadow: inset 1px 0 0 var(--hanji-teal-foreground);
+}
+
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-workspace);
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .preview-shell {
+  background: var(--surface-preview);
+}
+
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::before,
+html[data-theme='dark'] .preview-shell::after {
+  display: none;
+}
+
+html[data-theme='dark'] .editor-host .cm-editor,
+html[data-theme='dark'] .editor-host .cm-scroller,
+html[data-theme='dark'] .editor-host .cm-content,
+html[data-theme='dark'] .editor-host .cm-gutters,
+html[data-theme='dark'] .preview-shell .preview {
+  background: transparent !important;
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .editor-host .cm-gutters {
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+html[data-theme='dark'] .editor-host .cm-activeLine,
+html[data-theme='dark'] .editor-host .cm-activeLineGutter {
+  background: var(--active-line);
+}
+
+html[data-theme='dark'] .editor-host .cm-cursor {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preview-shell .preview {
+  line-height: 1.76;
+  letter-spacing: 0;
+}
+
+html[data-theme='dark'] .preview-shell .preview h1,
+html[data-theme='dark'] .preview-shell .preview h2,
+html[data-theme='dark'] .preview-shell .preview h3,
+html[data-theme='dark'] .preview-shell .preview h4,
+html[data-theme='dark'] .preview-shell .preview h5,
+html[data-theme='dark'] .preview-shell .preview h6 {
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+html[data-theme='dark'] .preview-shell .preview h1 {
+  border-bottom-color: var(--border-strong);
+}
+
+html[data-theme='dark'] .preview-shell .preview a {
+  color: var(--hanji-teal-foreground);
+  text-decoration-color: rgb(85 180 189 / 42%);
+}
+
+html[data-theme='dark'] .preview-shell .preview blockquote {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preview-shell .preview pre {
+  color: var(--text-primary);
+  background: rgb(0 0 0 / 18%);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .preview-shell .preview :not(pre) > code {
+  background: rgb(243 240 233 / 7%);
+}
+
+html[data-theme='dark'] .preview-shell .preview th {
+  color: var(--text-primary);
+  background: var(--hanji-teal-subtle);
+}
+
+html[data-theme='dark'] .preview-shell .preview hr {
+  border-top-color: var(--border-strong);
+}
+
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] .sidebar,
+html[data-theme='dark'] .tabbar,
+html[data-theme='dark'] .statusbar,
+html[data-theme='dark'] .file-error {
+  background: var(--surface-chrome);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-chrome);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'] :where(
+  .topbar,
+  .sidebar,
+  .tabbar,
+  .statusbar,
+  .file-error
+)::before {
+  display: none;
+}
+
+html[data-theme='dark'] .tabbar .tab {
+  border-right-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .tabbar .tab.active {
+  color: var(--text-primary);
+  background: var(--surface-tab-active);
+  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .tabbar .tab.active .tab-label {
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .tabbar .close:hover,
+html[data-theme='dark'] .tabbar .new-tab:hover {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .sidebar-tabs {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .sidebar-tabs button.active {
+  color: var(--text-primary);
+  background: var(--surface-tab-active);
+  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .outline-entry.active {
+  color: var(--text-primary);
+  background: var(--hanji-terracotta-subtle);
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .outline-entry:hover,
+html[data-theme='dark'] .outline-entry:focus-visible {
+  background: var(--state-hover);
+}
+
+html[data-theme='dark'] .command-palette,
+html[data-theme='dark'] .quick-open,
+html[data-theme='dark'] .help-dialog,
+html[data-theme='dark'] .close-dialog,
+html[data-theme='dark'] .preferences-dialog {
+  color: var(--text-primary);
+  background: var(--surface-floating);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-palette);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'] :where(
+  .command-palette,
+  .quick-open,
+  .help-dialog,
+  .close-dialog
+)::before {
+  display: none;
+}
+
+html[data-theme='dark'] .command-palette::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+
+html[data-theme='dark'] .command-palette .search-row,
+html[data-theme='dark'] .preferences-dialog-header,
+html[data-theme='dark'] .preferences-dialog-footer {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .command-palette .results button.selected {
+  background: var(--hanji-teal-subtle);
+}
+
+html[data-theme='dark'] .theme-picker .theme-trigger,
+html[data-theme='dark'] .theme-picker .theme-menu,
+html[data-theme='dark'] .settings-field select,
+html[data-theme='dark'] .dictionary-add input,
+html[data-theme='dark'] .dictionary-search,
+html[data-theme='dark'] .editor-size-number {
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .theme-picker .theme-menu {
+  background: var(--surface-floating);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-floating);
+}
+
+html[data-theme='dark'] .theme-picker .theme-trigger:hover,
+html[data-theme='dark'] .theme-picker .theme-trigger[aria-expanded='true'],
+html[data-theme='dark'] .theme-picker .theme-option:hover,
+html[data-theme='dark'] .theme-picker .theme-option:focus-visible,
+html[data-theme='dark'] .theme-picker .theme-option[aria-checked='true'] {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .preferences-tabs {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .preferences-tabs button.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preferences-dialog-footer {
+  background: var(--surface-floating);
+}
+
+html[data-theme='dark'] .settings-field select:focus-visible,
+html[data-theme='dark'] .dictionary-add input:focus-visible,
+html[data-theme='dark'] .dictionary-search:focus-visible,
+html[data-theme='dark'] .editor-size-number:focus-visible {
+  border-color: var(--hanji-teal-foreground);
+}
+
+html[data-theme='dark'] .dictionary-word-list li {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .dictionary-word-list button {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .editor-size-controls input[type='range'] {
+  accent-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .topbar .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  opacity: 1;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button:hover:not(:disabled),
+html[data-theme='dark'] .topbar .file-actions .icon-button:focus-visible {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button:disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html[data-theme='dark'] .preferences-dialog .preferences-done {
+  color: #fff;
+  background: var(--hanji-brand-terracotta);
+  border-color: var(--hanji-brand-terracotta);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+}
+
+html[data-theme='dark'] .preferences-dialog .preferences-done:hover {
+  background: #a94f32;
+  border-color: #a94f32;
+}
+
+html[data-theme='dark'][data-syntax-colors='true'] {
+  --syntax-heading: #d18a6e;
+  --syntax-link: #55b4bd;
+  --syntax-code: #8cbd87;
+  --syntax-list: #d6b77d;
+  --syntax-keyword: #d3a5c9;
+  --syntax-string: #b2d195;
+  --syntax-number: #e4b984;
+  --syntax-function: #93c7d0;
+  --syntax-type: #a0cec3;
+  --syntax-property: #d8c596;
+  --syntax-punctuation: var(--text-secondary);
+}
