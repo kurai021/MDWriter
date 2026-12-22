@@ -1836,3 +1836,23 @@ html[data-theme='light'] .topbar .file-actions .icon-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+
+/* The preferences exit is the clear final action in the light theme. */
+html[data-theme='light'] .preferences-dialog .preferences-done {
+  color: #fff;
+  background: var(--hanji-brand-terracotta);
+  border-color: var(--hanji-brand-terracotta);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgb(32 35 38 / 12%);
+}
+
+html[data-theme='light'] .preferences-dialog .preferences-done:hover {
+  background: #a94f32;
+  border-color: #a94f32;
+}
+
+html[data-theme='light'] .preferences-dialog .preferences-done:focus-visible {
+  outline: 2px solid var(--hanji-terracotta-foreground);
+  outline-offset: 3px;
+}
