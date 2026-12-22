@@ -81,7 +81,9 @@
 
   let snapshot = $state<DocumentManagerSnapshot>(manager.getSnapshot());
   let prefs = $state<Preferences>(DEFAULT_PREFERENCES);
-  let preferencesTab = $state<'appearance' | 'typography' | 'editor'>('appearance');
+  let preferencesTab = $state<'appearance' | 'typography' | 'editor'>(
+    'appearance',
+  );
   let dictionarySearch = $state('');
   let dictionaryEntry = $state('');
   let dictionaryError = $state('');
@@ -275,7 +277,8 @@
     const current = tabs.indexOf(preferencesTab);
     let next: number | null = null;
     if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
-    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'ArrowLeft')
+      next = (current - 1 + tabs.length) % tabs.length;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = tabs.length - 1;
     if (next === null) return;
@@ -295,12 +298,16 @@
   }
 
   function setFontSize(size: number): void {
-    void preferencesService.update({ fontSize: Math.min(32, Math.max(10, size)) });
+    void preferencesService.update({
+      fontSize: Math.min(32, Math.max(10, size)),
+    });
   }
 
   const filteredPersonalWords = $derived(
     personalWords.filter((word) =>
-      word.toLocaleLowerCase().includes(dictionarySearch.trim().toLocaleLowerCase()),
+      word
+        .toLocaleLowerCase()
+        .includes(dictionarySearch.trim().toLocaleLowerCase()),
     ),
   );
 
@@ -314,7 +321,8 @@
         dictionaryError = '';
         editorCommands.refreshSpellcheckNow();
       } else {
-        dictionaryError = 'Enter a valid word that is not already in the dictionary.';
+        dictionaryError =
+          'Enter a valid word that is not already in the dictionary.';
       }
     } catch (error) {
       dictionaryError = errorMessage(error);
@@ -353,7 +361,9 @@
     void preferencesService.update({ theme });
   }
 
-  function setThemeTransition(themeTransition: ThemeTransitionPreference): void {
+  function setThemeTransition(
+    themeTransition: ThemeTransitionPreference,
+  ): void {
     void preferencesService.update({ themeTransition });
   }
 
@@ -924,19 +934,38 @@
       return;
     }
 
-    if (transition === 'circular' || transition === 'circular-top-right' || transition === 'crossfade') {
+    if (
+      transition === 'circular' ||
+      transition === 'circular-top-right' ||
+      transition === 'crossfade'
+    ) {
       const transitionDocument = document as Document & {
-        startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+        startViewTransition?: (callback: () => void) => {
+          finished: Promise<void>;
+        };
       };
       if (transitionDocument.startViewTransition) {
-        const trigger = document.querySelector<HTMLElement>('.theme-picker .theme-trigger');
+        const trigger = document.querySelector<HTMLElement>(
+          '.theme-picker .theme-trigger',
+        );
         const bounds = trigger?.getBoundingClientRect();
         const fromCorner = transition === 'circular-top-right';
-        const x = fromCorner ? window.innerWidth : bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
-        const y = fromCorner ? 0 : bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
+        const x = fromCorner
+          ? window.innerWidth
+          : bounds
+            ? bounds.left + bounds.width / 2
+            : window.innerWidth / 2;
+        const y = fromCorner
+          ? 0
+          : bounds
+            ? bounds.top + bounds.height / 2
+            : window.innerHeight / 2;
         root.style.setProperty('--theme-reveal-x', `${x}px`);
         root.style.setProperty('--theme-reveal-y', `${y}px`);
-        root.style.setProperty('--theme-transition-duration', transition === 'crossfade' ? '520ms' : '1040ms');
+        root.style.setProperty(
+          '--theme-transition-duration',
+          transition === 'crossfade' ? '520ms' : '1040ms',
+        );
         root.dataset.themeViewTransition = transition;
         try {
           const view = transitionDocument.startViewTransition(updateTheme);
@@ -957,16 +986,24 @@
       }
     }
 
-    const effectiveTransition = transition === 'circular' || transition === 'circular-top-right' || transition === 'crossfade' ? 'soft' : transition;
+    const effectiveTransition =
+      transition === 'circular' ||
+      transition === 'circular-top-right' ||
+      transition === 'crossfade'
+        ? 'soft'
+        : transition;
     root.dataset.themeTransition = effectiveTransition;
     root.dataset.themeTransitionActive = 'true';
     updateTheme();
-    window.setTimeout(() => {
-      if (root.dataset.themeTransition === effectiveTransition) {
-        delete root.dataset.themeTransitionActive;
-        delete root.dataset.themeTransition;
-      }
-    }, effectiveTransition === 'layered' ? 760 : 560);
+    window.setTimeout(
+      () => {
+        if (root.dataset.themeTransition === effectiveTransition) {
+          delete root.dataset.themeTransitionActive;
+          delete root.dataset.themeTransition;
+        }
+      },
+      effectiveTransition === 'layered' ? 760 : 560,
+    );
   }
 
   onMount(() => {
@@ -982,7 +1019,9 @@
       if (event.key !== 'Escape' || !preferencesOpen) return;
       event.preventDefault();
       closePreferences();
-      document.querySelector<HTMLButtonElement>('.topbar-settings-trigger')?.focus();
+      document
+        .querySelector<HTMLButtonElement>('.topbar-settings-trigger')
+        ?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
@@ -1138,7 +1177,9 @@
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
-            <path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z" />
+            <path
+              d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"
+            />
           </svg>
         </button>
       </div>
@@ -1146,125 +1187,272 @@
   {/if}
 
   {#if preferencesOpen}
-      <div class="preferences-overlay" role="presentation" onclick={(event) => {
+    <div
+      class="preferences-overlay"
+      role="presentation"
+      onclick={(event) => {
         if (event.target === event.currentTarget) closePreferences();
-      }}>
-        <section
-          class="preferences-dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="preferences-title"
-        >
-          <header class="preferences-dialog-header">
-            <div>
-              <p class="preferences-eyebrow">HANJI</p>
-              <h2 id="preferences-title">Preferences</h2>
-            </div>
-            <button type="button" class="preferences-close" aria-label="Close preferences" onclick={closePreferences}>×</button>
-          </header>
-          <nav class="preferences-tabs" role="tablist" aria-label="Preference categories" onkeydown={handlePreferencesTabKeydown}>
-            <button type="button" role="tab" id="preferences-tab-appearance" aria-selected={preferencesTab === 'appearance'} aria-controls="preferences-panel" class:active={preferencesTab === 'appearance'} onclick={() => (preferencesTab = 'appearance')}>Appearance</button>
-            <button type="button" role="tab" id="preferences-tab-typography" aria-selected={preferencesTab === 'typography'} aria-controls="preferences-panel" class:active={preferencesTab === 'typography'} onclick={() => (preferencesTab = 'typography')}>Typography</button>
-            <button type="button" role="tab" id="preferences-tab-editor" aria-selected={preferencesTab === 'editor'} aria-controls="preferences-panel" class:active={preferencesTab === 'editor'} onclick={() => (preferencesTab = 'editor')}>Editor</button>
-          </nav>
-          <div class="preferences-dialog-content" id="preferences-panel" role="tabpanel" aria-labelledby={'preferences-tab-' + preferencesTab}>
-            {#if preferencesTab === 'appearance'}
-              <section class="settings-section preferences-panel-section">
-                <div class="preferences-section-heading">
-                  <h3>Appearance</h3>
-                  <p>Choose the atmosphere of your writing space.</p>
-                </div>
-                <label class="settings-field">
-                  <span>Theme</span>
-                  <ThemeSelector value={prefs.theme} onchange={setTheme} />
-                </label>
-                <label class="settings-field">
-                  <span>Theme transition</span>
-                  <ThemeTransitionSelector value={prefs.themeTransition} onchange={setThemeTransition} />
-                </label>
-                <p class="theme-motion-note">
-                  Reduced motion is respected automatically. When enabled by your system, HANJI uses the simple transition.
-                </p>
-              </section>
-            {:else if preferencesTab === 'typography'}
-              <section class="settings-section preferences-panel-section">
-                <div class="preferences-section-heading">
-                  <h3>Typography</h3>
-                  <p>Choose the voice of your editor and reading view.</p>
-                </div>
-                <FontSelector
-                  label="Editor"
-                  kind="editor"
-                  value={prefs.editorFont}
-                  options={EDITOR_FONT_OPTIONS}
-                  sample="The quick brown fox · Una página"
-                  onchange={(value) => setEditorFont(value as EditorFontPreference)}
-                />
-                <FontSelector
-                  label="Preview"
-                  kind="preview"
-                  value={prefs.readingFont}
-                  options={READING_FONT_OPTIONS}
-                  sample="Una página en blanco · pensar"
-                  onchange={(value) => setReadingFont(value as ReadingFontPreference)}
-                />
-                <div class="editor-size-setting">
-                  <div class="editor-size-heading">
-                    <label for="editor-font-size">Editor size</label>
-                    <output for="editor-font-size">{prefs.fontSize}px</output>
-                  </div>
-                  <div class="editor-size-controls">
-                    <button type="button" aria-label="Decrease editor font size" disabled={prefs.fontSize <= 10} onclick={() => setFontSize(prefs.fontSize - 1)}>−</button>
-                    <input id="editor-font-size" type="range" min="10" max="32" step="1" value={prefs.fontSize} oninput={(event) => setFontSize(Number(event.currentTarget.value))} />
-                    <button type="button" aria-label="Increase editor font size" disabled={prefs.fontSize >= 32} onclick={() => setFontSize(prefs.fontSize + 1)}>+</button>
-                    <input class="editor-size-number" type="number" min="10" max="32" step="1" aria-label="Editor font size in pixels" value={prefs.fontSize} onchange={(event) => setFontSize(Number(event.currentTarget.value))} />
-                  </div>
-                </div>
-              </section>
-            {:else}
-              <section class="settings-section preferences-panel-section">
-                <div class="preferences-section-heading">
-                  <h3>Editor</h3>
-                  <p>Spelling and personal vocabulary.</p>
-                </div>
-                <label class="settings-check">
-                  <input type="checkbox" checked={prefs.spellcheckEnabled} onchange={(event) => setSpellcheckEnabled(event.currentTarget.checked)} />
-                  <span>Spellcheck<small>Experimental</small></span>
-                </label>
-                <label class="settings-field">
-                  <span>Language</span>
-                  <select value={prefs.spellcheckLanguage} disabled={!prefs.spellcheckEnabled} onchange={(event) => setSpellcheckLanguage(event.currentTarget.value as 'en' | 'es')}>
-                    <option value="es">Español</option>
-                    <option value="en">English (UK)</option>
-                  </select>
-                </label>
-                <div class="dictionary-panel">
-                  <div class="dictionary-heading">
-                    <div><h3>Personal dictionary</h3><span>{personalWords.length} {personalWords.length === 1 ? 'word' : 'words'} · shared across languages</span></div>
-                  </div>
-                  <form class="dictionary-add" onsubmit={(event) => { event.preventDefault(); void addPersonalWord(); }}>
-                    <input aria-label="Add a word" placeholder="Add a word…" bind:value={dictionaryEntry} />
-                    <button type="submit" disabled={!dictionaryEntry.trim()}>Add</button>
-                  </form>
-                  {#if dictionaryError}<p class="dictionary-error" role="alert">{dictionaryError}</p>{/if}
-                  <input class="dictionary-search" type="search" aria-label="Search personal dictionary" placeholder="Filter saved words…" bind:value={dictionarySearch} />
-                  <ul class="dictionary-word-list">
-                    {#each filteredPersonalWords as word (word)}
-                      <li><span>{word}</span><button type="button" aria-label={'Remove ' + word} onclick={() => void removePersonalWord(word)}>Remove</button></li>
-                    {:else}
-                      <li class="dictionary-empty">{dictionarySearch ? 'No matching words.' : 'No words saved yet. Add one above or from the editor.'}</li>
-                    {/each}
-                  </ul>
-                </div>
-              </section>
-            {/if}
+      }}
+    >
+      <section
+        class="preferences-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="preferences-title"
+      >
+        <header class="preferences-dialog-header">
+          <div>
+            <p class="preferences-eyebrow">HANJI</p>
+            <h2 id="preferences-title">Preferences</h2>
           </div>
-          <footer class="preferences-dialog-footer">
-            <span>Changes are saved automatically.</span>
-            <button type="button" class="preferences-done" onclick={closePreferences}>Done</button>
-          </footer>
-        </section>
-      </div>
+          <button
+            type="button"
+            class="preferences-close"
+            aria-label="Close preferences"
+            onclick={closePreferences}
+          >
+            ×
+          </button>
+        </header>
+        <nav
+          class="preferences-tabs"
+          role="tablist"
+          aria-label="Preference categories"
+          onkeydown={handlePreferencesTabKeydown}
+        >
+          <button
+            type="button"
+            role="tab"
+            id="preferences-tab-appearance"
+            aria-selected={preferencesTab === 'appearance'}
+            aria-controls="preferences-panel"
+            class:active={preferencesTab === 'appearance'}
+            onclick={() => (preferencesTab = 'appearance')}
+          >
+            Appearance
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="preferences-tab-typography"
+            aria-selected={preferencesTab === 'typography'}
+            aria-controls="preferences-panel"
+            class:active={preferencesTab === 'typography'}
+            onclick={() => (preferencesTab = 'typography')}
+          >
+            Typography
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="preferences-tab-editor"
+            aria-selected={preferencesTab === 'editor'}
+            aria-controls="preferences-panel"
+            class:active={preferencesTab === 'editor'}
+            onclick={() => (preferencesTab = 'editor')}
+          >
+            Editor
+          </button>
+        </nav>
+        <div
+          class="preferences-dialog-content"
+          id="preferences-panel"
+          role="tabpanel"
+          aria-labelledby={'preferences-tab-' + preferencesTab}
+        >
+          {#if preferencesTab === 'appearance'}
+            <section class="settings-section preferences-panel-section">
+              <div class="preferences-section-heading">
+                <h3>Appearance</h3>
+                <p>Choose the atmosphere of your writing space.</p>
+              </div>
+              <label class="settings-field">
+                <span>Theme</span>
+                <ThemeSelector value={prefs.theme} onchange={setTheme} />
+              </label>
+              <label class="settings-field">
+                <span>Theme transition</span>
+                <ThemeTransitionSelector
+                  value={prefs.themeTransition}
+                  onchange={setThemeTransition}
+                />
+              </label>
+              <p class="theme-motion-note">
+                Reduced motion is respected automatically. When enabled by your
+                system, HANJI uses the simple transition.
+              </p>
+            </section>
+          {:else if preferencesTab === 'typography'}
+            <section class="settings-section preferences-panel-section">
+              <div class="preferences-section-heading">
+                <h3>Typography</h3>
+                <p>Choose the voice of your editor and reading view.</p>
+              </div>
+              <FontSelector
+                label="Editor"
+                kind="editor"
+                value={prefs.editorFont}
+                options={EDITOR_FONT_OPTIONS}
+                sample="The quick brown fox · Una página"
+                onchange={(value) =>
+                  setEditorFont(value as EditorFontPreference)}
+              />
+              <FontSelector
+                label="Preview"
+                kind="preview"
+                value={prefs.readingFont}
+                options={READING_FONT_OPTIONS}
+                sample="Una página en blanco · pensar"
+                onchange={(value) =>
+                  setReadingFont(value as ReadingFontPreference)}
+              />
+              <div class="editor-size-setting">
+                <div class="editor-size-heading">
+                  <label for="editor-font-size">Editor size</label>
+                  <output for="editor-font-size">{prefs.fontSize}px</output>
+                </div>
+                <div class="editor-size-controls">
+                  <button
+                    type="button"
+                    aria-label="Decrease editor font size"
+                    disabled={prefs.fontSize <= 10}
+                    onclick={() => setFontSize(prefs.fontSize - 1)}
+                  >
+                    −
+                  </button>
+                  <input
+                    id="editor-font-size"
+                    type="range"
+                    min="10"
+                    max="32"
+                    step="1"
+                    value={prefs.fontSize}
+                    oninput={(event) =>
+                      setFontSize(Number(event.currentTarget.value))}
+                  />
+                  <button
+                    type="button"
+                    aria-label="Increase editor font size"
+                    disabled={prefs.fontSize >= 32}
+                    onclick={() => setFontSize(prefs.fontSize + 1)}
+                  >
+                    +
+                  </button>
+                  <input
+                    class="editor-size-number"
+                    type="number"
+                    min="10"
+                    max="32"
+                    step="1"
+                    aria-label="Editor font size in pixels"
+                    value={prefs.fontSize}
+                    onchange={(event) =>
+                      setFontSize(Number(event.currentTarget.value))}
+                  />
+                </div>
+              </div>
+            </section>
+          {:else}
+            <section class="settings-section preferences-panel-section">
+              <div class="preferences-section-heading">
+                <h3>Editor</h3>
+                <p>Spelling and personal vocabulary.</p>
+              </div>
+              <label class="settings-check">
+                <input
+                  type="checkbox"
+                  checked={prefs.spellcheckEnabled}
+                  onchange={(event) =>
+                    setSpellcheckEnabled(event.currentTarget.checked)}
+                />
+                <span>Spellcheck<small>Experimental</small></span>
+              </label>
+              <label class="settings-field">
+                <span>Language</span>
+                <select
+                  value={prefs.spellcheckLanguage}
+                  disabled={!prefs.spellcheckEnabled}
+                  onchange={(event) =>
+                    setSpellcheckLanguage(
+                      event.currentTarget.value as 'en' | 'es',
+                    )}
+                >
+                  <option value="es">Español</option>
+                  <option value="en">English (UK)</option>
+                </select>
+              </label>
+              <div class="dictionary-panel">
+                <div class="dictionary-heading">
+                  <div>
+                    <h3>Personal dictionary</h3>
+                    <span>
+                      {personalWords.length}
+                      {personalWords.length === 1 ? 'word' : 'words'} · shared across
+                      languages
+                    </span>
+                  </div>
+                </div>
+                <form
+                  class="dictionary-add"
+                  onsubmit={(event) => {
+                    event.preventDefault();
+                    void addPersonalWord();
+                  }}
+                >
+                  <input
+                    aria-label="Add a word"
+                    placeholder="Add a word…"
+                    bind:value={dictionaryEntry}
+                  />
+                  <button type="submit" disabled={!dictionaryEntry.trim()}>
+                    Add
+                  </button>
+                </form>
+                {#if dictionaryError}<p class="dictionary-error" role="alert">
+                    {dictionaryError}
+                  </p>{/if}
+                <input
+                  class="dictionary-search"
+                  type="search"
+                  aria-label="Search personal dictionary"
+                  placeholder="Filter saved words…"
+                  bind:value={dictionarySearch}
+                />
+                <ul class="dictionary-word-list">
+                  {#each filteredPersonalWords as word (word)}
+                    <li>
+                      <span>{word}</span><button
+                        type="button"
+                        aria-label={'Remove ' + word}
+                        onclick={() => void removePersonalWord(word)}
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  {:else}
+                    <li class="dictionary-empty">
+                      {dictionarySearch
+                        ? 'No matching words.'
+                        : 'No words saved yet. Add one above or from the editor.'}
+                    </li>
+                  {/each}
+                </ul>
+              </div>
+            </section>
+          {/if}
+        </div>
+        <footer class="preferences-dialog-footer">
+          <span>Changes are saved automatically.</span>
+          <button
+            type="button"
+            class="preferences-done"
+            onclick={closePreferences}
+          >
+            Done
+          </button>
+        </footer>
+      </section>
+    </div>
   {/if}
 
   {#if fileError}
@@ -1513,8 +1701,6 @@
   </div>
 {/if}
 
-
-
 {#if paletteOpen}
   <CommandPalette {registry} bindings={effectiveBindings} />
 {/if}
@@ -1663,7 +1849,10 @@
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     cursor: pointer;
-    transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+    transition:
+      color 120ms ease,
+      background 120ms ease,
+      border-color 120ms ease;
   }
   .topbar-settings-trigger svg {
     width: 1.1rem;
@@ -1720,11 +1909,20 @@
     font-weight: 650;
     letter-spacing: 0.14em;
   }
-  .preferences-dialog-header h2 { margin: 0; font-size: 1.08rem; font-weight: 600; }
+  .preferences-dialog-header h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
   .preferences-close {
-    width: 1.9rem; height: 1.9rem; color: var(--text-secondary);
-    background: var(--state-hover); border: 1px solid var(--border-subtle);
-    border-radius: 50%; font-size: 1.15rem; cursor: pointer;
+    width: 1.9rem;
+    height: 1.9rem;
+    color: var(--text-secondary);
+    background: var(--state-hover);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    font-size: 1.15rem;
+    cursor: pointer;
   }
   .preferences-tabs {
     display: flex;
@@ -1745,7 +1943,9 @@
     font-size: 0.78rem;
     cursor: pointer;
   }
-  .preferences-tabs button:hover { color: var(--text-primary); }
+  .preferences-tabs button:hover {
+    color: var(--text-primary);
+  }
   .preferences-tabs button.active {
     color: var(--text-primary);
     border-bottom-color: var(--hanji-terracotta-foreground);
@@ -1758,97 +1958,245 @@
     padding: 1.2rem 1.35rem;
     background: var(--surface-floating);
   }
-  .preferences-panel-section { max-width: 40rem; margin: 0 auto; }
-  .preferences-section-heading { display: grid; gap: 0.25rem; margin-bottom: 0.8rem; }
+  .preferences-panel-section {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  .preferences-section-heading {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.8rem;
+  }
   .preferences-section-heading h3,
-  .dictionary-heading h3 { margin: 0; color: var(--text-primary); font-size: 0.9rem; font-weight: 620; }
-  .preferences-section-heading p { margin: 0; color: var(--text-muted); font-size: 0.74rem; }
+  .dictionary-heading h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 620;
+  }
+  .preferences-section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+  }
   .preferences-dialog-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    flex: none; gap: 1rem; padding: 0.65rem 1.2rem;
-    color: var(--text-muted); background: var(--surface-chrome);
-    border-top: 1px solid var(--border-subtle); font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    gap: 1rem;
+    padding: 0.65rem 1.2rem;
+    color: var(--text-muted);
+    background: var(--surface-chrome);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.68rem;
   }
   .preferences-done {
-    padding: 0.38rem 0.85rem; color: var(--text-primary);
-    background: var(--surface-floating); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control); font: inherit; cursor: pointer;
+    padding: 0.38rem 0.85rem;
+    color: var(--text-primary);
+    background: var(--surface-floating);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    font: inherit;
+    cursor: pointer;
   }
-  .preferences-dialog :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .settings-section { display: grid; gap: 0.9rem; }
+  .preferences-dialog :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .settings-section {
+    display: grid;
+    gap: 0.9rem;
+  }
   .settings-field {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-    color: var(--text-secondary); font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
   }
   .settings-field select,
   .dictionary-add input,
   .dictionary-search {
-    min-width: 0; padding: 0.42rem 0.6rem; color: var(--text-primary);
-    background: var(--surface-inset); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control); font: inherit; font-size: 0.78rem;
+    min-width: 0;
+    padding: 0.42rem 0.6rem;
+    color: var(--text-primary);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.78rem;
     color-scheme: inherit;
   }
-  .settings-field select { width: 10rem; }
-  .settings-field select:disabled { opacity: 0.48; }
-  .settings-check { display: flex; align-items: center; gap: 0.6rem; color: var(--text-primary); font-size: 0.84rem; cursor: pointer; }
-  .settings-check input { accent-color: var(--hanji-terracotta-foreground); }
-  .settings-check small { display: block; color: var(--text-muted); font-size: 0.65rem; }
+  .settings-field select {
+    width: 10rem;
+  }
+  .settings-field select:disabled {
+    opacity: 0.48;
+  }
+  .settings-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .settings-check input {
+    accent-color: var(--hanji-terracotta-foreground);
+  }
+  .settings-check small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+  }
   .editor-size-setting {
-    display: grid; gap: 0.55rem; padding: 0.75rem 0.85rem;
-    background: var(--surface-chrome); border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.75rem 0.85rem;
+    background: var(--surface-chrome);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-control);
   }
-  .editor-size-heading { display: flex; align-items: baseline; justify-content: space-between; }
-  .editor-size-heading label { color: var(--text-secondary); font-size: 0.78rem; }
-  .editor-size-heading output { color: var(--text-primary); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-  .editor-size-controls { display: flex; align-items: center; gap: 0.5rem; }
-  .editor-size-controls button {
-    width: 1.7rem; height: 1.7rem; flex: none; color: var(--text-secondary);
-    background: var(--surface-inset); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control); cursor: pointer;
+  .editor-size-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
   }
-  .editor-size-controls button:disabled { opacity: 0.4; cursor: default; }
-  .editor-size-controls input[type='range'] { min-width: 3rem; flex: 1; accent-color: var(--hanji-terracotta-foreground); }
+  .editor-size-heading label {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+  }
+  .editor-size-heading output {
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .editor-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .editor-size-controls button {
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: none;
+    color: var(--text-secondary);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  .editor-size-controls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .editor-size-controls input[type='range'] {
+    min-width: 3rem;
+    flex: 1;
+    accent-color: var(--hanji-terracotta-foreground);
+  }
   .editor-size-controls .editor-size-number {
-    width: 3.5rem; padding: 0.3rem; color: var(--text-primary);
-    background: var(--surface-inset); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control); font: inherit; font-size: 0.76rem;
-    text-align: center; font-variant-numeric: tabular-nums;
+    width: 3.5rem;
+    padding: 0.3rem;
+    color: var(--text-primary);
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.76rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   .dictionary-panel {
-    display: grid; gap: 0.55rem; padding-top: 0.8rem;
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.8rem;
     border-top: 1px solid var(--border-subtle);
   }
-  .dictionary-heading { display: flex; justify-content: space-between; }
-  .dictionary-heading span { color: var(--text-muted); font-size: 0.66rem; }
-  .dictionary-add { display: flex; gap: 0.45rem; }
-  .dictionary-add input { flex: 1; }
+  .dictionary-heading {
+    display: flex;
+    justify-content: space-between;
+  }
+  .dictionary-heading span {
+    color: var(--text-muted);
+    font-size: 0.66rem;
+  }
+  .dictionary-add {
+    display: flex;
+    gap: 0.45rem;
+  }
+  .dictionary-add input {
+    flex: 1;
+  }
   .dictionary-add button,
   .dictionary-word-list button {
-    padding: 0.35rem 0.6rem; color: var(--text-secondary);
-    background: var(--surface-chrome); border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control); font: inherit; font-size: 0.72rem; cursor: pointer;
+    padding: 0.35rem 0.6rem;
+    color: var(--text-secondary);
+    background: var(--surface-chrome);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
   }
-  .dictionary-add button:disabled { opacity: 0.4; cursor: default; }
-  .dictionary-search { width: 100%; box-sizing: border-box; }
+  .dictionary-add button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .dictionary-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
   .dictionary-word-list {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem 0.8rem; max-height: 10rem; overflow-y: auto;
-    margin: 0; padding: 0.1rem 0; list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.8rem;
+    max-height: 10rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.1rem 0;
+    list-style: none;
   }
   .dictionary-word-list li {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-    min-width: 0; padding: 0.2rem 0.35rem; color: var(--text-secondary);
-    border-bottom: 1px solid var(--border-subtle); font-size: 0.76rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.2rem 0.35rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.76rem;
   }
-  .dictionary-word-list li span { overflow: hidden; text-overflow: ellipsis; }
-  .dictionary-word-list button { padding: 0.18rem 0.4rem; }
-  .dictionary-empty { grid-column: 1 / -1; color: var(--text-muted) !important; }
-  .dictionary-error { margin: 0; color: var(--error); font-size: 0.7rem; }
+  .dictionary-word-list li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dictionary-word-list button {
+    padding: 0.18rem 0.4rem;
+  }
+  .dictionary-empty {
+    grid-column: 1 / -1;
+    color: var(--text-muted) !important;
+  }
+  .dictionary-error {
+    margin: 0;
+    color: var(--error);
+    font-size: 0.7rem;
+  }
   @media (max-width: 600px) {
-    .preferences-dialog { width: 100%; height: min(38rem, calc(100dvh - 1rem)); }
-    .preferences-dialog-content { padding: 0.9rem; }
-    .dictionary-word-list { grid-template-columns: 1fr; }
+    .preferences-dialog {
+      width: 100%;
+      height: min(38rem, calc(100dvh - 1rem));
+    }
+    .preferences-dialog-content {
+      padding: 0.9rem;
+    }
+    .dictionary-word-list {
+      grid-template-columns: 1fr;
+    }
   }
   .spelling-context-menu {
     position: fixed;

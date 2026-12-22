@@ -1460,7 +1460,6 @@ html[data-theme='dark'] .editor-host .cm-searchMatch-selected {
   }
 }
 
-
 /* HANJI — light theme refinement: editorial paper, quiet chrome, clear hierarchy. */
 html[data-theme='light'] {
   --canvas: #e6e2da;
@@ -1611,13 +1610,8 @@ html[data-theme='light'] .file-error {
   backdrop-filter: none;
 }
 
-html[data-theme='light'] :where(
-  .topbar,
-  .sidebar,
-  .tabbar,
-  .statusbar,
-  .file-error
-)::before {
+html[data-theme='light']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
   display: none;
 }
 
@@ -1790,7 +1784,6 @@ html[data-theme='light'][data-syntax-colors='true'] {
   --syntax-punctuation: var(--text-secondary);
 }
 
-
 /* Keep the file actions visible in the light editorial chrome. */
 html[data-theme='light'] .topbar .file-actions {
   display: flex;
@@ -1824,7 +1817,10 @@ html[data-theme='light'] .topbar .file-actions .icon-button svg {
   stroke-linejoin: round;
 }
 
-html[data-theme='light'] .topbar .file-actions .icon-button:hover:not(:disabled),
+html[data-theme='light']
+  .topbar
+  .file-actions
+  .icon-button:hover:not(:disabled),
 html[data-theme='light'] .topbar .file-actions .icon-button:focus-visible {
   color: var(--text-primary);
   background: var(--state-hover);
@@ -1836,7 +1832,6 @@ html[data-theme='light'] .topbar .file-actions .icon-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-
 
 /* The preferences exit is the clear final action in the light theme. */
 html[data-theme='light'] .preferences-dialog .preferences-done {
@@ -1856,7 +1851,6 @@ html[data-theme='light'] .preferences-dialog .preferences-done:focus-visible {
   outline: 2px solid var(--hanji-terracotta-foreground);
   outline-offset: 3px;
 }
-
 
 /* HANJI — dark theme refinement: matte graphite, quiet layers, readable ink. */
 html[data-theme='dark'] {
@@ -2041,13 +2035,8 @@ html[data-theme='dark'] .file-error {
   backdrop-filter: none;
 }
 
-html[data-theme='dark'] :where(
-  .topbar,
-  .sidebar,
-  .tabbar,
-  .statusbar,
-  .file-error
-)::before {
+html[data-theme='dark']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
   display: none;
 }
 
@@ -2104,12 +2093,8 @@ html[data-theme='dark'] .preferences-dialog {
   backdrop-filter: none;
 }
 
-html[data-theme='dark'] :where(
-  .command-palette,
-  .quick-open,
-  .help-dialog,
-  .close-dialog
-)::before {
+html[data-theme='dark']
+  :where(.command-palette, .quick-open, .help-dialog, .close-dialog)::before {
   display: none;
 }
 
@@ -2263,61 +2248,117 @@ html[data-theme='dark'][data-syntax-colors='true'] {
   --syntax-punctuation: var(--text-secondary);
 }
 
-
 /* HANJI — optional theme transitions. Reduced motion always wins. */
 html[data-theme-transition-active='true'][data-theme-transition='soft'] body,
 html[data-theme-transition-active='true'][data-theme-transition='soft'] .topbar,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .sidebar,
 html[data-theme-transition-active='true'][data-theme-transition='soft'] .tabbar,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .statusbar,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .editor-host,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .preview-shell,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog-header,
-html[data-theme-transition-active='true'][data-theme-transition='soft'] .preferences-dialog-footer {
-  transition: background-color 420ms ease, color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .statusbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preview-shell,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog-footer {
+  transition:
+    background-color 420ms ease,
+    color 420ms ease,
+    border-color 420ms ease,
+    box-shadow 420ms ease;
 }
 
 html[data-theme-transition-active='true'][data-theme-transition='layered'] body,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .editor-host,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .preview-shell {
-  transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1), color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preview-shell {
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .topbar,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .sidebar,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .tabbar,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .statusbar {
-  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, border-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .topbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .tabbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .statusbar {
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
 }
 
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog-header,
-html[data-theme-transition-active='true'][data-theme-transition='layered'] .preferences-dialog-footer {
-  transition: background-color 360ms ease 170ms, color 360ms ease 170ms, border-color 360ms ease 170ms;
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog-footer {
+  transition:
+    background-color 360ms ease 170ms,
+    color 360ms ease 170ms,
+    border-color 360ms ease 170ms;
 }
 
 @keyframes hanji-theme-circular-reveal {
-  from { clip-path: circle(0 at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)); }
-  to { clip-path: circle(160vmax at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)); }
+  from {
+    clip-path: circle(
+      0 at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
+  to {
+    clip-path: circle(
+      160vmax at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
 }
 
-::view-transition-old(root) { animation: none; }
+::view-transition-old(root) {
+  animation: none;
+}
 html[data-theme-view-transition='circular']::view-transition-new(root),
-html[data-theme-view-transition='circular-top-right']::view-transition-new(root) {
-  animation: hanji-theme-circular-reveal var(--theme-transition-duration, 1040ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+html[data-theme-view-transition='circular-top-right']::view-transition-new(
+    root
+  ) {
+  animation: hanji-theme-circular-reveal
+    var(--theme-transition-duration, 1040ms) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-theme-view-transition='crossfade']::view-transition-old(root) {
-  animation: hanji-theme-crossfade-out var(--theme-transition-duration, 520ms) ease-in both;
+  animation: hanji-theme-crossfade-out var(--theme-transition-duration, 520ms)
+    ease-in both;
 }
 
 html[data-theme-view-transition='crossfade']::view-transition-new(root) {
-  animation: hanji-theme-crossfade-in var(--theme-transition-duration, 520ms) ease-out both;
+  animation: hanji-theme-crossfade-in var(--theme-transition-duration, 520ms)
+    ease-out both;
 }
 
-@keyframes hanji-theme-crossfade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes hanji-theme-crossfade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hanji-theme-crossfade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hanji-theme-crossfade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 .theme-motion-note {
   margin: 0.2rem 0 0;
@@ -2334,7 +2375,11 @@ html[data-theme-view-transition='crossfade']::view-transition-new(root) {
     animation: none !important;
   }
   ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none !important; }
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
   html[data-theme-view-transition]::view-transition-old(root),
-  html[data-theme-view-transition]::view-transition-new(root) { animation: none !important; }
+  html[data-theme-view-transition]::view-transition-new(root) {
+    animation: none !important;
+  }
 }

@@ -67,10 +67,19 @@ describe('PreferencesService', () => {
 
   it('validates and persists theme transition preferences', async () => {
     expect(parsePreferences({}).themeTransition).toBe('simple');
-    expect(parsePreferences({ themeTransition: 'invalid' }).themeTransition).toBe('simple');
-    expect(parsePreferences({ themeTransition: 'circular' }).themeTransition).toBe('circular');
-    expect(parsePreferences({ themeTransition: 'circular-top-right' }).themeTransition).toBe('circular-top-right');
-    expect(parsePreferences({ themeTransition: 'crossfade' }).themeTransition).toBe('crossfade');
+    expect(
+      parsePreferences({ themeTransition: 'invalid' }).themeTransition,
+    ).toBe('simple');
+    expect(
+      parsePreferences({ themeTransition: 'circular' }).themeTransition,
+    ).toBe('circular');
+    expect(
+      parsePreferences({ themeTransition: 'circular-top-right' })
+        .themeTransition,
+    ).toBe('circular-top-right');
+    expect(
+      parsePreferences({ themeTransition: 'crossfade' }).themeTransition,
+    ).toBe('crossfade');
 
     const platform = new MemoryPlatform();
     const service = new PreferencesService(platform);
@@ -161,7 +170,9 @@ describe('typography preferences', () => {
         readingFont: 'source-serif-4',
       }),
     ).toMatchObject({ editorFont: 'dm-mono', readingFont: 'source-serif-4' });
-    expect(parsePreferences({ readingFont: 'alegreya' }).readingFont).toBe('alegreya');
+    expect(parsePreferences({ readingFont: 'alegreya' }).readingFont).toBe(
+      'alegreya',
+    );
   });
 
   it('persists independent editor and reading font choices', async () => {

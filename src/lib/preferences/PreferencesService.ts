@@ -149,9 +149,20 @@ function isEditorFont(value: unknown): value is Preferences['editorFont'] {
 }
 
 function isReadingFont(value: unknown): value is Preferences['readingFont'] {
-  return value === 'literata' || value === 'source-serif-4' || value === 'alegreya';
+  return (
+    value === 'literata' || value === 'source-serif-4' || value === 'alegreya'
+  );
 }
 
-function isThemeTransition(value: unknown): value is Preferences['themeTransition'] {
-  return value === 'simple' || value === 'soft' || value === 'crossfade' || value === 'circular' || value === 'circular-top-right' || value === 'layered';
+function isThemeTransition(
+  value: unknown,
+): value is Preferences['themeTransition'] {
+  return (
+    value === 'simple' ||
+    value === 'soft' ||
+    value === 'crossfade' ||
+    value === 'circular' ||
+    value === 'circular-top-right' ||
+    value === 'layered'
+  );
 }
