@@ -197,6 +197,8 @@
 
   .command-palette::backdrop {
     background: var(--scrim);
+    -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+    backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   }
 
   .search-row {
