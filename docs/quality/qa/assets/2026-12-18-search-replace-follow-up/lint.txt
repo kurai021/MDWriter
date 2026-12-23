@@ -1,6 +1,0 @@
-
-> mdwriter@0.1.0 lint
-> eslint . && prettier --check "src/**/*.{ts,svelte,css}" "*.{ts,js,json}"
-
-Checking formatting...
-All matched files use Prettier code style!

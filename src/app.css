@@ -1679,12 +1679,14 @@ html[data-theme='light'] .preferences-dialog {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-palette);
-  -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
-  backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 html[data-theme='light'] .command-palette::backdrop {
   background: rgb(32 35 38 / 24%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 html[data-theme='light'] .command-palette .search-row,
@@ -2089,8 +2091,8 @@ html[data-theme='dark'] .preferences-dialog {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-palette);
-  -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
-  backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 html[data-theme='dark']
@@ -2100,6 +2102,8 @@ html[data-theme='dark']
 
 html[data-theme='dark'] .command-palette::backdrop {
   background: rgb(0 0 0 / 48%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 html[data-theme='dark'] .command-palette .search-row,
@@ -2120,7 +2124,7 @@ html[data-theme='dark'] .dictionary-add input,
 html[data-theme='dark'] .dictionary-search,
 html[data-theme='dark'] .editor-size-number {
   color: var(--text-primary);
-  background: var(--surface-inset);
+  background-color: var(--surface-inset);
   border-color: var(--border-subtle);
   box-shadow: none;
 }

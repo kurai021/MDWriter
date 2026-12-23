@@ -1,8 +1,0 @@
-search focused: true
-doc after Ctrl+B in Find: "alpha beta alpha"
-after replace all: "omega beta omega"
-replaceAll focused: true
-after Ctrl+Z with button focus: "alpha beta alpha"
-after Ctrl+Shift+Z with button focus: "omega beta omega"
-search field after native Ctrl+Z: al
-errors: []

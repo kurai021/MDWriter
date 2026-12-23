@@ -286,7 +286,7 @@
   html[data-theme='light'] .transition-trigger:hover,
   html[data-theme='light'] .transition-trigger[aria-expanded='true'] {
     color: #392f22;
-    background: rgb(250 244 231 / 94%);
+    background: rgb(250 244 231 / 82%);
     border-color: rgb(111 83 49 / 25%);
   }
   html[data-theme='light'] .transition-menu {

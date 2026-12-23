@@ -1,7 +1,0 @@
-Find focus: [('scroll pane', ''), ('document web', 'MDWriter'), ('entry', 'Find')]
-after Replace All: 'omega beta omega'
-button focus: [('scroll pane', ''), ('document web', 'MDWriter'), ('button', 'replace all')]
-after Ctrl+Z: 'alpha beta alpha'
-after Ctrl+Shift+Z: 'omega beta omega'
-after Ctrl+Y: 'omega beta omega'
-PASS history
