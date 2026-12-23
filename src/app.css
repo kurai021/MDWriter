@@ -2105,6 +2105,7 @@ html[data-theme='dark'] .command-palette .results button.selected {
 }
 
 html[data-theme='dark'] .theme-picker .theme-trigger,
+html[data-theme='dark'] .transition-picker .transition-trigger,
 html[data-theme='dark'] .theme-picker .theme-menu,
 html[data-theme='dark'] .settings-field select,
 html[data-theme='dark'] .dictionary-add input,
