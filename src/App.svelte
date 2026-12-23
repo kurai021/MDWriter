@@ -1554,6 +1554,23 @@
       {/if}
 
       <main class="editor-pane">
+        {#if capsLockOn || shiftHeld}
+          <div
+            class="keyboard-case-indicator"
+            title={capsLockOn && shiftHeld
+              ? 'Caps Lock and Shift are active'
+              : capsLockOn
+                ? 'Caps Lock is active'
+                : 'Shift is held'}
+            aria-hidden="true"
+          >
+            {capsLockOn && shiftHeld
+              ? 'CAPS · SHIFT'
+              : capsLockOn
+                ? 'CAPS'
+                : 'SHIFT'}
+          </div>
+        {/if}
         {#if activeDocument}
           <SplitView
             ratio={splitRatio}
@@ -1599,23 +1616,6 @@
         <span>{writingModeLabel(writingMode)}</span>
         <kbd>{writingModeHint(writingMode)}</kbd>
       </span>
-      {#if capsLockOn || shiftHeld}
-        <span
-          class="keyboard-case-indicator"
-          title={capsLockOn && shiftHeld
-            ? 'Caps Lock and Shift are active'
-            : capsLockOn
-              ? 'Caps Lock is active'
-              : 'Shift is held'}
-          aria-hidden="true"
-        >
-          {capsLockOn && shiftHeld
-            ? 'CAPS · SHIFT'
-            : capsLockOn
-              ? 'CAPS'
-              : 'SHIFT'}
-        </span>
-      {/if}
       <span class="statusbar-location">{activeFolder ?? 'Markdown'}</span>
       {#if writingStats}
         <div class="writing-stats" aria-label="Writing statistics">
@@ -2493,9 +2493,18 @@
   }
 
   .editor-pane {
+    position: relative;
     min-height: 0;
     flex: 1;
     overflow: hidden;
+  }
+
+  .editor-pane > .keyboard-case-indicator {
+    position: absolute;
+    z-index: 20;
+    top: 0.65rem;
+    right: 0.8rem;
+    pointer-events: none;
   }
 
   .empty-state {
