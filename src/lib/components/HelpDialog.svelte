@@ -140,9 +140,9 @@ Another section</code></pre>
       <p>Use backticks for inline code and fenced blocks for multiline code.
         Add a language after the opening fence to request syntax highlighting.</p>
       <pre><code>```ts
-function greet(name: string) {
-  return 'Hello, ' + name;
-}
+function greet(name: string) {'{'}
+  return `Hello, ${'{'}name}`;
+{'}'}
 ```</code></pre>
       <p>Indented code blocks are supported too. Unknown or omitted languages
         use automatic highlighting when possible.</p>
@@ -248,7 +248,6 @@ function greet(name: string) {
 
   .help-content {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.4rem 1.8rem;
     max-height: calc(46rem - 7.2rem);
     padding: 1.1rem;
