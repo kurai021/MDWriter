@@ -6,6 +6,7 @@
   import TabBar from './lib/components/TabBar.svelte';
   import ThemeSelector from './lib/components/ThemeSelector.svelte';
   import ThemeTransitionSelector from './lib/components/ThemeTransitionSelector.svelte';
+  import SpellcheckLanguageSelector from './lib/components/SpellcheckLanguageSelector.svelte';
   import FontSelector from './lib/components/FontSelector.svelte';
   import {
     applyKeymapOverrides,
@@ -1388,17 +1389,11 @@
               </label>
               <label class="settings-field">
                 <span>Language</span>
-                <select
+                <SpellcheckLanguageSelector
                   value={prefs.spellcheckLanguage}
                   disabled={!prefs.spellcheckEnabled}
-                  onchange={(event) =>
-                    setSpellcheckLanguage(
-                      event.currentTarget.value as 'en' | 'es',
-                    )}
-                >
-                  <option value="es">Español</option>
-                  <option value="en">English (UK)</option>
-                </select>
+                  onchange={setSpellcheckLanguage}
+                />
               </label>
               <div class="dictionary-panel">
                 <div class="dictionary-heading">
@@ -1932,9 +1927,9 @@
     display: grid;
     place-items: center;
     padding: clamp(0.65rem, 3vw, 2rem);
-    background: rgb(18 16 13 / 42%);
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
+    background: var(--scrim);
+    -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+    backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   }
   .preferences-dialog {
     display: flex;
