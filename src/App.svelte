@@ -644,7 +644,7 @@
   });
   registry.register({
     id: 'help.show',
-    title: 'Keyboard and Markdown Help',
+    title: 'Markdown Guide',
     category: 'Help',
     handler: () => {
       paletteOpen = false;
