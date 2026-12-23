@@ -70,6 +70,7 @@
     type="button"
     class="new-tab"
     aria-label="New document"
+    title="New document"
     onclick={onnew}
   >
     +
