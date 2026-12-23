@@ -183,7 +183,7 @@
 
   .preview {
     height: 100%;
-    max-width: 82ch;
+    max-width: min(100%, 92ch);
     margin: 0 auto;
     overflow: auto;
     padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 35vh;

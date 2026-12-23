@@ -964,7 +964,7 @@
         root.style.setProperty('--theme-reveal-y', `${y}px`);
         root.style.setProperty(
           '--theme-transition-duration',
-          transition === 'crossfade' ? '520ms' : '1040ms',
+          transition === 'crossfade' ? '520ms' : '1500ms',
         );
         root.dataset.themeViewTransition = transition;
         try {

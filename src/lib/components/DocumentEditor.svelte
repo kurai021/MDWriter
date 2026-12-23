@@ -133,7 +133,7 @@
   }
 
   .editor-host :global(.cm-content) {
-    max-width: 82ch;
+    max-width: min(100%, 110ch);
     margin: 0 auto;
     padding: 2rem 2rem 50vh;
     caret-color: var(--text-primary);
