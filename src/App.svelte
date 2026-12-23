@@ -35,6 +35,7 @@
   import { QuickOpenService, type QuickOpenItem } from './lib/quickopen';
   import { RecoveryService } from './lib/recovery';
   import { EditorCommandBridge } from './lib/editor/EditorCommandBridge';
+  import type { EditorView } from '@codemirror/view';
   import { editorContent } from './lib/editor/editorContent';
   import { MARKDOWN_COMMANDS } from './lib/editor/markdownCommands';
   import MarkdownPreview from './lib/markdown/MarkdownPreview.svelte';
@@ -94,6 +95,10 @@
   let preferencesOpen = $state(false);
   let shiftHeld = $state(false);
   let capsLockOn = $state(false);
+  let keyboardIndicatorPosition = $state<{ left: number; top: number } | null>(null);
+  let keyboardEditorView: EditorView | null = null;
+  let detachKeyboardPositionListeners: (() => void) | null = null;
+  let keyboardPositionFrame: number | null = null;
   let spellingContext = $state<{ word: string; x: number; y: number } | null>(
     null,
   );
@@ -269,13 +274,66 @@
     void preferencesService.update({ spellcheckLanguage: language });
   }
 
+  function updateKeyboardIndicatorPosition(): void {
+    const view = keyboardEditorView;
+    const pane = view?.dom.closest<HTMLElement>('.editor-pane');
+    if (!view || !pane) {
+      keyboardIndicatorPosition = null;
+      return;
+    }
+
+    const cursor = view.coordsAtPos(view.state.selection.main.head);
+    if (!cursor) return;
+
+    const paneRect = pane.getBoundingClientRect();
+    keyboardIndicatorPosition = {
+      left: Math.max(0, Math.min(cursor.left - paneRect.left + 10, paneRect.width - 88)),
+      top: Math.max(0, cursor.bottom - paneRect.top + 3),
+    };
+  }
+
+  function scheduleKeyboardIndicatorPosition(): void {
+    if (keyboardPositionFrame !== null) return;
+    keyboardPositionFrame = requestAnimationFrame(() => {
+      keyboardPositionFrame = null;
+      updateKeyboardIndicatorPosition();
+    });
+  }
+
+  function handleEditorView(view: EditorView | null): void {
+    editorCommands.setView(view);
+    detachKeyboardPositionListeners?.();
+    detachKeyboardPositionListeners = null;
+    keyboardEditorView = view;
+
+    if (!view) {
+      keyboardIndicatorPosition = null;
+      return;
+    }
+
+    const refreshPosition = () => scheduleKeyboardIndicatorPosition();
+    view.dom.addEventListener('keyup', refreshPosition);
+    view.dom.addEventListener('click', refreshPosition);
+    view.dom.addEventListener('focus', refreshPosition);
+    view.scrollDOM.addEventListener('scroll', refreshPosition, { passive: true });
+    detachKeyboardPositionListeners = () => {
+      view.dom.removeEventListener('keyup', refreshPosition);
+      view.dom.removeEventListener('click', refreshPosition);
+      view.dom.removeEventListener('focus', refreshPosition);
+      view.scrollDOM.removeEventListener('scroll', refreshPosition);
+    };
+    scheduleKeyboardIndicatorPosition();
+  }
+
   function syncKeyboardIndicators(event: KeyboardEvent): void {
     shiftHeld = event.shiftKey;
     capsLockOn = event.getModifierState('CapsLock');
+    scheduleKeyboardIndicatorPosition();
   }
 
   function resetShiftIndicator(): void {
     shiftHeld = false;
+    scheduleKeyboardIndicatorPosition();
   }
 
   function closePreferences(): void {
@@ -1557,6 +1615,8 @@
         {#if capsLockOn || shiftHeld}
           <div
             class="keyboard-case-indicator"
+            style:left="{keyboardIndicatorPosition?.left ?? 0}px"
+            style:top="{keyboardIndicatorPosition?.top ?? 0}px"
             title={capsLockOn && shiftHeld
               ? 'Caps Lock and Shift are active'
               : capsLockOn
@@ -1581,7 +1641,7 @@
               <DocumentEditor
                 {manager}
                 documentId={activeDocument.id}
-                oneditorview={(view) => editorCommands.setView(view)}
+                oneditorview={handleEditorView}
               />
             {/snippet}
             {#snippet preview()}
@@ -2502,9 +2562,8 @@
   .editor-pane > .keyboard-case-indicator {
     position: absolute;
     z-index: 20;
-    top: 0.65rem;
-    right: 0.8rem;
     pointer-events: none;
+    transform: translateY(0.1rem);
   }
 
   .empty-state {
