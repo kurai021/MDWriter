@@ -192,6 +192,8 @@ function greet(name: string) {'{'}
 
   .help-dialog::backdrop {
     background: var(--scrim);
+    -webkit-backdrop-filter: blur(8px) saturate(115%);
+    backdrop-filter: blur(8px) saturate(115%);
   }
 
   header {
