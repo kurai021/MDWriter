@@ -1928,6 +1928,8 @@
     place-items: center;
     padding: clamp(0.65rem, 3vw, 2rem);
     background: var(--scrim);
+    -webkit-backdrop-filter: blur(8px) saturate(115%);
+    backdrop-filter: blur(8px) saturate(115%);
   }
   .preferences-dialog {
     display: flex;
