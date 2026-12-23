@@ -1,0 +1,40 @@
+PASS search.opens-and-focuses-find-field
+PASS search.highlights-matches-while-typing
+PASS search.enter-next-shift-enter-previous
+PASS search.f3-and-shift-f3
+PASS search.wraps-after-last-match
+PASS search.escape-closes-panel-and-restores-editor
+PASS replace.opens-and-focuses-replace-field
+PASS replace.single-match-only
+PASS replace.single-undo-redo
+PASS replace.all-matches
+PASS replace.enter-from-replace-field
+PASS replace.survives-tab-switch
+PASS options.match-case
+PASS options.whole-word
+PASS options.regexp-capture-replacement
+PASS options.no-matches-and-invalid-regexp
+PASS options.unicode-accents-and-enie
+FAIL integrity.undo-with-replace-button-focused: Expected values to be strictly equal:
++ actual - expected
+
++ 'omega beta omega'
+- 'alpha beta alpha'
+
+PASS integrity.markdown-blocks-untouched
+PASS integrity.undo-redo-replace-all-and-dirty
+PASS keyboard.command-palette-opens-find-and-replace
+PASS keyboard.quick-open-and-palette-do-not-conflict
+PASS keyboard.search-does-not-open-in-quick-open-or-help
+PASS keyboard.markdown-shortcut-still-works
+FAIL keyboard.search-panel-does-not-run-markdown-shortcuts: Expected values to be strictly equal:
++ actual - expected
+
++ 'alpha beta****'
+- 'alpha beta'
+             ^
+
+PASS keyboard.search-in-zen-closes-panel-without-leaving-zen
+  large-doc replace=39ms undo=219ms
+PASS performance.large-document-search-replace-undo
+RESULT development {"results":[{"name":"search.opens-and-focuses-find-field","status":"PASS","ms":796},{"name":"search.highlights-matches-while-typing","status":"PASS","ms":894},{"name":"search.enter-next-shift-enter-previous","status":"PASS","ms":1000},{"name":"search.f3-and-shift-f3","status":"PASS","ms":937},{"name":"search.wraps-after-last-match","status":"PASS","ms":1090},{"name":"search.escape-closes-panel-and-restores-editor","status":"PASS","ms":985},{"name":"replace.opens-and-focuses-replace-field","status":"PASS","ms":770},{"name":"replace.single-match-only","status":"PASS","ms":1281},{"name":"replace.single-undo-redo","status":"PASS","ms":1517},{"name":"replace.all-matches","status":"PASS","ms":1232},{"name":"replace.enter-from-replace-field","status":"PASS","ms":1254},{"name":"replace.survives-tab-switch","status":"PASS","ms":1574},{"name":"options.match-case","status":"PASS","ms":1036},{"name":"options.whole-word","status":"PASS","ms":1020},{"name":"options.regexp-capture-replacement","status":"PASS","ms":1304},{"name":"options.no-matches-and-invalid-regexp","status":"PASS","ms":1320},{"name":"options.unicode-accents-and-enie","status":"PASS","ms":1326},{"name":"integrity.undo-with-replace-button-focused","status":"FAIL","ms":1398,"error":"Expected values to be strictly equal:\n+ actual - expected\n\n+ 'omega beta omega'\n- 'alpha beta alpha'\n","screenshot":"/tmp/opencode/qa-fail-development-17.png"},{"name":"integrity.markdown-blocks-untouched","status":"PASS","ms":1299},{"name":"integrity.undo-redo-replace-all-and-dirty","status":"PASS","ms":1532},{"name":"keyboard.command-palette-opens-find-and-replace","status":"PASS","ms":1269},{"name":"keyboard.quick-open-and-palette-do-not-conflict","status":"PASS","ms":1222},{"name":"keyboard.search-does-not-open-in-quick-open-or-help","status":"PASS","ms":1137},{"name":"keyboard.markdown-shortcut-still-works","status":"PASS","ms":875},{"name":"keyboard.search-panel-does-not-run-markdown-shortcuts","status":"FAIL","ms":1155,"error":"Expected values to be strictly equal:\n+ actual - expected\n\n+ 'alpha beta****'\n- 'alpha beta'\n             ^\n","screenshot":"/tmp/opencode/qa-fail-development-24.png"},{"name":"keyboard.search-in-zen-closes-panel-without-leaving-zen","status":"PASS","ms":1241},{"name":"performance.large-document-search-replace-undo","status":"PASS","ms":1769}],"pageErrors":[]}

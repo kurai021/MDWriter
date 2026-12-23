@@ -1,0 +1,4 @@
+﻿# T
+
+omega
+beta omega

@@ -1,0 +1,8 @@
+[package]
+name = "spellbook-dictionary-evaluation"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+spellbook = "=0.4.2"

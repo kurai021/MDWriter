@@ -1,0 +1,12 @@
+Date: 2026-12-18T21:58:06-05:00
+Repository commit: eafbebd25dd3b4d4f17a6cab925b310f1dfdf4ac
+Branch: rewrite/source-first
+OS: Arch Linux ARM, kernel 7.3.0-11-1-ARCH, aarch64
+Node: v26.15.0
+npm: 11.21.3
+Rust: 1.100.1
+Cargo: 1.100.1
+WebKitGTK: 2.54.3
+GTK: 3.24.52
+Browser: Chromium/Playwright 161.0.8219.4
+Tauri: 2

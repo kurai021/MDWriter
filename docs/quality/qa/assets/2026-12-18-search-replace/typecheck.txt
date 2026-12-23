@@ -1,0 +1,97 @@
+
+> mdwriter@0.1.0 typecheck
+> tsc --noEmit && svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /home/kurai021/Projects/MDWriter
+Getting Svelte diagnostics...
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:124:5
+Warn: Elements with the 'menu' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus (svelte)
+  {#if open}
+    <div
+      bind:this={menu}
+      class="theme-menu"
+      role="menu"
+      aria-label="Application theme"
+      onkeydown={onMenuKeydown}
+    >
+      {#each options as option (option.value)}
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked={value === option.value}
+          data-theme-option
+          class="theme-option"
+          onclick={() => chooseTheme(option.value)}
+        >
+          <span class="option-check" aria-hidden="true">
+            {#if value === option.value}
+              <svg viewBox="0 0 16 16">
+                <path d="m3 8 3.2 3.2L13 4.5" />
+              </svg>
+            {/if}
+          </span>
+          <span class="option-copy">
+            <span class="option-label">{option.label}</span>
+            <span class="option-detail">{option.detail}</span>
+          </span>
+          {#if option.value === 'system'}
+            <span class="option-hint">AUTO</span>
+          {/if}
+        </button>
+      {/each}
+    </div>
+  {/if}
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:292:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-trigger"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  html[data-theme='light'] .theme-trigger {
+    color: #67583f;
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:301:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-trigger:hover"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  html[data-theme='light'] .theme-trigger:hover,
+  html[data-theme='light'] .theme-trigger[aria-expanded='true'] {
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:302:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-trigger[aria-expanded='true']"
+https://svelte.dev/e/css_unused_selector (svelte)
+  html[data-theme='light'] .theme-trigger:hover,
+  html[data-theme='light'] .theme-trigger[aria-expanded='true'] {
+    color: #392f22;
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:308:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-menu"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  html[data-theme='light'] .theme-menu {
+    background: rgb(245 235 216 / 96%);
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:318:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-option:hover"
+https://svelte.dev/e/css_unused_selector (svelte)
+
+  html[data-theme='light'] .theme-option:hover,
+  html[data-theme='light'] .theme-option:focus-visible,
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:319:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-option:focus-visible"
+https://svelte.dev/e/css_unused_selector (svelte)
+  html[data-theme='light'] .theme-option:hover,
+  html[data-theme='light'] .theme-option:focus-visible,
+  html[data-theme='light'] .theme-option[aria-checked='true'] {
+
+/home/kurai021/Projects/MDWriter/src/lib/components/ThemeSelector.svelte:320:3
+Warn: Unused CSS selector "html[data-theme='light'] .theme-option[aria-checked='true']"
+https://svelte.dev/e/css_unused_selector (svelte)
+  html[data-theme='light'] .theme-option:focus-visible,
+  html[data-theme='light'] .theme-option[aria-checked='true'] {
+    background: rgb(126 95 58 / 8%);
+
+====================================
+svelte-check found 0 errors and 8 warnings in 1 file
