@@ -1673,20 +1673,13 @@ html[data-theme='light'] .split-view .divider:focus-visible {
 html[data-theme='light'] .command-palette,
 html[data-theme='light'] .quick-open,
 html[data-theme='light'] .help-dialog,
-html[data-theme='light'] .close-dialog,
-html[data-theme='light'] .preferences-dialog {
+html[data-theme='light'] .close-dialog {
   color: var(--text-primary);
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-palette);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-}
-
-html[data-theme='light'] .command-palette::backdrop {
-  background: rgb(32 35 38 / 24%);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
 }
 
 html[data-theme='light'] .command-palette .search-row,
@@ -2098,12 +2091,6 @@ html[data-theme='dark'] .preferences-dialog {
 html[data-theme='dark']
   :where(.command-palette, .quick-open, .help-dialog, .close-dialog)::before {
   display: none;
-}
-
-html[data-theme='dark'] .command-palette::backdrop {
-  background: rgb(0 0 0 / 48%);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
 }
 
 html[data-theme='dark'] .command-palette .search-row,
