@@ -1707,14 +1707,14 @@ html[data-theme='light'] .theme-picker .theme-trigger[aria-expanded='true'] {
   border-color: var(--border-strong);
 }
 
-html[data-theme='light'] .theme-picker .theme-menu {
+/* html[data-theme='light'] .theme-picker .theme-menu {
   color: var(--text-primary);
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-floating);
   -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   backdrop-filter: blur(var(--blur-floating)) saturate(135%);
-}
+} */
 
 html[data-theme='light'] .theme-picker .theme-option:hover,
 html[data-theme='light'] .theme-picker .theme-option:focus-visible,
@@ -2106,7 +2106,6 @@ html[data-theme='dark'] .command-palette .results button.selected {
 
 html[data-theme='dark'] .theme-picker .theme-trigger,
 html[data-theme='dark'] .transition-picker .transition-trigger,
-html[data-theme='dark'] .theme-picker .theme-menu,
 html[data-theme='dark'] .settings-field select,
 html[data-theme='dark'] .dictionary-add input,
 html[data-theme='dark'] .dictionary-search,
@@ -2121,8 +2120,6 @@ html[data-theme='dark'] .theme-picker .theme-menu {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-floating);
-  -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
-  backdrop-filter: blur(var(--blur-floating)) saturate(135%);
 }
 
 html[data-theme='dark'] .theme-picker .theme-trigger:hover,
