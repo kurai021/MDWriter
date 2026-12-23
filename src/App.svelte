@@ -95,7 +95,10 @@
   let preferencesOpen = $state(false);
   let shiftHeld = $state(false);
   let capsLockOn = $state(false);
-  let keyboardIndicatorPosition = $state<{ left: number; top: number } | null>(null);
+  let keyboardIndicatorPosition = $state<{
+    left: number;
+    top: number;
+  } | null>(null);
   let keyboardEditorView: EditorView | null = null;
   let detachKeyboardPositionListeners: (() => void) | null = null;
   let keyboardPositionFrame: number | null = null;
@@ -287,7 +290,10 @@
 
     const paneRect = pane.getBoundingClientRect();
     keyboardIndicatorPosition = {
-      left: Math.max(0, Math.min(cursor.left - paneRect.left + 10, paneRect.width - 88)),
+      left: Math.max(
+        0,
+        Math.min(cursor.left - paneRect.left + 10, paneRect.width - 88),
+      ),
       top: Math.max(0, cursor.bottom - paneRect.top + 3),
     };
   }
@@ -315,7 +321,9 @@
     view.dom.addEventListener('keyup', refreshPosition);
     view.dom.addEventListener('click', refreshPosition);
     view.dom.addEventListener('focus', refreshPosition);
-    view.scrollDOM.addEventListener('scroll', refreshPosition, { passive: true });
+    view.scrollDOM.addEventListener('scroll', refreshPosition, {
+      passive: true,
+    });
     detachKeyboardPositionListeners = () => {
       view.dom.removeEventListener('keyup', refreshPosition);
       view.dom.removeEventListener('click', refreshPosition);
@@ -1612,11 +1620,11 @@
       {/if}
 
       <main class="editor-pane">
-        {#if capsLockOn || shiftHeld}
+        {#if (capsLockOn || shiftHeld) && keyboardIndicatorPosition}
           <div
             class="keyboard-case-indicator"
-            style:left="{keyboardIndicatorPosition?.left ?? 0}px"
-            style:top="{keyboardIndicatorPosition?.top ?? 0}px"
+            style:left={`${keyboardIndicatorPosition.left}px`}
+            style:top={`${keyboardIndicatorPosition.top}px`}
             title={capsLockOn && shiftHeld
               ? 'Caps Lock and Shift are active'
               : capsLockOn
