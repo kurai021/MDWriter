@@ -1712,8 +1712,8 @@ html[data-theme='light'] .theme-picker .theme-menu {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-floating);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+  backdrop-filter: blur(var(--blur-floating)) saturate(135%);
 }
 
 html[data-theme='light'] .theme-picker .theme-option:hover,
@@ -2120,9 +2120,8 @@ html[data-theme='dark'] .theme-picker .theme-menu {
   background: var(--surface-floating);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-floating);
-  /* Avoid nested backdrop-filter creating a backdrop root over the modal scrim. */
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
+  backdrop-filter: blur(var(--blur-floating)) saturate(135%);
 }
 
 html[data-theme='dark'] .theme-picker .theme-trigger:hover,
