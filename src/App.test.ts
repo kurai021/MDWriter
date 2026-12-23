@@ -27,12 +27,12 @@ describe('MDWriter application shell', () => {
   it('shows transient Shift and persistent Caps Lock indicators', async () => {
     render(App);
 
-    await fireEvent.keyDown(document.body, { key: 'Shift', shiftKey: true });
+    await fireEvent.keyDown(window, { key: 'Shift', shiftKey: true });
     await waitFor(() =>
       expect(screen.getByRole('status').textContent).toContain('SHIFT'),
     );
 
-    await fireEvent.keyUp(document.body, { key: 'Shift', shiftKey: false });
+    await fireEvent.keyUp(window, { key: 'Shift', shiftKey: false });
     await waitFor(() =>
       expect(screen.getByRole('status').textContent).not.toContain('SHIFT'),
     );

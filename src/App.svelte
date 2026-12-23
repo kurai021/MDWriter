@@ -1038,9 +1038,6 @@
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
-    window.addEventListener('keydown', syncKeyboardIndicators);
-    window.addEventListener('keyup', syncKeyboardIndicators);
-    window.addEventListener('blur', resetShiftIndicator);
     window.addEventListener('keydown', handlePreferencesEscape);
     let restoring = true;
     let cancelled = false;
@@ -1114,9 +1111,6 @@
       editorCommands.setContextMenuHandler(null);
       window.removeEventListener('pointerdown', closeSpellingContext);
       window.removeEventListener('keydown', closeSpellingContext);
-      window.removeEventListener('keydown', syncKeyboardIndicators);
-      window.removeEventListener('keyup', syncKeyboardIndicators);
-      window.removeEventListener('blur', resetShiftIndicator);
       window.removeEventListener('keydown', handlePreferencesEscape);
       unsubscribePrefs();
       unsubscribePersonalDictionary();
@@ -1131,6 +1125,12 @@
     };
   });
 </script>
+
+<svelte:window
+  onkeydown={syncKeyboardIndicators}
+  onkeyup={syncKeyboardIndicators}
+  onblur={resetShiftIndicator}
+/>
 
 <div class="app-frame">
   {#if !zenMode}
