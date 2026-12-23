@@ -91,6 +91,8 @@
   let dictionaryError = $state('');
   let personalWords = $state<readonly string[]>([]);
   let preferencesOpen = $state(false);
+  let shiftHeld = $state(false);
+  let capsLockOn = $state(false);
   let spellingContext = $state<{ word: string; x: number; y: number } | null>(
     null,
   );
@@ -264,6 +266,15 @@
 
   function setSpellcheckLanguage(language: 'en' | 'es'): void {
     void preferencesService.update({ spellcheckLanguage: language });
+  }
+
+  function syncKeyboardIndicators(event: KeyboardEvent): void {
+    shiftHeld = event.shiftKey;
+    capsLockOn = event.getModifierState('CapsLock');
+  }
+
+  function resetShiftIndicator(): void {
+    shiftHeld = false;
   }
 
   function closePreferences(): void {
@@ -1027,6 +1038,9 @@
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
+    window.addEventListener('keydown', syncKeyboardIndicators);
+    window.addEventListener('keyup', syncKeyboardIndicators);
+    window.addEventListener('blur', resetShiftIndicator);
     window.addEventListener('keydown', handlePreferencesEscape);
     let restoring = true;
     let cancelled = false;
@@ -1100,6 +1114,9 @@
       editorCommands.setContextMenuHandler(null);
       window.removeEventListener('pointerdown', closeSpellingContext);
       window.removeEventListener('keydown', closeSpellingContext);
+      window.removeEventListener('keydown', syncKeyboardIndicators);
+      window.removeEventListener('keyup', syncKeyboardIndicators);
+      window.removeEventListener('blur', resetShiftIndicator);
       window.removeEventListener('keydown', handlePreferencesEscape);
       unsubscribePrefs();
       unsubscribePersonalDictionary();
@@ -1587,6 +1604,17 @@
         <span>{writingModeLabel(writingMode)}</span>
         <kbd>{writingModeHint(writingMode)}</kbd>
       </span>
+      {#if capsLockOn || shiftHeld}
+        <span
+          class="keyboard-case-indicator"
+          title={capsLockOn && shiftHeld
+            ? 'Caps Lock and Shift are active'
+            : capsLockOn
+              ? 'Caps Lock is active'
+              : 'Shift is held'}
+          aria-hidden="true"
+        >{capsLockOn && shiftHeld ? 'CAPS · SHIFT' : capsLockOn ? 'CAPS' : 'SHIFT'}</span>
+      {/if}
       <span class="statusbar-location">{activeFolder ?? 'Markdown'}</span>
       {#if writingStats}
         <div class="writing-stats" aria-label="Writing statistics">
@@ -2499,6 +2527,18 @@
     -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
     font-size: 0.72rem;
+  }
+
+  .keyboard-case-indicator {
+    flex: none;
+    padding: 0.1rem 0.32rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    font-size: 0.58rem;
+    font-weight: 650;
+    letter-spacing: 0.045em;
+    line-height: 1.25;
   }
 
   .statusbar-location {

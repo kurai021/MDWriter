@@ -141,6 +141,7 @@
     margin: 0;
     padding: 0.25rem 0;
     overflow: auto;
+    scroll-behavior: smooth;
     list-style: none;
   }
 

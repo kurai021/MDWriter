@@ -224,6 +224,7 @@
     margin: 0;
     padding: 0.35rem;
     overflow-y: auto;
+    scroll-behavior: smooth;
     list-style: none;
   }
 

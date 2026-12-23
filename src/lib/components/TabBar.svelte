@@ -92,6 +92,7 @@
     min-width: 0;
     display: flex;
     overflow-x: auto;
+    scroll-behavior: smooth;
     scrollbar-width: thin;
   }
 

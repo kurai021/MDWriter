@@ -371,6 +371,7 @@
     min-height: 0;
     flex: 1;
     overflow: auto;
+    scroll-behavior: smooth;
     padding: 0.25rem 0;
     outline: none;
   }

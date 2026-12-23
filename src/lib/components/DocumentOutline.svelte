@@ -123,6 +123,7 @@
     min-height: 0;
     flex: 1;
     overflow: auto;
+    scroll-behavior: smooth;
     padding: 0.35rem 0;
   }
 
