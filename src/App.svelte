@@ -2050,6 +2050,16 @@
   }
   .settings-field select {
     width: 10rem;
+    appearance: none;
+    padding-right: 1.8rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+      linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.85rem) 50%,
+      calc(100% - 0.58rem) 50%;
+    background-size: 0.28rem 0.28rem;
+    background-repeat: no-repeat;
   }
   .settings-field select:disabled {
     opacity: 0.48;
@@ -2350,11 +2360,20 @@
   }
   .settings-field select {
     max-width: 9rem;
-    padding: 0.3rem 0.4rem;
+    padding: 0.3rem 1.8rem 0.3rem 0.6rem;
     color: var(--text-primary);
-    background: var(--surface-workspace);
+    background-color: var(--surface-workspace);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+      linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.85rem) 50%,
+      calc(100% - 0.58rem) 50%;
+    background-size: 0.28rem 0.28rem;
+    background-repeat: no-repeat;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-control);
+    appearance: none;
   }
   .settings-check {
     display: flex;
