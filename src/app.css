@@ -2258,15 +2258,24 @@ html[data-theme='dark'][data-syntax-colors='true'] {
   background: var(--state-hover);
 }
 
-.tabbar .tab:focus-visible {
+.tabbar .tab-label:focus-visible {
   position: relative;
   z-index: 1;
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
+.tabbar .tab:not(.active):hover .tab-label {
+  color: var(--text-primary);
+}
+
+.tabbar .tab {
+  transition: background-color 120ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tabbar .tab {
+  .tabbar .tab,
+  .tabbar .tab-label {
     transition: none;
   }
 }

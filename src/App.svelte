@@ -11,6 +11,7 @@
     applyKeymapOverrides,
     attachKeymap,
     CommandRegistry,
+    detectTargetOS,
     formatKeybinding,
     type CommandContext,
     type KeyBinding,
@@ -65,6 +66,7 @@
   }
 
   let { platform = createPlatform() }: Props = $props();
+  const targetOS = detectTargetOS();
 
   const manager = new DocumentManager();
   const fileService = $derived(new DocumentFileService(manager, platform));
@@ -392,11 +394,11 @@
 
   function writingModeHint(mode: WritingMode): string {
     if (mode === 'zen') return 'Esc';
-    if (mode === 'focus') return formatKeybinding('Mod+Alt+F', 'linux');
+    if (mode === 'focus') return formatKeybinding('Mod+Alt+F', targetOS);
     if (mode === 'typewriter') {
-      return formatKeybinding('Mod+Alt+T', 'linux');
+      return formatKeybinding('Mod+Alt+T', targetOS);
     }
-    return formatKeybinding('Mod+Alt+Z', 'linux');
+    return formatKeybinding('Mod+Alt+Z', targetOS);
   }
 
   async function openDocumentPath(path: string): Promise<void> {
@@ -1122,7 +1124,7 @@
           type="button"
           class="icon-button"
           aria-label="Open file"
-          title={`Open file (${formatKeybinding('Mod+O', 'linux')})`}
+          title={`Open file (${formatKeybinding('Mod+O', targetOS)})`}
           onclick={() => registry.execute('file.open')}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1135,7 +1137,7 @@
           type="button"
           class="icon-button"
           aria-label="Save file"
-          title={`Save file (${formatKeybinding('Mod+S', 'linux')})`}
+          title={`Save file (${formatKeybinding('Mod+S', targetOS)})`}
           disabled={!activeDocument}
           onclick={() => registry.execute('file.save')}
         >
@@ -1156,13 +1158,13 @@
           type="button"
           class="command-button"
           aria-label="Open command palette"
-          title={`Command palette (${formatKeybinding('Mod+Shift+P', 'linux')})`}
+          title={`Command palette (${formatKeybinding('Mod+Shift+P', targetOS)})`}
           onclick={() => registry.execute('palette.show')}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
           </svg>
-          <kbd>{formatKeybinding('Mod+Shift+P', 'linux')}</kbd>
+          <kbd>{formatKeybinding('Mod+Shift+P', targetOS)}</kbd>
         </button>
         <button
           type="button"
@@ -1702,7 +1704,7 @@
 {/if}
 
 {#if paletteOpen}
-  <CommandPalette {registry} bindings={effectiveBindings} />
+  <CommandPalette {registry} bindings={effectiveBindings} {targetOS} />
 {/if}
 
 {#if quickOpenOpen}
@@ -1718,6 +1720,7 @@
   <HelpDialog
     {registry}
     bindings={effectiveBindings}
+    {targetOS}
     onclose={() => (helpOpen = false)}
   />
 {/if}
