@@ -27,23 +27,28 @@ describe('MDWriter application shell', () => {
   it('shows transient Shift and persistent Caps Lock indicators', async () => {
     render(App);
 
-    window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Shift', shiftKey: true }),
+    await fireEvent.keyDown(document.body, { key: 'Shift', shiftKey: true });
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toContain('SHIFT'),
     );
-    expect(screen.getByRole('status').textContent).toContain('SHIFT');
 
-    window.dispatchEvent(
-      new KeyboardEvent('keyup', { key: 'Shift', shiftKey: false }),
+    await fireEvent.keyUp(document.body, { key: 'Shift', shiftKey: false });
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).not.toContain('SHIFT'),
     );
-    expect(screen.getByRole('status').textContent).not.toContain('SHIFT');
 
-    const capsLockEvent = new KeyboardEvent('keydown', { key: 'a' });
+    const capsLockEvent = new KeyboardEvent('keydown', {
+      key: 'a',
+      bubbles: true,
+    });
     Object.defineProperty(capsLockEvent, 'getModifierState', {
       value: (modifier: string) => modifier === 'CapsLock',
     });
-    window.dispatchEvent(capsLockEvent);
+    document.body.dispatchEvent(capsLockEvent);
 
-    expect(screen.getByRole('status').textContent).toContain('CAPS');
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toContain('CAPS'),
+    );
   });
 
   it('formats toolbar shortcut hints for the detected platform', () => {
