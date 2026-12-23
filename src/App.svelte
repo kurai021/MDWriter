@@ -2569,7 +2569,7 @@
 
   .editor-pane > .keyboard-case-indicator {
     position: absolute;
-    z-index: 20;
+    z-index: 999;
     pointer-events: none;
     transform: translateY(0.1rem);
   }
@@ -2609,7 +2609,8 @@
   .keyboard-case-indicator {
     flex: none;
     padding: 0.1rem 0.32rem;
-    color: var(--text-muted);
+    color: var(--text-primary);
+    background-color: var(--surface-workspace);
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     font-size: 0.58rem;
