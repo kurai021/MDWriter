@@ -141,7 +141,7 @@ Another section</code></pre>
         Add a language after the opening fence to request syntax highlighting.</p>
       <pre><code>```ts
 function greet(name: string) {
-  return `Hello, ${name}`;
+  return 'Hello, ' + name;
 }
 ```</code></pre>
       <p>Indented code blocks are supported too. Unknown or omitted languages
