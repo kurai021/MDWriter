@@ -167,7 +167,7 @@
   }
   .transition-trigger {
     display: inline-flex;
-    min-width: 13.5rem;
+    min-width: 6.6rem;
     align-items: center;
     justify-content: space-between;
     gap: 0.8rem;
