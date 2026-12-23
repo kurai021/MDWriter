@@ -1778,7 +1778,26 @@
     cursor: pointer;
     transition:
       color 120ms ease,
+      background-color 120ms ease,
       border-color 120ms ease;
+  }
+
+  .sidebar-tabs button:not(.active):hover {
+    color: var(--text-primary);
+    background: var(--state-hover);
+  }
+
+  .sidebar-tabs button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-tabs button {
+      transition: none;
+    }
   }
 
   .sidebar-tabs button.active {

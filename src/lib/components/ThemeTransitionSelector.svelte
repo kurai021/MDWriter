@@ -177,6 +177,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-control);
     box-shadow: inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(12px) saturate(110%);
+    backdrop-filter: blur(12px) saturate(110%);
     font: inherit;
     cursor: pointer;
     transition:
@@ -278,6 +280,8 @@
     box-shadow:
       inset 0 1px 0 rgb(255 252 239 / 76%),
       0 1px 3px rgb(93 67 36 / 5%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
   html[data-theme='light'] .transition-trigger:hover,
   html[data-theme='light'] .transition-trigger[aria-expanded='true'] {
