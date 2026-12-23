@@ -160,8 +160,6 @@
     background: var(--surface-floating);
     border: 1px solid var(--border-strong);
     border-radius: .72rem; box-shadow: var(--shadow-floating);
-    -webkit-backdrop-filter: blur(var(--blur-floating)) saturate(135%);
-    backdrop-filter: blur(var(--blur-floating)) saturate(135%);
   }
   .language-option {
     width: 100%; display: flex; align-items: center; gap: .5rem;
@@ -180,8 +178,6 @@
     background: rgb(245 235 216 / 96%);
     border-color: rgb(112 83 48 / 22%);
     box-shadow: 0 14px 34px rgb(83 60 32 / 16%), inset 0 1px 0 rgb(255 252 239 / 78%);
-    -webkit-backdrop-filter: blur(12px) saturate(115%);
-    backdrop-filter: blur(12px) saturate(115%);
   }
   html[data-theme='light'] .language-option:hover,
   html[data-theme='light'] .language-option:focus-visible,
