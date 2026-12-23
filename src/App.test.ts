@@ -24,6 +24,39 @@ describe('MDWriter application shell', () => {
     expect(screen.getByRole('status').textContent).toContain('Saved');
   });
 
+  it('shows transient Shift and persistent Caps Lock indicators', async () => {
+    render(App);
+
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Shift', shiftKey: true }),
+    );
+    expect(screen.getByRole('status').textContent).toContain('SHIFT');
+
+    window.dispatchEvent(
+      new KeyboardEvent('keyup', { key: 'Shift', shiftKey: false }),
+    );
+    expect(screen.getByRole('status').textContent).not.toContain('SHIFT');
+
+    const capsLockEvent = new KeyboardEvent('keydown', { key: 'a' });
+    Object.defineProperty(capsLockEvent, 'getModifierState', {
+      value: (modifier: string) => modifier === 'CapsLock',
+    });
+    window.dispatchEvent(capsLockEvent);
+
+    expect(screen.getByRole('status').textContent).toContain('CAPS');
+  });
+
+  it('formats toolbar shortcut hints for the detected platform', () => {
+    render(App);
+
+    expect(
+      screen.getByRole('button', { name: 'Open file' }).getAttribute('title'),
+    ).toContain('Ctrl+O');
+    expect(
+      screen.getByRole('button', { name: 'Save file' }).getAttribute('title'),
+    ).toContain('Ctrl+S');
+  });
+
   it('starts with the document outline visible and can hide the sidebar', async () => {
     render(App);
 
