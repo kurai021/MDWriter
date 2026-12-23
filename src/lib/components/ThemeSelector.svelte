@@ -213,8 +213,6 @@
     border: 1px solid var(--border-strong);
     border-radius: 0.72rem;
     box-shadow: var(--shadow-floating);
-    -webkit-backdrop-filter: blur(18px) saturate(115%);
-    backdrop-filter: blur(18px) saturate(115%);
   }
 
   .theme-option {
@@ -310,8 +308,6 @@
     box-shadow:
       0 14px 34px rgb(83 60 32 / 16%),
       inset 0 1px 0 rgb(255 252 239 / 78%);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
   }
 
   html[data-theme='light'] .theme-option:hover,
