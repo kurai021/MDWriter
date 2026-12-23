@@ -203,7 +203,7 @@
   .transition-menu {
     position: fixed;
     z-index: 1000;
-    width: 16rem;
+    width: 13.5rem;
     max-height: 19rem;
     overflow-y: auto;
     padding: 0.32rem;
@@ -212,8 +212,6 @@
     border: 1px solid var(--border-strong);
     border-radius: 0.72rem;
     box-shadow: var(--shadow-floating);
-    -webkit-backdrop-filter: blur(18px) saturate(115%);
-    backdrop-filter: blur(18px) saturate(115%);
   }
   .transition-option {
     width: 100%;
@@ -282,7 +280,7 @@
   html[data-theme='light'] .transition-trigger:hover,
   html[data-theme='light'] .transition-trigger[aria-expanded='true'] {
     color: #392f22;
-    background: rgb(250 244 231 / 82%);
+    background: rgb(250 244 231 / 94%);
     border-color: rgb(111 83 49 / 25%);
   }
   html[data-theme='light'] .transition-menu {
@@ -291,8 +289,6 @@
     box-shadow:
       0 14px 34px rgb(83 60 32 / 16%),
       inset 0 1px 0 rgb(255 252 239 / 78%);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
   }
   html[data-theme='light'] .transition-option:hover,
   html[data-theme='light'] .transition-option:focus-visible,
