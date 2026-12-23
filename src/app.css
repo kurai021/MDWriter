@@ -1640,7 +1640,7 @@ html[data-theme='light'] .sidebar-tabs {
 html[data-theme='light'] .sidebar-tabs button.active {
   color: var(--text-primary);
   background: var(--surface-tab-active);
-  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+  box-shadow: none;
 }
 
 html[data-theme='light'] .outline-entry.active {
@@ -2068,7 +2068,7 @@ html[data-theme='dark'] .sidebar-tabs {
 html[data-theme='dark'] .sidebar-tabs button.active {
   color: var(--text-primary);
   background: var(--surface-tab-active);
-  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+  box-shadow: none;
 }
 
 html[data-theme='dark'] .outline-entry.active {
@@ -2277,6 +2277,14 @@ html[data-theme='dark'][data-syntax-colors='true'] {
   .tabbar .tab,
   .tabbar .tab-label {
     transition: none;
+  }
+}
+
+/* Keep native select affordances in Windows high-contrast modes. */
+@media (forced-colors: active) {
+  .settings-field select {
+    appearance: auto;
+    background-image: none;
   }
 }
 

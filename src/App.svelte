@@ -1833,7 +1833,7 @@
 
   .sidebar-tabs button.active {
     color: var(--text-primary);
-    border-bottom-color: var(--text-primary);
+    border-bottom-color: var(--hanji-terracotta-foreground);
   }
 
   .sidebar-content {
