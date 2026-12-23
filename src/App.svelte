@@ -1613,7 +1613,13 @@
               ? 'Caps Lock is active'
               : 'Shift is held'}
           aria-hidden="true"
-        >{capsLockOn && shiftHeld ? 'CAPS · SHIFT' : capsLockOn ? 'CAPS' : 'SHIFT'}</span>
+        >
+          {capsLockOn && shiftHeld
+            ? 'CAPS · SHIFT'
+            : capsLockOn
+              ? 'CAPS'
+              : 'SHIFT'}
+        </span>
       {/if}
       <span class="statusbar-location">{activeFolder ?? 'Markdown'}</span>
       {#if writingStats}
