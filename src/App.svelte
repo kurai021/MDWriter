@@ -1814,12 +1814,7 @@
 {/if}
 
 {#if helpOpen}
-  <HelpDialog
-    {registry}
-    bindings={effectiveBindings}
-    {targetOS}
-    onclose={() => (helpOpen = false)}
-  />
+  <HelpDialog onclose={() => (helpOpen = false)} />
 {/if}
 
 {#if closeRequest}
