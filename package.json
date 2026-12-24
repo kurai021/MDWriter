@@ -1,5 +1,5 @@
 {
-  "name": "mdwriter",
+  "name": "hanji",
   "version": "0.1.0",
   "private": true,
   "description": "A local, keyboard-first, source-first Markdown editor",
