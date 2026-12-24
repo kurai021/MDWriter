@@ -28,7 +28,7 @@ for (const name of [
   decode(`brand-source/svg/${name}.gz.b64`, `public/brand/${name}`, true);
 }
 
-for (const name of ['32x32.png', '128x128.png', '128x128@2x.png', 'icon.ico']) {
+for (const name of ['32x32.png', '128x128.png', '128x128@2x.png', 'icon.png', 'icon.ico']) {
   decode(`brand-source/tauri/${name}.b64`, `src-tauri/icons/${name}`);
 }
 
