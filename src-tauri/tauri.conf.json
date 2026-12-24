@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MDWriter",
+  "productName": "HANJI",
   "version": "0.1.0",
   "identifier": "io.github.kurai021.mdwriter",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MDWriter",
+        "title": "HANJI",
         "width": 1280,
         "height": 800,
         "minWidth": 1024,
