@@ -656,6 +656,17 @@
   });
 
   registry.register({
+    id: 'about.show',
+    title: 'About HANJI',
+    category: 'Help',
+    handler: () => {
+      paletteOpen = false;
+      quickOpenOpen = false;
+      aboutOpen = true;
+    },
+  });
+
+  registry.register({
     id: 'preferences.toggle',
     title: 'Toggle Preferences',
     category: 'View',
@@ -1258,20 +1269,6 @@
         </button>
         <button
           type="button"
-          class="topbar-about-trigger"
-          aria-label="About HANJI"
-          title="About HANJI"
-          aria-haspopup="dialog"
-          aria-expanded={aboutOpen}
-          onclick={() => (aboutOpen = true)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 11v5M12 7.5h.01" />
-          </svg>
-        </button>
-        <button
-          type="button"
           class="topbar-settings-trigger"
           aria-label="Preferences"
           title="Preferences"
@@ -1286,6 +1283,20 @@
             <path
               d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"
             />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="topbar-about-trigger"
+          aria-label="About HANJI"
+          title="About HANJI"
+          aria-haspopup="dialog"
+          aria-expanded={aboutOpen}
+          onclick={() => (aboutOpen = true)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 7.5h.01" />
           </svg>
         </button>
       </div>
