@@ -1242,13 +1242,12 @@
           type="button"
           class="command-button"
           aria-label="Open command palette"
-          title={`Command palette (${formatKeybinding('Mod+Shift+P', targetOS)})`}
+          title="Command palette"
           onclick={() => registry.execute('palette.show')}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
           </svg>
-          <kbd>{formatKeybinding('Mod+Shift+P', targetOS)}</kbd>
         </button>
         <button
           type="button"
