@@ -41,6 +41,7 @@
   import MarkdownPreview from './lib/markdown/MarkdownPreview.svelte';
   import SplitView from './lib/components/SplitView.svelte';
   import HelpDialog from './lib/components/HelpDialog.svelte';
+  import AboutDialog from './lib/components/AboutDialog.svelte';
   import { HtmlExportService } from './lib/export';
   import { getWritingStatistics } from './lib/editor/writingStatistics';
   import {
@@ -93,6 +94,7 @@
   let dictionaryError = $state('');
   let personalWords = $state<readonly string[]>([]);
   let preferencesOpen = $state(false);
+  let aboutOpen = $state(false);
   let shiftHeld = $state(false);
   let capsLockOn = $state(false);
   let keyboardIndicatorPosition = $state<{
@@ -234,7 +236,7 @@
   function getCommandContext(): CommandContext {
     if (quickOpenOpen) return 'quickOpen';
     if (paletteOpen) return 'palette';
-    if (helpOpen || closeRequest) return 'dialog';
+    if (helpOpen || aboutOpen || preferencesOpen || closeRequest) return 'dialog';
 
     const activeElement = document.activeElement;
     if (
@@ -1096,12 +1098,17 @@
     });
     const closeSpellingContext = () => (spellingContext = null);
     const handlePreferencesEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !preferencesOpen) return;
+      if (event.key !== 'Escape') return;
+      if (aboutOpen) {
+        event.preventDefault();
+        aboutOpen = false;
+        document.querySelector<HTMLButtonElement>('.topbar-about-trigger')?.focus();
+        return;
+      }
+      if (!preferencesOpen) return;
       event.preventDefault();
       closePreferences();
-      document
-        .querySelector<HTMLButtonElement>('.topbar-settings-trigger')
-        ?.focus();
+      document.querySelector<HTMLButtonElement>('.topbar-settings-trigger')?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
@@ -1202,7 +1209,7 @@
 <div class="app-frame">
   {#if !zenMode}
     <header class="topbar">
-      <span class="brand">MDWriter</span>
+      <span class="brand">HANJI</span>
       <div class="file-actions" aria-label="File actions">
         <button
           type="button"
@@ -1247,6 +1254,20 @@
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="topbar-about-trigger"
+          aria-label="About HANJI"
+          title="About HANJI"
+          aria-haspopup="dialog"
+          aria-expanded={aboutOpen}
+          onclick={() => (aboutOpen = true)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 7.5h.01" />
           </svg>
         </button>
         <button
@@ -1816,6 +1837,10 @@
   <HelpDialog onclose={() => (helpOpen = false)} />
 {/if}
 
+{#if aboutOpen}
+  <AboutDialog onclose={() => (aboutOpen = false)} />
+{/if}
+
 {#if closeRequest}
   <CloseDocumentDialog
     documentName={closeRequest.name}
@@ -1951,7 +1976,8 @@
   }
   .icon-button,
   .command-button,
-  .topbar-settings-trigger {
+  .topbar-settings-trigger,
+  .topbar-about-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1967,7 +1993,8 @@
       background 120ms ease,
       border-color 120ms ease;
   }
-  .topbar-settings-trigger svg {
+  .topbar-settings-trigger svg,
+  .topbar-about-trigger svg {
     width: 1.1rem;
     height: 1.1rem;
     fill: none;
@@ -1990,7 +2017,9 @@
   .icon-button:hover,
   .command-button:hover,
   .topbar-settings-trigger:hover,
-  .topbar-settings-trigger[aria-expanded='true'] {
+  .topbar-settings-trigger[aria-expanded='true'],
+  .topbar-about-trigger:hover,
+  .topbar-about-trigger[aria-expanded='true'] {
     color: var(--text-primary);
     background: var(--state-hover);
     border-color: var(--border-subtle);
