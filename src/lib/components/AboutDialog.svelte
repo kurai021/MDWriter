@@ -40,19 +40,6 @@
     </header>
 
     <div class="about-content">
-      <div class="about-mark" aria-hidden="true">
-        <span class="about-reel"></span>
-        <span class="about-reel"></span>
-        <span class="about-type type-one"></span>
-        <span class="about-type type-two"></span>
-        <span class="about-type type-three"></span>
-        <span class="about-key key-one"></span>
-        <span class="about-key key-two"></span>
-        <span class="about-key key-three"></span>
-        <span class="about-key key-four"></span>
-        <span class="about-key key-five"></span>
-        <span class="about-key key-six"></span>
-      </div>
       <h2 id="about-title">HANJI</h2>
       <p class="about-tagline">A Markdown editor for the joy of writing.</p>
       <p class="about-description">
@@ -131,58 +118,6 @@
     padding: 2rem 2.2rem 1.8rem;
     text-align: center;
   }
-
-  .about-mark {
-    position: relative;
-    width: 6.25rem;
-    height: 6.25rem;
-    overflow: hidden;
-    background: var(--text-primary);
-    border-radius: 1.35rem;
-  }
-
-  .about-reel {
-    position: absolute;
-    top: 1.72rem;
-    width: 1.05rem;
-    height: 1.05rem;
-    background: var(--hanji-terracotta);
-    border: 0.3rem solid var(--text-primary);
-    border-radius: 50%;
-    box-shadow: 0 0 0 0.12rem var(--hanji-terracotta);
-  }
-
-  .about-reel:first-child { left: 0.72rem; }
-  .about-reel:nth-child(2) { right: 0.72rem; }
-
-  .about-type {
-    position: absolute;
-    top: 2.75rem;
-    width: 0.28rem;
-    height: 0.8rem;
-    background: var(--surface-floating);
-    transform-origin: top center;
-    border-radius: 1px;
-  }
-
-  .type-one { left: 2.2rem; transform: rotate(-28deg); }
-  .type-two { left: 2.95rem; transform: rotate(-8deg); }
-  .type-three { left: 3.7rem; transform: rotate(12deg); }
-
-  .about-key {
-    position: absolute;
-    width: 0.62rem;
-    height: 0.62rem;
-    background: var(--surface-floating);
-    border-radius: 50%;
-  }
-
-  .key-one { left: 1.05rem; bottom: 1.45rem; }
-  .key-two { left: 2.05rem; bottom: 1.45rem; }
-  .key-three { left: 3.05rem; bottom: 1.45rem; }
-  .key-four { left: 4.05rem; bottom: 1.45rem; }
-  .key-five { left: 1.55rem; bottom: 0.55rem; }
-  .key-six { left: 3.55rem; bottom: 0.55rem; }
 
   .about-content h2 {
     margin: 1rem 0 0;
