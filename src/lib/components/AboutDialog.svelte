@@ -40,7 +40,7 @@
     </header>
 
     <div class="about-content">
-      <h2 id="about-title">HANJI</h2>
+      <img class="about-logo" src="/brand/imagotipo.svg" alt="HANJI" />
       <p class="about-tagline">A Markdown editor for the joy of writing.</p>
       <p class="about-description">
         A thoughtful, keyboard-first writing space that keeps Markdown simple
@@ -119,11 +119,12 @@
     text-align: center;
   }
 
-  .about-content h2 {
-    margin: 1rem 0 0;
-    font-size: 1.45rem;
-    font-weight: 720;
-    letter-spacing: 0.04em;
+  .about-logo {
+    display: block;
+    width: min(15rem, 82%);
+    height: auto;
+    margin: 0.65rem 0 0.35rem;
+    object-fit: contain;
   }
 
   .about-tagline {
