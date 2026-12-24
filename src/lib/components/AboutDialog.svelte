@@ -11,8 +11,8 @@
 
   onMount(() => {
     void getVersion()
-      .then((value) => (version = value))
-      .catch(() => (version = '0.1.0'));
+      .then((value) => (version = value.replace(/\.0$/, '')))
+      .catch(() => (version = '26.12'));
   });
 </script>
 
