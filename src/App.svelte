@@ -1220,7 +1220,8 @@
 <div class="app-frame">
   {#if !zenMode}
     <header class="topbar">
-      <img class="brand-logo" src="/brand/imagotipo.svg" alt="HANJI" />
+      <img class="brand-logo brand-logo-light" src="/brand/imagotipo.svg" alt="HANJI" />
+      <img class="brand-logo brand-logo-dark" src="/brand/imagotipo_negativo_paper.svg" alt="HANJI" />
       <div class="file-actions" aria-label="File actions">
         <button
           type="button"
@@ -1980,6 +1981,10 @@
     object-fit: contain;
     object-position: left center;
   }
+
+  .brand-logo-dark { display: none; }
+  :global(html[data-theme='dark']) .brand-logo-light { display: none; }
+  :global(html[data-theme='dark']) .brand-logo-dark { display: block; }
 
   .file-actions,
   .topbar-tools {
