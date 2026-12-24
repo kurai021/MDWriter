@@ -1220,7 +1220,7 @@
 <div class="app-frame">
   {#if !zenMode}
     <header class="topbar">
-      <span class="brand">HANJI</span>
+      <img class="brand-logo" src="/brand/imagotipo.svg" alt="HANJI" />
       <div class="file-actions" aria-label="File actions">
         <button
           type="button"
@@ -1972,10 +1972,13 @@
     backdrop-filter: blur(var(--blur-chrome)) saturate(125%);
   }
 
-  .brand {
-    margin-right: 0.3rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+  .brand-logo {
+    display: block;
+    width: 5.6rem;
+    height: 2.15rem;
+    flex: none;
+    object-fit: contain;
+    object-position: left center;
   }
 
   .file-actions,
