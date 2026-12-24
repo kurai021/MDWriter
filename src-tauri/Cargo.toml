@@ -1,6 +1,6 @@
 [package]
 name = "mdwriter"
-version = "0.1.0"
+version = "26.12.0"
 description = "A local, keyboard-first, source-first Markdown editor"
 authors = ["Richard Armuelles"]
 edition = "2024"
