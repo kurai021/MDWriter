@@ -50,7 +50,7 @@
     </div>
 
     <footer class="about-footer">
-      <span>Made for people who love to write.</span>
+      <span>Made for people who ❤️ to write.</span>
       <a href="https://github.com/kurai021/MDWriter" target="_blank" rel="noreferrer">
         Source code
       </a>
