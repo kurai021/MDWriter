@@ -2566,6 +2566,9 @@
     font-size: 0.68rem;
   }
   @media (max-width: 560px) {
+    .brand-logo {
+      width: 4.5rem;
+    }
     .topbar {
       gap: 0.35rem;
       padding-inline: 0.45rem;
