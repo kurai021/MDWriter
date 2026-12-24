@@ -40,7 +40,8 @@
     </header>
 
     <div class="about-content">
-      <img class="about-logo" src="/brand/imagotipo.svg" alt="HANJI" />
+      <img class="about-logo about-logo-light" src="/brand/imagotipo.svg" alt="HANJI" />
+      <img class="about-logo about-logo-dark" src="/brand/imagotipo_negativo_paper.svg" alt="HANJI" />
       <p class="about-tagline">A Markdown editor for the joy of writing.</p>
       <p class="about-description">
         A thoughtful, keyboard-first writing space that keeps Markdown simple
@@ -126,6 +127,10 @@
     margin: 0.65rem 0 0.35rem;
     object-fit: contain;
   }
+
+  .about-logo-dark { display: none; }
+  :global(html[data-theme='dark']) .about-logo-light { display: none; }
+  :global(html[data-theme='dark']) .about-logo-dark { display: block; }
 
   .about-tagline {
     margin: 0.45rem 0 0;
