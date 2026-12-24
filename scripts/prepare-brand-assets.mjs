@@ -24,6 +24,8 @@ for (const name of [
   'logotipo_grafito.svg',
   'logotipo_negativo_paper.svg',
   'isotipo_nombre.svg',
+  'imagotipo_negativo_paper.svg',
+  'isotipo_nombre_negativo_paper.svg',
 ]) {
   decode(`brand-source/svg/${name}.gz.b64`, `public/brand/${name}`, true);
 }
