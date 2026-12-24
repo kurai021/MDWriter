@@ -1976,6 +1976,17 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .command-button svg {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .topbar-settings-trigger:hover,
   .topbar-settings-trigger[aria-expanded='true'] {
     color: var(--text-primary);
