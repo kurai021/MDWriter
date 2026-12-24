@@ -19,8 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
-    "predev": "node scripts/prepare-fonts.mjs",
-    "prebuild": "node scripts/prepare-fonts.mjs"
+    "predev": "node scripts/prepare-fonts.mjs && node scripts/prepare-brand-assets.mjs",
+    "prebuild": "node scripts/prepare-fonts.mjs && node scripts/prepare-brand-assets.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",
