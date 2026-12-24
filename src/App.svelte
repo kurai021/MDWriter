@@ -1987,6 +1987,8 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .icon-button:hover,
+  .command-button:hover,
   .topbar-settings-trigger:hover,
   .topbar-settings-trigger[aria-expanded='true'] {
     color: var(--text-primary);
