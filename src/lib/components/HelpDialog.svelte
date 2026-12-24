@@ -7,6 +7,7 @@
 
   let { onclose }: Props = $props();
   let dialog: HTMLDialogElement;
+  let activeHelpSection = $state('help-blocks');
 
   onMount(() => {
     if (typeof dialog.showModal === 'function') {
@@ -35,13 +36,48 @@
   </header>
 
   <nav class="help-nav" aria-label="Markdown guide sections">
-    <a href="#help-blocks">Structure</a>
-    <a href="#help-inline">Formatting</a>
-    <a href="#help-lists">Lists</a>
-    <a href="#help-tables">Tables</a>
-    <a href="#help-links">Links and images</a>
-    <a href="#help-code">Code</a>
-    <a href="#help-extended">Extensions</a>
+    <a
+      href="#help-blocks"
+      class:active={activeHelpSection === 'help-blocks'}
+      aria-current={activeHelpSection === 'help-blocks' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-blocks')}
+    >Structure</a>
+    <a
+      href="#help-inline"
+      class:active={activeHelpSection === 'help-inline'}
+      aria-current={activeHelpSection === 'help-inline' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-inline')}
+    >Formatting</a>
+    <a
+      href="#help-lists"
+      class:active={activeHelpSection === 'help-lists'}
+      aria-current={activeHelpSection === 'help-lists' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-lists')}
+    >Lists</a>
+    <a
+      href="#help-tables"
+      class:active={activeHelpSection === 'help-tables'}
+      aria-current={activeHelpSection === 'help-tables' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-tables')}
+    >Tables</a>
+    <a
+      href="#help-links"
+      class:active={activeHelpSection === 'help-links'}
+      aria-current={activeHelpSection === 'help-links' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-links')}
+    >Links and images</a>
+    <a
+      href="#help-code"
+      class:active={activeHelpSection === 'help-code'}
+      aria-current={activeHelpSection === 'help-code' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-code')}
+    >Code</a>
+    <a
+      href="#help-extended"
+      class:active={activeHelpSection === 'help-extended'}
+      aria-current={activeHelpSection === 'help-extended' ? 'location' : undefined}
+      onclick={() => (activeHelpSection = 'help-extended')}
+    >Extensions</a>
   </nav>
 
   <div class="help-content">
@@ -230,22 +266,36 @@ function greet(name: string) {'{'}
 
   .help-nav {
     display: flex;
+    flex: none;
     flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    padding: 0.65rem 1rem;
+    gap: 0.2rem;
+    padding: 0.45rem 1.1rem 0;
+    background: var(--surface-chrome);
     border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
   }
 
   .help-nav a {
-    color: var(--text-secondary);
+    position: relative;
+    padding: 0.55rem 0.8rem 0.65rem;
+    color: var(--text-muted);
     text-decoration: none;
+    border-bottom: 2px solid transparent;
   }
 
   .help-nav a:hover {
     color: var(--text-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  }
+
+  .help-nav a.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--hanji-terracotta-foreground);
+  }
+
+  .help-nav a:focus-visible {
+    outline: 2px solid var(--hanji-terracotta-foreground);
+    outline-offset: -2px;
+    border-radius: 3px;
   }
 
   .help-content {
