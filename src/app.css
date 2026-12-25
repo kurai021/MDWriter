@@ -1,0 +1,2400 @@
+@import url('/fonts/typography.css');
+
+:root,
+html[data-theme='light'] {
+  /* HANJI brand primitives. Keep these six values stable across themes. */
+  --hanji-brand-graphite: #202326;
+  --hanji-brand-paper: #f3f0e9;
+  --hanji-brand-terracotta: #b65c3c;
+  --hanji-brand-stone: #9a9b96;
+  --hanji-brand-teal: #087e8b;
+  --hanji-brand-sage: #6ba368;
+
+  /* Semantic foundations. These tokens guide future styling without prescribing it. */
+  --hanji-color-canvas: var(--canvas);
+  --hanji-color-surface: var(--surface-workspace);
+  --hanji-color-surface-raised: var(--surface-floating);
+  --hanji-color-text: var(--text-primary);
+  --hanji-color-text-secondary: var(--text-secondary);
+  --hanji-color-text-muted: var(--text-muted);
+  --hanji-color-border: var(--border-subtle);
+  --hanji-color-border-strong: var(--border-strong);
+
+  /*
+   * Accent roles:
+   * - brand is the unchanged identity color above;
+   * - foreground is tuned for readable text and icons on the theme foundation;
+   * - subtle is a low-emphasis tint for fills and state backgrounds.
+   * Choose by context; these are useful defaults, not mandatory assignments.
+   */
+  --hanji-terracotta-foreground: #a8573a;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 10%);
+  --hanji-teal-foreground: #097986;
+  --hanji-teal-subtle: rgb(8 126 139 / 10%);
+  --hanji-sage-foreground: #517651;
+  --hanji-sage-subtle: rgb(107 163 104 / 10%);
+
+  /* Stone is intentionally quiet: reserve it for decorative structure. */
+  --hanji-stone-line: rgb(154 155 150 / 28%);
+  --hanji-stone-detail: rgb(154 155 150 / 42%);
+
+  --hanji-color-action: var(--hanji-terracotta-foreground);
+  --hanji-color-information: var(--hanji-teal-foreground);
+  --hanji-color-success: var(--hanji-sage-foreground);
+  --hanji-color-neutral: var(--hanji-stone-detail);
+
+  /* Existing foundations exposed through the HANJI token namespace. */
+  --hanji-font-ui: var(--font-ui);
+  --hanji-font-editor: var(--font-editor);
+  --hanji-font-reading: var(--font-reading);
+  --hanji-radius-control: var(--radius-control);
+  --hanji-radius-code: var(--radius-code);
+  --hanji-radius-floating: var(--radius-floating);
+  --hanji-shadow-chrome: var(--shadow-chrome);
+  --hanji-shadow-floating: var(--shadow-floating);
+  --hanji-shadow-palette: var(--shadow-palette);
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  background: var(--canvas);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --font-ui: 'Inter', sans-serif;
+  --font-editor: 'Commit Mono', monospace;
+  --font-editor-variation-settings: normal;
+  --font-reading: 'Literata', Georgia, serif;
+
+  --radius-control: 6px;
+  --radius-code: 8px;
+  --radius-floating: 14px;
+  --blur-chrome: 22px;
+  --blur-floating: 28px;
+  --glass-top-light: rgb(255 255 255 / 48%);
+  --glass-bottom-shade: rgb(35 34 30 / 3%);
+
+  --canvas: #e7e5e0;
+  --ambient-highlight: rgb(255 255 255 / 58%);
+  --ambient-shadow: rgb(70 66 58 / 4.5%);
+
+  --surface-workspace: rgb(250 249 246 / 98.5%);
+  --surface-preview: rgb(248 246 241 / 98.5%);
+  --surface-chrome-fallback: rgb(248 247 243 / 94%);
+  --surface-floating-fallback: rgb(253 252 249 / 96%);
+  --surface-chrome: rgb(248 247 243 / 34%);
+  --surface-floating: rgb(253 252 249 / 48%);
+  --surface-tab-active: rgb(250 249 246 / 62%);
+  --surface-inset: rgb(33 34 31 / 4.5%);
+
+  --border-subtle: rgb(31 32 29 / 10%);
+  --border-strong: rgb(31 32 29 / 17%);
+  --glass-highlight: rgb(255 255 255 / 72%);
+  --glass-edge: rgb(255 255 255 / 34%);
+
+  --text-primary: #242522;
+  --text-secondary: #5b5d58;
+  --text-muted: #686b65;
+  --state-hover: rgb(33 34 31 / 5.5%);
+  --state-active: rgb(33 34 31 / 9%);
+  --selection: rgb(33 34 31 / 10%);
+  --active-line: rgb(33 34 31 / 3.5%);
+  --error: #a44338;
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(255 255 255 / 70%), 0 5px 18px rgb(44 42 36 / 4%);
+  --shadow-floating:
+    0 16px 44px rgb(44 42 36 / 12%), inset 0 1px 0 rgb(255 255 255 / 76%);
+  --shadow-palette:
+    0 22px 58px rgb(44 42 36 / 15%), inset 0 1px 0 rgb(255 255 255 / 82%);
+  --scrim: rgb(27 27 25 / 8%);
+  --focus-ring: rgb(31 32 29 / 48%);
+
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent: var(--text-primary);
+  --surface: var(--surface-workspace);
+  --editor-background: var(--surface-workspace);
+  --border: var(--border-subtle);
+
+  --syntax-heading: #242522;
+  --syntax-link: #3f413d;
+  --syntax-code: #4a4c47;
+  --syntax-list: #555750;
+  --syntax-keyword: #333530;
+  --syntax-string: #555750;
+  --syntax-number: var(--syntax-string);
+  --syntax-function: var(--syntax-code);
+  --syntax-type: var(--syntax-code);
+  --syntax-property: var(--syntax-code);
+  --syntax-punctuation: var(--text-secondary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+html {
+  background: var(--canvas);
+}
+
+body {
+  background:
+    radial-gradient(
+      1200px 720px at 16% -12%,
+      var(--ambient-highlight),
+      transparent 68%
+    ),
+    radial-gradient(
+      1000px 760px at 94% 112%,
+      var(--ambient-shadow),
+      transparent 70%
+    ),
+    var(--canvas);
+}
+
+html[data-theme='light'] {
+  --surface-workspace: rgb(250 249 246 / 86%);
+  --surface-preview: rgb(248 246 241 / 83%);
+}
+
+html[data-theme='light'] body {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(
+      ellipse 82rem 58rem at 24% 12%,
+      rgb(255 251 238 / 28%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 56rem 44rem at 92% 92%,
+      rgb(151 117 75 / 3.5%),
+      transparent 76%
+    ),
+    var(--canvas);
+  background-attachment: fixed;
+}
+
+/* A washi-like fiber field. Kept behind the application chrome and workspaces. */
+html[data-theme='light'] body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68 .11' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.28'/%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  content: '';
+}
+
+/* Very faint coffee rings at the paper's edges, never under the text column. */
+html[data-theme='light'] body::after {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 176px 118px at 100% 0%,
+      transparent 57%,
+      rgb(126 91 52 / 5.5%) 59%,
+      rgb(126 91 52 / 2.2%) 62%,
+      transparent 67%
+    ),
+    radial-gradient(
+      ellipse 94px 62px at 98% 2%,
+      rgb(126 91 52 / 2.2%) 0%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 138px 94px at 0% 100%,
+      transparent 57%,
+      rgb(126 91 52 / 4.2%) 59%,
+      rgb(126 91 52 / 1.8%) 62%,
+      transparent 68%
+    );
+  opacity: 0.8;
+  content: '';
+}
+
+/* Light-only translucent paper surfaces; dark mode keeps its existing graphite. */
+html[data-theme='light'] .editor-host .cm-editor,
+html[data-theme='light'] .preview-shell {
+  -webkit-backdrop-filter: blur(1.4px) saturate(104%);
+  backdrop-filter: blur(1.4px) saturate(104%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 46%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Keep system-selected dark mode aligned with the explicit dark theme. */
+    --hanji-terracotta-foreground: #c1765a;
+    --hanji-terracotta-subtle: rgb(182 92 60 / 18%);
+    --hanji-teal-foreground: #38969e;
+    --hanji-teal-subtle: rgb(8 126 139 / 18%);
+    --hanji-sage-foreground: #6ba368;
+    --hanji-sage-subtle: rgb(107 163 104 / 18%);
+    --hanji-stone-line: rgb(154 155 150 / 24%);
+    --hanji-stone-detail: rgb(154 155 150 / 38%);
+
+    color: var(--text-primary);
+    background: var(--canvas);
+    color-scheme: dark;
+
+    --canvas: #0e0f10;
+    --ambient-highlight: rgb(255 255 255 / 3.5%);
+    --ambient-shadow: rgb(0 0 0 / 20%);
+    --glass-top-light: rgb(255 255 255 / 12%);
+    --glass-bottom-shade: rgb(0 0 0 / 5%);
+
+    --surface-workspace: rgb(20 21 22 / 98.5%);
+    --surface-preview: rgb(23 24 25 / 98.5%);
+    --surface-chrome-fallback: rgb(25 26 27 / 94%);
+    --surface-floating-fallback: rgb(29 30 31 / 96%);
+    --surface-chrome: rgb(25 26 27 / 32%);
+    --surface-floating: rgb(29 30 31 / 44%);
+    --surface-tab-active: rgb(255 255 255 / 7%);
+    --surface-inset: rgb(255 255 255 / 4.5%);
+
+    --border-subtle: rgb(255 255 255 / 8%);
+    --border-strong: rgb(255 255 255 / 14%);
+    --glass-highlight: rgb(255 255 255 / 18%);
+    --glass-edge: rgb(255 255 255 / 22%);
+
+    --text-primary: #e8e9e6;
+    --text-secondary: #a6a8a3;
+    --text-muted: #848782;
+    --state-hover: rgb(255 255 255 / 4.5%);
+    --state-active: rgb(255 255 255 / 8%);
+    --selection: rgb(255 255 255 / 10%);
+    --active-line: rgb(255 255 255 / 3.5%);
+    --error: #e2a39b;
+
+    --shadow-chrome:
+      inset 0 1px 0 rgb(255 255 255 / 12%), 0 5px 18px rgb(0 0 0 / 14%);
+    --shadow-floating:
+      0 18px 48px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 18%);
+    --shadow-palette:
+      0 24px 60px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 20%);
+    --scrim: rgb(0 0 0 / 10%);
+    --focus-ring: rgb(255 255 255 / 45%);
+
+    --text: var(--text-primary);
+    --muted: var(--text-secondary);
+    --accent: var(--text-primary);
+    --surface: var(--surface-workspace);
+    --editor-background: var(--surface-workspace);
+    --border: var(--border-subtle);
+
+    --syntax-heading: #e8e9e6;
+    --syntax-link: #c4c6c1;
+    --syntax-code: #c4c6c1;
+    --syntax-list: #a6a8a3;
+    --syntax-keyword: #d4d6d1;
+    --syntax-string: #a6a8a3;
+    --syntax-number: var(--syntax-string);
+    --syntax-function: var(--syntax-code);
+    --syntax-type: var(--syntax-code);
+    --syntax-property: var(--syntax-code);
+    --syntax-punctuation: var(--text-secondary);
+  }
+}
+
+html[data-theme='dark'] {
+  /* Dark-theme accent foregrounds are tuned independently from the light theme. */
+  --hanji-terracotta-foreground: #c1765a;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 18%);
+  --hanji-teal-foreground: #38969e;
+  --hanji-teal-subtle: rgb(8 126 139 / 18%);
+  --hanji-sage-foreground: #6ba368;
+  --hanji-sage-subtle: rgb(107 163 104 / 18%);
+  --hanji-stone-line: rgb(154 155 150 / 24%);
+  --hanji-stone-detail: rgb(154 155 150 / 38%);
+
+  color: var(--text-primary);
+  background: var(--canvas);
+  color-scheme: dark;
+
+  --canvas: #0e0f10;
+  --ambient-highlight: rgb(255 255 255 / 3.5%);
+  --ambient-shadow: rgb(0 0 0 / 20%);
+  --glass-top-light: rgb(255 255 255 / 12%);
+  --glass-bottom-shade: rgb(0 0 0 / 5%);
+
+  --surface-workspace: rgb(20 21 22 / 98.5%);
+  --surface-preview: rgb(23 24 25 / 98.5%);
+  --surface-chrome-fallback: rgb(25 26 27 / 94%);
+  --surface-floating-fallback: rgb(29 30 31 / 96%);
+  --surface-chrome: rgb(25 26 27 / 32%);
+  --surface-floating: rgb(29 30 31 / 44%);
+  --surface-tab-active: rgb(255 255 255 / 7%);
+  --surface-inset: rgb(255 255 255 / 4.5%);
+
+  --border-subtle: rgb(255 255 255 / 8%);
+  --border-strong: rgb(255 255 255 / 14%);
+  --glass-highlight: rgb(255 255 255 / 18%);
+  --glass-edge: rgb(255 255 255 / 22%);
+
+  --text-primary: #e8e9e6;
+  --text-secondary: #a6a8a3;
+  --text-muted: #848782;
+  --state-hover: rgb(255 255 255 / 4.5%);
+  --state-active: rgb(255 255 255 / 8%);
+  --selection: rgb(255 255 255 / 10%);
+  --active-line: rgb(255 255 255 / 3.5%);
+  --error: #e2a39b;
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(255 255 255 / 12%), 0 5px 18px rgb(0 0 0 / 14%);
+  --shadow-floating:
+    0 18px 48px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  --shadow-palette:
+    0 24px 60px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 20%);
+  --scrim: rgb(0 0 0 / 10%);
+  --focus-ring: rgb(255 255 255 / 45%);
+
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent: var(--text-primary);
+  --surface: var(--surface-workspace);
+  --editor-background: var(--surface-workspace);
+  --border: var(--border-subtle);
+
+  --syntax-heading: #e8e9e6;
+  --syntax-link: #c4c6c1;
+  --syntax-code: #c4c6c1;
+  --syntax-list: #a6a8a3;
+  --syntax-keyword: #d4d6d1;
+  --syntax-string: #a6a8a3;
+  --syntax-number: var(--syntax-string);
+  --syntax-function: var(--syntax-code);
+  --syntax-type: var(--syntax-code);
+  --syntax-property: var(--syntax-code);
+  --syntax-punctuation: var(--text-secondary);
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root,
+  html[data-theme='light'],
+  html[data-theme='dark'] {
+    --surface-chrome: var(--surface-chrome-fallback);
+    --surface-floating: var(--surface-floating-fallback);
+  }
+}
+
+/* Restrained glass finish: a fine illuminated rim, not a painted overlay. */
+:where(.topbar, .sidebar, .tabbar, .statusbar, .file-error) {
+  position: relative;
+  isolation: isolate;
+}
+
+:where(.command-palette, .quick-open, .help-dialog, .close-dialog) {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:where(
+  .topbar,
+  .sidebar,
+  .tabbar,
+  .statusbar,
+  .file-error,
+  .command-palette,
+  .quick-open,
+  .help-dialog,
+  .close-dialog
+)::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--glass-top-light) 0,
+    transparent 22%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-edge);
+  content: '';
+}
+
+:where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )
+  > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional low-chroma syntax colors. Without the attribute, syntax remains monochrome. */
+html[data-theme='light'][data-syntax-colors='true'] {
+  --syntax-heading: #735b96;
+  --syntax-link: #366d90;
+  --syntax-code: #47776e;
+  --syntax-list: #987540;
+  --syntax-keyword: #865b7f;
+  --syntax-string: #5c7b50;
+  --syntax-number: #98683b;
+  --syntax-function: #376f94;
+  --syntax-type: #4d776e;
+  --syntax-property: #8a7048;
+  --syntax-punctuation: #77766f;
+}
+
+html[data-theme='dark'][data-syntax-colors='true'] {
+  --syntax-heading: #c3ade6;
+  --syntax-link: #93c7e7;
+  --syntax-code: #9bcfc3;
+  --syntax-list: #d6b77d;
+  --syntax-keyword: #d3a5c9;
+  --syntax-string: #b2d195;
+  --syntax-number: #e4b984;
+  --syntax-function: #9bc8e8;
+  --syntax-type: #a0cec3;
+  --syntax-property: #d8c596;
+  --syntax-punctuation: #b3b5af;
+}
+
+@media (forced-colors: active) {
+  :where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )::before,
+  :where(
+    .topbar,
+    .sidebar,
+    .tabbar,
+    .statusbar,
+    .file-error,
+    .command-palette,
+    .quick-open,
+    .help-dialog,
+    .close-dialog
+  )::after {
+    display: none;
+  }
+
+  :root {
+    --surface-chrome: Canvas;
+    --surface-floating: Canvas;
+    --surface-workspace: Canvas;
+    --surface-preview: Canvas;
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+  }
+}
+
+@media print {
+  .topbar,
+  .file-error,
+  .sidebar,
+  .statusbar,
+  .tabbar,
+  .split-view > .split-pane:first-child,
+  .split-view > .divider {
+    display: none !important;
+  }
+
+  .app-frame,
+  .workspace,
+  .editor-column,
+  .editor-pane,
+  .split-view {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .split-view {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .split-pane {
+    overflow: visible !important;
+  }
+
+  .preview {
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FIELD JOURNAL — light theme
+   Aged washi paper, ink, and restrained coffee traces. CSS-only material.
+   -------------------------------------------------------------------------- */
+
+html[data-theme='light'] {
+  --canvas: #ded3bd;
+  --surface-workspace: #f0e6d2;
+  --surface-preview: #f3ead8;
+  --surface-chrome: rgb(231 220 200 / 88%);
+  --surface-chrome-fallback: #e7dcc7;
+  --surface-floating: rgb(245 236 217 / 96%);
+  --surface-floating-fallback: #f5ecd9;
+  --surface-tab-active: #f1e7d3;
+  --surface-inset: rgb(112 82 46 / 7%);
+
+  --border-subtle: rgb(103 79 49 / 15%);
+  --border-strong: rgb(103 79 49 / 25%);
+  --text-primary: #30291f;
+  --text-secondary: #655945;
+  --text-muted: #82745f;
+  --state-hover: rgb(111 83 48 / 6%);
+  --state-active: rgb(111 83 48 / 10%);
+  --selection: rgb(129 92 48 / 16%);
+  --active-line: rgb(111 83 48 / 4%);
+  --focus-ring: rgb(117 79 46 / 55%);
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(255 251 237 / 72%), 0 3px 14px rgb(76 57 32 / 7%);
+  --shadow-floating:
+    0 18px 46px rgb(72 53 29 / 16%), inset 0 1px 0 rgb(255 251 237 / 80%);
+  --shadow-palette:
+    0 24px 62px rgb(72 53 29 / 20%), inset 0 1px 0 rgb(255 251 237 / 86%);
+
+  --paper-sheet: #f0e6d2;
+  --paper-preview: #f4ecd9;
+  --paper-fiber: rgb(116 88 54 / 8%);
+  --paper-fiber-light: rgb(255 252 239 / 34%);
+  --paper-edge: rgb(107 79 46 / 11%);
+  --paper-coffee: rgb(125 83 43 / 13%);
+  --paper-coffee-soft: rgb(139 101 59 / 5%);
+}
+
+/* The desk is only a narrow, warm surround. The pages carry the paper texture. */
+html[data-theme='light'] body {
+  background:
+    radial-gradient(
+      ellipse 78rem 54rem at 18% -8%,
+      rgb(255 250 235 / 60%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 64rem 52rem at 100% 108%,
+      rgb(118 88 51 / 13%),
+      transparent 72%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(104 79 48 / 5%),
+      transparent 14%,
+      transparent 86%,
+      rgb(104 79 48 / 5%)
+    ),
+    var(--canvas);
+  background-attachment: fixed;
+}
+
+/* Remove the earlier low-contrast body-only grain: the page surfaces now own it. */
+html[data-theme='light'] body::before,
+html[data-theme='light'] body::after {
+  display: none;
+}
+
+/* Washi fibers: crossing, fine-grained fibers and irregular short strands.
+   They are generated by CSS gradients; no image asset or network request. */
+html[data-theme='light'] .editor-host,
+html[data-theme='light'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper-sheet);
+  background-image:
+    radial-gradient(
+      ellipse 72% 48% at 15% 0%,
+      rgb(255 252 238 / 64%),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 44% at 100% 100%,
+      rgb(146 109 62 / 8%),
+      transparent 78%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(111 82 48 / 7%),
+      transparent 3.2%,
+      transparent 96.5%,
+      rgb(111 82 48 / 6%)
+    ),
+    repeating-linear-gradient(
+      2.2deg,
+      transparent 0 17px,
+      rgb(119 92 59 / 2.8%) 17.35px 17.8px,
+      transparent 18.2px 32px
+    ),
+    repeating-linear-gradient(
+      91deg,
+      transparent 0 23px,
+      rgb(255 255 255 / 24%) 23.25px 23.8px,
+      transparent 24.2px 41px
+    );
+  box-shadow:
+    inset 0 0 0 1px rgb(109 81 49 / 9%),
+    inset 0 18px 40px rgb(255 252 240 / 17%);
+}
+
+/* Fine fibers and tiny inclusions sit above the paper color, below the text. */
+html[data-theme='light'] .editor-host::before,
+html[data-theme='light'] .preview-shell::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 19px 1px at 8% 14%,
+      rgb(111 81 49 / 24%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 25px 1px at 24% 33%,
+      rgb(255 255 255 / 78%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 14px 1px at 57% 12%,
+      rgb(111 81 49 / 18%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 21px 1px at 76% 71%,
+      rgb(255 255 255 / 65%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 13px 1px at 39% 88%,
+      rgb(111 81 49 / 19%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 17px 1px at 91% 42%,
+      rgb(111 81 49 / 15%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 9px 1px at 67% 91%,
+      rgb(255 255 255 / 70%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 12px 1px at 14% 76%,
+      rgb(111 81 49 / 16%),
+      transparent 100%
+    );
+  opacity: 0.76;
+  content: '';
+}
+
+html[data-theme='light'] .decoration {
+  position: absolute;
+  width: 400px;
+  top: 4%;
+  left: 55%;
+}
+
+html[data-theme='light'] .stain {
+  position: relative;
+  opacity: 0.35;
+  filter: sepia(200%) brightness(360%) contrast(130%) hue-rotate(-15deg)
+    grayscale(20%);
+  background: #eee;
+  mix-blend-mode: darken;
+  -webkit-mask:
+    radial-gradient(farthest-side at 25% 40%, #000 20%, #0000 45%),
+    radial-gradient(#0004, #0000) 10% 25% / 17% 21%,
+    radial-gradient(#0006, #0000) 30% 30% / 20% 20%,
+    radial-gradient(#000c, #0000),
+    radial-gradient(farthest-side, #0000 80%, #000);
+}
+
+/* Coffee stain inspired by Alvaro Montoro's broken-ring + splash technique. */
+html[data-theme='light'] .stain .paper-coffee-stain {
+  top: 15px;
+  left: 40%;
+  transform: translate(-50%, -5%);
+  position: relative;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 20%, #00f 10%, #0000 0),
+    radial-gradient(circle at 81% 40%, #00f 6%, #0000 0),
+    radial-gradient(circle at 20% 20%, #00f 6%, #0000 0), #fff;
+  box-shadow:
+    inset 5vmin -0.75vmin 0 -2.75vmin #006,
+    inset -1vmin -1vmin blue,
+    inset -1.5vmin 2.5vmin blue,
+    1vmin 2vmin blue,
+    -1vmin 2vmin 0 -1vmin blue,
+    0 0 0 16vmin #fff;
+  filter: blur(1.5vmin) contrast(500);
+}
+
+/* Several offset shadows form a broken crescent, not a mathematically clean ring. */
+html[data-theme='light'] .stain .paper-coffee-splash {
+  bottom: 300px;
+  left: 68%;
+  position: relative;
+  width: 12vmin;
+  aspect-ratio: 1;
+  background:
+    repeating-conic-gradient(#00f 0 3%, #0000 0 11%),
+    repeating-conic-gradient(#0000 0 5%, #00f 0 7%) 50% / 60% 60%,
+    repeating-conic-gradient(#0000 0 7%, #00f 0 9%) 50% / 70% 70%,
+    repeating-conic-gradient(#0000 0 11%, #00f 0 13%) 50% / 80% 80%,
+    radial-gradient(#00f 22%, #0000 0),
+    #fff;
+  filter: blur(0.78vmin) contrast(50) drop-shadow(0 0 0.75vmin #f008);
+  box-shadow: 0 0 0 6vmin #fff;
+  mix-blend-mode: darken;
+  border-radius: 50%;
+}
+
+/* CodeMirror and the rendered document must reveal the paper beneath them. */
+html[data-theme='light'] .editor-host .cm-editor,
+html[data-theme='light'] .editor-host .cm-gutters,
+html[data-theme='light'] .preview-shell .preview {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+html[data-theme='light'] .editor-host .cm-editor {
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .editor-host .cm-gutters {
+  border-right-color: rgb(107 79 46 / 12%);
+}
+
+/* The preview reads like a field journal; the source editor remains monospaced. */
+html[data-theme='light'] .preview-shell .preview {
+  font-family: var(--font-reading);
+  font-size: 1.02rem;
+  line-height: 1.82;
+  letter-spacing: 0.003em;
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .preview-shell .preview h1,
+html[data-theme='light'] .preview-shell .preview h2,
+html[data-theme='light'] .preview-shell .preview h3,
+html[data-theme='light'] .preview-shell .preview h4,
+html[data-theme='light'] .preview-shell .preview h5,
+html[data-theme='light'] .preview-shell .preview h6 {
+  font-family: var(--font-reading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #342b20;
+}
+
+html[data-theme='light'] .preview-shell .preview h1 {
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid rgb(119 88 52 / 18%);
+}
+
+html[data-theme='light'] .preview-shell .preview blockquote {
+  border-left-color: rgb(142 94 57 / 38%);
+  font-style: italic;
+}
+
+html[data-theme='light'] .preview-shell .preview pre {
+  background: rgb(124 94 56 / 6%);
+  border-color: rgb(113 86 53 / 13%);
+  box-shadow: inset 0 1px 2px rgb(103 77 47 / 4%);
+}
+
+html[data-theme='light'] .preview-shell .preview :not(pre) > code {
+  background: rgb(119 91 55 / 8%);
+}
+
+/* Paper-toned application chrome, with fine bookbinding lines rather than glass. */
+html[data-theme='light'] .topbar,
+html[data-theme='light'] .sidebar,
+html[data-theme='light'] .tabbar,
+html[data-theme='light'] .statusbar,
+html[data-theme='light'] .file-error {
+  background: rgb(231 220 200 / 88%);
+  border-color: rgb(103 79 49 / 15%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 252 239 / 48%),
+    0 2px 10px rgb(76 57 32 / 5%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='light']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
+  display: none;
+}
+
+html[data-theme='light'] .tabbar .tab.active {
+  background: rgb(247 239 222 / 94%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 252 239 / 78%),
+    inset 0 -1px 0 rgb(138 105 65 / 12%);
+}
+
+html[data-theme='light'] .split-view .divider {
+  background: linear-gradient(
+    90deg,
+    rgb(111 82 48 / 8%),
+    rgb(255 252 239 / 55%),
+    rgb(111 82 48 / 8%)
+  );
+  box-shadow: none;
+}
+
+html[data-theme='light'] .split-view .divider:hover,
+html[data-theme='light'] .split-view .divider:focus-visible {
+  background: rgb(132 98 58 / 12%);
+  box-shadow: inset 1px 0 0 rgb(116 84 48 / 18%);
+}
+
+html[data-theme='light'] .command-palette,
+html[data-theme='light'] .quick-open,
+html[data-theme='light'] .help-dialog,
+html[data-theme='light'] .close-dialog {
+  background: rgb(246 237 218 / 96%);
+  border-color: rgb(110 81 48 / 22%);
+  box-shadow:
+    0 24px 64px rgb(70 50 27 / 20%),
+    inset 0 1px 0 rgb(255 252 239 / 85%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Zen leaves only the page: retain all paper materials, remove the app furniture. */
+
+/* A quiet red-brown margin rule, like a field notebook, only on wide layouts. */
+@media (min-width: 1100px) {
+  html[data-theme='light'] .editor-host .cm-content {
+    box-shadow: -3rem 0 0 -2.96rem rgb(151 83 61 / 20%);
+  }
+}
+
+html[data-theme='light'] .preview-shell .preview a {
+  color: #65513b;
+  text-decoration-color: rgb(133 94 54 / 42%);
+}
+
+html[data-theme='light'] .preview-shell .preview hr {
+  border: 0;
+  border-top: 1px solid rgb(119 88 52 / 22%);
+}
+
+html[data-theme='light'] .preview-shell .preview th {
+  background: rgb(123 94 58 / 7%);
+  color: #65553f;
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+@media (max-width: 720px) {
+  html[data-theme='light'] .paper-coffee-stain {
+    opacity: 0.24;
+    transform: scale(0.82);
+    transform-origin: top right;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-theme='light'] .editor-host,
+  html[data-theme='light'] .preview-shell {
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  html[data-theme='light'] .editor-host::before,
+  html[data-theme='light'] .editor-host::after,
+  html[data-theme='light'] .preview-shell::before,
+  html[data-theme='light'] .paper-coffee-stain {
+    display: none;
+  }
+
+  html[data-theme='light'] .editor-host .cm-editor,
+  html[data-theme='light'] .editor-host .cm-gutters,
+  html[data-theme='light'] .preview-shell .preview {
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  html[data-theme='light'] .editor-host,
+  html[data-theme='light'] .preview-shell,
+  html[data-theme='light'] .editor-host .cm-editor,
+  html[data-theme='light'] .editor-host .cm-gutters,
+  html[data-theme='light'] .preview-shell .preview {
+    color: #000;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme='light'] .editor-host::before,
+  html[data-theme='light'] .editor-host::after,
+  html[data-theme='light'] .preview-shell::before,
+  html[data-theme='light'] .paper-coffee-stain {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   METEORITE — dark theme
+   A restrained Widmanstätten-inspired iron/nickel surface, CSS-generated.
+   The light theme's washi paper remains completely independent.
+   -------------------------------------------------------------------------- */
+
+html[data-theme='dark'] {
+  --canvas: #101010;
+  --surface-workspace: #191919;
+  --surface-preview: #212121;
+  --surface-chrome: rgb(25 25 25 / 92%);
+  --surface-chrome-fallback: #191919;
+  --surface-floating: rgb(41 41 41 / 96%);
+  --surface-floating-fallback: #292929;
+  --surface-tab-active: #292929;
+  --surface-inset: rgb(16 16 16 / 38%);
+
+  --border-subtle: rgb(74 74 74 / 34%);
+  --border-strong: rgb(74 74 74 / 58%);
+  --glass-highlight: rgb(74 74 74 / 25%);
+  --glass-edge: rgb(58 58 58 / 42%);
+  --glass-sheen: rgb(74 74 74 / 9%);
+  --glass-reflection: rgb(74 74 74 / 22%);
+  --glass-top-light: rgb(74 74 74 / 13%);
+  --glass-bottom-shade: rgb(16 16 16 / 12%);
+
+  --text-primary: #e5e5e5;
+  --text-secondary: #b7b7b7;
+  --text-muted: #858585;
+  --state-hover: rgb(74 74 74 / 18%);
+  --state-active: rgb(74 74 74 / 25%);
+  --selection: rgb(74 74 74 / 35%);
+  --active-line: rgb(58 58 58 / 28%);
+  --focus-ring: rgb(154 154 154 / 62%);
+  --error: #d69b92;
+
+  --shadow-chrome:
+    inset 0 1px 0 rgb(74 74 74 / 20%), inset 0 -1px 0 rgb(16 16 16 / 55%),
+    0 5px 18px rgb(0 0 0 / 30%);
+  --shadow-floating:
+    0 18px 48px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(74 74 74 / 26%);
+  --shadow-palette:
+    0 24px 64px rgb(0 0 0 / 58%), inset 0 1px 0 rgb(74 74 74 / 30%);
+
+  --meteorite-base: #101010;
+  --meteorite-deep: #191919;
+  --meteorite-mid: #212121;
+  --meteorite-surface: #292929;
+  --meteorite-facet: #313131;
+  --meteorite-lath: #3a3a3a;
+  --meteorite-silver: #424242;
+  --meteorite-glint: #4a4a4a;
+}
+
+/* The desktop surround is darker; the two writing surfaces carry the stone. */
+html[data-theme='dark'] body {
+  background-color: var(--meteorite-base);
+  background-image:
+    radial-gradient(
+      ellipse 78rem 54rem at 18% 0%,
+      rgb(58 58 58 / 20%),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 64rem 52rem at 96% 100%,
+      rgb(33 33 33 / 42%),
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      var(--meteorite-mid) 0%,
+      var(--meteorite-deep) 44%,
+      var(--meteorite-base) 100%
+    );
+}
+
+/* Static material layer: it stays put while CodeMirror/preview content scrolls. */
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--meteorite-deep);
+  background-image:
+    radial-gradient(
+      ellipse 88% 66% at 18% 8%,
+      rgb(66 66 66 / 30%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 72% 54% at 88% 92%,
+      rgb(41 41 41 / 52%),
+      transparent 74%
+    ),
+    linear-gradient(
+      138deg,
+      var(--meteorite-mid) 0%,
+      var(--meteorite-deep) 43%,
+      var(--meteorite-base) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 13%),
+    inset 0 0 0 1px rgb(16 16 16 / 35%);
+}
+
+/* Crossed metallic laths evoke etched Widmanstätten crystal bands.
+   Two directions, uneven spacing and a soft mask keep it from reading as a grid. */
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .preview-shell::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      32deg,
+      transparent 0 17px,
+      rgb(74 74 74 / 18%) 17.4px 18.1px,
+      rgb(25 25 25 / 16%) 19px 21px,
+      transparent 22px 43px,
+      rgb(58 58 58 / 10%) 44px 45px,
+      transparent 46px 71px
+    ),
+    repeating-linear-gradient(
+      94deg,
+      transparent 0 29px,
+      rgb(66 66 66 / 14%) 29.5px 30.3px,
+      transparent 31px 58px,
+      rgb(74 74 74 / 8%) 59px 60px,
+      transparent 61px 91px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 4%,
+      rgb(74 74 74 / 10%) 26%,
+      transparent 43%,
+      rgb(16 16 16 / 20%) 59%,
+      transparent 78%
+    );
+  opacity: 0.72;
+  mix-blend-mode: screen;
+  content: '';
+}
+
+/* Fine brushed grain gives the facets a cut-metal finish without a bitmap. */
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(74 74 74 / 3.5%) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(16 16 16 / 8%) 0 1px,
+      transparent 1px 5px
+    );
+  opacity: 0.48;
+  mix-blend-mode: screen;
+  content: '';
+}
+
+/* Let the static metallic material show through the scrolling writing surfaces. */
+html[data-theme='dark'] .editor-host .cm-editor,
+html[data-theme='dark'] .editor-host .cm-scroller,
+html[data-theme='dark'] .editor-host .cm-content,
+html[data-theme='dark'] .editor-host .cm-gutters,
+html[data-theme='dark'] .preview-shell .preview {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+html[data-theme='dark'] .editor-host .cm-editor {
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .editor-host .cm-gutters {
+  color: var(--text-muted);
+  border-right-color: rgb(74 74 74 / 27%);
+}
+
+html[data-theme='dark'] .editor-host .cm-activeLine,
+html[data-theme='dark'] .editor-host .cm-activeLineGutter {
+  background: rgb(58 58 58 / 24%);
+}
+
+html[data-theme='dark'] .editor-host .cm-cursor {
+  border-left-color: #e5e5e5;
+}
+
+html[data-theme='dark'] .preview-shell .preview {
+  color: var(--text-primary);
+}
+
+/* The chrome reads as dark brushed steel, not as another textured writing page. */
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] .sidebar,
+html[data-theme='dark'] .tabbar,
+html[data-theme='dark'] .statusbar,
+html[data-theme='dark'] .file-error {
+  background:
+    linear-gradient(
+      112deg,
+      rgb(74 74 74 / 11%),
+      transparent 42%,
+      rgb(16 16 16 / 12%)
+    ),
+    linear-gradient(180deg, #212121, #191919);
+  border-color: rgb(74 74 74 / 28%);
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 20%),
+    0 4px 14px rgb(0 0 0 / 22%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'] .tabbar .tab.active {
+  background:
+    linear-gradient(135deg, rgb(74 74 74 / 18%), transparent 72%), #292929;
+  box-shadow:
+    inset 0 1px 0 rgb(74 74 74 / 34%),
+    inset 0 -1px 0 rgb(16 16 16 / 25%);
+}
+
+/* Floating tools use the lighter end of the meteorite range. */
+html[data-theme='dark'] .command-palette,
+html[data-theme='dark'] .quick-open,
+html[data-theme='dark'] .help-dialog,
+html[data-theme='dark'] .close-dialog {
+  background:
+    linear-gradient(145deg, rgb(74 74 74 / 12%), transparent 58%),
+    rgb(41 41 41 / 97%);
+  border-color: rgb(74 74 74 / 42%);
+  box-shadow:
+    0 22px 60px rgb(0 0 0 / 58%),
+    inset 0 1px 0 rgb(74 74 74 / 28%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* The coffee stain and washi ornament belong only to the light paper theme. */
+html[data-theme='dark'] .decoration {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  html[data-theme='dark'] .editor-host,
+  html[data-theme='dark'] .preview-shell {
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  html[data-theme='dark'] .editor-host::before,
+  html[data-theme='dark'] .editor-host::after,
+  html[data-theme='dark'] .preview-shell::before,
+  html[data-theme='dark'] .preview-shell::after {
+    display: none;
+  }
+
+  html[data-theme='dark'] .editor-host .cm-editor,
+  html[data-theme='dark'] .editor-host .cm-gutters,
+  html[data-theme='dark'] .preview-shell .preview {
+    color: CanvasText;
+    background: Canvas !important;
+  }
+}
+
+/* Single vector meteorite texture shared by editor and preview. */
+html[data-theme='dark'] .split-view {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    url('/textures/meteorite-widmanstatten.svg'),
+    linear-gradient(to bottom right, #0a0a0a, #141414, #1f1f1f, #212121);
+  background-size: contain;
+  background-position: center center;
+  background-repeat: repeat;
+}
+
+html[data-theme='dark'] .split-view .split-pane {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+html[data-theme='dark'] .split-view .divider {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::before,
+html[data-theme='dark'] .preview-shell::after {
+  display: none;
+}
+
+/* CodeMirror search panel — integrated with both writing materials. */
+.cm-panels {
+  color: var(--text-primary);
+  background: var(--surface-floating);
+}
+
+.cm-panels-top {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cm-panels-bottom {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cm-panel.cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--text-secondary);
+  background:
+    linear-gradient(145deg, var(--glass-sheen), transparent 58%),
+    var(--surface-floating);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  font-size: 0.75rem;
+}
+
+.cm-panel.cm-search br {
+  display: none;
+}
+
+.cm-panel.cm-search input.cm-textfield {
+  min-width: 9rem;
+  max-width: min(20rem, 32vw);
+  padding: 0.32rem 0.48rem;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  outline: none;
+  font: inherit;
+}
+
+.cm-panel.cm-search input.cm-textfield:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.cm-panel.cm-search button {
+  padding: 0.3rem 0.52rem;
+  color: var(--text-secondary);
+  background: var(--state-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-panel.cm-search button:hover {
+  color: var(--text-primary);
+  background: var(--state-active);
+  border-color: var(--border-strong);
+}
+
+.cm-panel.cm-search button:focus-visible,
+.cm-panel.cm-search label:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cm-panel.cm-search label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.cm-panel.cm-search input[type='checkbox'] {
+  accent-color: var(--text-secondary);
+}
+
+.cm-panel.cm-search button[name='close'] {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  margin-left: auto;
+  padding-inline: 0.5rem;
+  font-size: 1rem;
+}
+
+html[data-theme='light'] .editor-host .cm-searchMatch {
+  background: rgb(160 112 54 / 20%);
+  outline: 1px solid rgb(145 96 45 / 18%);
+}
+
+html[data-theme='light'] .editor-host .cm-searchMatch-selected {
+  background: rgb(160 112 54 / 38%);
+  outline: 1px solid rgb(128 80 35 / 42%);
+}
+
+html[data-theme='dark'] .editor-host .cm-searchMatch {
+  background: rgb(180 180 180 / 19%);
+  outline: 1px solid rgb(180 180 180 / 20%);
+}
+
+html[data-theme='dark'] .editor-host .cm-searchMatch-selected {
+  background: rgb(210 210 210 / 32%);
+  outline: 1px solid rgb(220 220 220 / 36%);
+}
+
+@media (max-width: 720px) {
+  .cm-panel.cm-search input.cm-textfield {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 45%;
+  }
+}
+
+/* HANJI — light theme refinement: editorial paper, quiet chrome, clear hierarchy. */
+html[data-theme='light'] {
+  --canvas: #e6e2da;
+  --surface-workspace: var(--hanji-brand-paper);
+  --surface-preview: #f7f5f0;
+  --surface-chrome: #eae6de;
+  --surface-chrome-fallback: #eae6de;
+  --surface-floating: #f8f6f1;
+  --surface-floating-fallback: #f8f6f1;
+  --surface-tab-active: var(--hanji-brand-paper);
+  --surface-inset: rgb(32 35 38 / 5%);
+
+  --border-subtle: rgb(32 35 38 / 10%);
+  --border-strong: rgb(32 35 38 / 18%);
+  --text-primary: var(--hanji-brand-graphite);
+  --text-secondary: #50575a;
+  --text-muted: #686e6d;
+  --state-hover: rgb(32 35 38 / 5%);
+  --state-active: rgb(32 35 38 / 8%);
+  --selection: rgb(8 126 139 / 15%);
+  --active-line: rgb(32 35 38 / 3%);
+  --focus-ring: rgb(182 92 60 / 62%);
+
+  --glass-highlight: transparent;
+  --glass-edge: var(--border-subtle);
+  --shadow-chrome: 0 1px 2px rgb(32 35 38 / 4%);
+  --shadow-floating: 0 12px 32px rgb(32 35 38 / 12%);
+  --shadow-palette: 0 18px 48px rgb(32 35 38 / 16%);
+
+  --paper-sheet: var(--hanji-brand-paper);
+  --paper-preview: #f7f5f0;
+  --hanji-color-action: var(--hanji-terracotta-foreground);
+  --hanji-color-information: var(--hanji-teal-foreground);
+  --hanji-color-success: var(--hanji-sage-foreground);
+}
+
+html[data-theme='light'] body {
+  background: var(--canvas);
+  background-image: none;
+  background-attachment: initial;
+}
+
+html[data-theme='light'] body::before,
+html[data-theme='light'] body::after {
+  display: none;
+}
+
+html[data-theme='light'] .editor-host,
+html[data-theme='light'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-workspace);
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .preview-shell {
+  background: var(--surface-preview);
+}
+
+html[data-theme='light'] .editor-host::before,
+html[data-theme='light'] .editor-host::after,
+html[data-theme='light'] .preview-shell::before,
+html[data-theme='light'] .preview-shell::after,
+html[data-theme='light'] .decoration {
+  display: none;
+}
+
+html[data-theme='light'] .editor-host .cm-editor,
+html[data-theme='light'] .editor-host .cm-scroller,
+html[data-theme='light'] .editor-host .cm-content,
+html[data-theme='light'] .editor-host .cm-gutters,
+html[data-theme='light'] .preview-shell .preview {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .editor-host .cm-gutters {
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+html[data-theme='light'] .editor-host .cm-activeLine,
+html[data-theme='light'] .editor-host .cm-activeLineGutter {
+  background: rgb(8 126 139 / 5%);
+}
+
+html[data-theme='light'] .editor-host .cm-cursor {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .preview-shell .preview {
+  line-height: 1.76;
+  letter-spacing: 0;
+}
+
+html[data-theme='light'] .preview-shell .preview h1,
+html[data-theme='light'] .preview-shell .preview h2,
+html[data-theme='light'] .preview-shell .preview h3,
+html[data-theme='light'] .preview-shell .preview h4,
+html[data-theme='light'] .preview-shell .preview h5,
+html[data-theme='light'] .preview-shell .preview h6 {
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+html[data-theme='light'] .preview-shell .preview h1 {
+  border-bottom-color: var(--border-strong);
+}
+
+html[data-theme='light'] .preview-shell .preview a {
+  color: var(--hanji-teal-foreground);
+  text-decoration-color: rgb(8 126 139 / 38%);
+}
+
+html[data-theme='light'] .preview-shell .preview blockquote {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .preview-shell .preview pre {
+  background: rgb(32 35 38 / 4%);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .preview-shell .preview :not(pre) > code {
+  background: rgb(32 35 38 / 5%);
+}
+
+html[data-theme='light'] .preview-shell .preview th {
+  color: var(--text-primary);
+  background: rgb(8 126 139 / 6%);
+}
+
+html[data-theme='light'] .preview-shell .preview hr {
+  border-top-color: var(--border-strong);
+}
+
+html[data-theme='light'] .topbar,
+html[data-theme='light'] .sidebar,
+html[data-theme='light'] .tabbar,
+html[data-theme='light'] .statusbar,
+html[data-theme='light'] .file-error {
+  background: var(--surface-chrome);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-chrome);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='light']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
+  display: none;
+}
+
+html[data-theme='light'] .tabbar .tab {
+  border-right-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .tabbar .tab.active {
+  background: var(--surface-tab-active);
+  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .tabbar .tab.active .tab-label {
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .tabbar .close:hover,
+html[data-theme='light'] .tabbar .new-tab:hover {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .sidebar-tabs {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .sidebar-tabs button.active {
+  color: var(--text-primary);
+  background: var(--surface-tab-active);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .outline-entry.active {
+  color: var(--text-primary);
+  background: var(--hanji-terracotta-subtle);
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .outline-entry:hover,
+html[data-theme='light'] .outline-entry:focus-visible {
+  background: var(--state-hover);
+}
+
+html[data-theme='light'] .split-view {
+  background: transparent;
+  background-image: none;
+}
+
+html[data-theme='light'] .split-view .divider {
+  background: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .split-view .divider:hover,
+html[data-theme='light'] .split-view .divider:focus-visible {
+  background: var(--hanji-terracotta-subtle);
+  box-shadow: inset 1px 0 0 var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .command-palette,
+html[data-theme='light'] .quick-open,
+html[data-theme='light'] .help-dialog,
+html[data-theme='light'] .close-dialog {
+  color: var(--text-primary);
+  background: var(--surface-floating);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-palette);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='light'] .command-palette .search-row,
+html[data-theme='light'] .preferences-dialog-header,
+html[data-theme='light'] .preferences-dialog-footer {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .command-palette .results button.selected {
+  background: var(--hanji-teal-subtle);
+}
+
+html[data-theme='light'] .theme-picker .theme-trigger {
+  color: var(--text-secondary);
+  background: var(--surface-floating);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='light'] .theme-picker .theme-trigger:hover,
+html[data-theme='light'] .theme-picker .theme-trigger[aria-expanded='true'] {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-strong);
+}
+
+html[data-theme='light'] .theme-picker .theme-option:hover,
+html[data-theme='light'] .theme-picker .theme-option:focus-visible,
+html[data-theme='light'] .theme-picker .theme-option[aria-checked='true'] {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .preferences-tabs {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .preferences-tabs button.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .preferences-dialog-footer {
+  background: var(--surface-floating);
+}
+
+html[data-theme='light'] .settings-field select,
+html[data-theme='light'] .dictionary-add input,
+html[data-theme='light'] .dictionary-search,
+html[data-theme='light'] .editor-size-number {
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .settings-field select:focus-visible,
+html[data-theme='light'] .dictionary-add input:focus-visible,
+html[data-theme='light'] .dictionary-search:focus-visible,
+html[data-theme='light'] .editor-size-number:focus-visible {
+  border-color: var(--hanji-teal-foreground);
+}
+
+html[data-theme='light'] .dictionary-word-list li {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .dictionary-word-list button {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'] .editor-size-controls input[type='range'] {
+  accent-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='light'][data-syntax-colors='true'] {
+  --syntax-heading: var(--hanji-terracotta-foreground);
+  --syntax-link: var(--hanji-teal-foreground);
+  --syntax-code: var(--hanji-sage-foreground);
+  --syntax-list: #826b4c;
+  --syntax-keyword: #885b76;
+  --syntax-string: #58734f;
+  --syntax-number: #93673e;
+  --syntax-function: #356f78;
+  --syntax-type: #55766c;
+  --syntax-property: #806b4c;
+  --syntax-punctuation: var(--text-secondary);
+}
+
+/* Keep the file actions visible in the light editorial chrome. */
+html[data-theme='light'] .topbar .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  opacity: 1;
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html[data-theme='light']
+  .topbar
+  .file-actions
+  .icon-button:hover:not(:disabled),
+html[data-theme='light'] .topbar .file-actions .icon-button:focus-visible {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='light'] .topbar .file-actions .icon-button:disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* The preferences exit is the clear final action in the light theme. */
+html[data-theme='light'] .preferences-dialog .preferences-done {
+  color: #fff;
+  background: var(--hanji-brand-terracotta);
+  border-color: var(--hanji-brand-terracotta);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgb(32 35 38 / 12%);
+}
+
+html[data-theme='light'] .preferences-dialog .preferences-done:hover {
+  background: #a94f32;
+  border-color: #a94f32;
+}
+
+html[data-theme='light'] .preferences-dialog .preferences-done:focus-visible {
+  outline: 2px solid var(--hanji-terracotta-foreground);
+  outline-offset: 3px;
+}
+
+/* HANJI — dark theme refinement: matte graphite, quiet layers, readable ink. */
+html[data-theme='dark'] {
+  --canvas: #17191b;
+  --surface-workspace: #202326;
+  --surface-preview: #25282b;
+  --surface-chrome: #1d2022;
+  --surface-chrome-fallback: #1d2022;
+  --surface-floating: #292d30;
+  --surface-floating-fallback: #292d30;
+  --surface-tab-active: #25282b;
+  --surface-inset: rgb(243 240 233 / 5%);
+
+  --border-subtle: rgb(243 240 233 / 9%);
+  --border-strong: rgb(243 240 233 / 16%);
+  --text-primary: #e8e6e0;
+  --text-secondary: #b5b5af;
+  --text-muted: #92948f;
+  --state-hover: rgb(243 240 233 / 5%);
+  --state-active: rgb(243 240 233 / 9%);
+  --selection: rgb(8 126 139 / 25%);
+  --active-line: rgb(8 126 139 / 8%);
+  --focus-ring: rgb(193 118 90 / 72%);
+  --error: #e6a39a;
+
+  --hanji-terracotta-foreground: #d18a6e;
+  --hanji-terracotta-subtle: rgb(182 92 60 / 20%);
+  --hanji-teal-foreground: #55b4bd;
+  --hanji-teal-subtle: rgb(8 126 139 / 20%);
+  --hanji-sage-foreground: #8cbd87;
+  --hanji-sage-subtle: rgb(107 163 104 / 18%);
+  --hanji-stone-line: rgb(154 155 150 / 24%);
+  --hanji-stone-detail: rgb(154 155 150 / 38%);
+
+  --glass-highlight: transparent;
+  --glass-edge: var(--border-subtle);
+  --glass-top-light: transparent;
+  --glass-bottom-shade: transparent;
+  --shadow-chrome: 0 1px 2px rgb(0 0 0 / 18%);
+  --shadow-floating: 0 14px 36px rgb(0 0 0 / 34%);
+  --shadow-palette: 0 20px 52px rgb(0 0 0 / 42%);
+
+  --hanji-color-action: var(--hanji-terracotta-foreground);
+  --hanji-color-information: var(--hanji-teal-foreground);
+  --hanji-color-success: var(--hanji-sage-foreground);
+}
+
+html[data-theme='dark'] body {
+  background: var(--canvas);
+  background-image: none;
+  background-attachment: initial;
+}
+
+html[data-theme='dark'] body::before,
+html[data-theme='dark'] body::after,
+html[data-theme='dark'] .decoration {
+  display: none;
+}
+
+html[data-theme='dark'] .split-view {
+  position: relative;
+  isolation: isolate;
+  background: var(--canvas);
+  background-image: none;
+}
+
+html[data-theme='dark'] .split-view .split-pane {
+  background: transparent;
+}
+
+html[data-theme='dark'] .split-view .divider {
+  background: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .split-view .divider:hover,
+html[data-theme='dark'] .split-view .divider:focus-visible {
+  background: var(--hanji-teal-subtle);
+  box-shadow: inset 1px 0 0 var(--hanji-teal-foreground);
+}
+
+html[data-theme='dark'] .editor-host,
+html[data-theme='dark'] .preview-shell {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-workspace);
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .preview-shell {
+  background: var(--surface-preview);
+}
+
+html[data-theme='dark'] .editor-host::before,
+html[data-theme='dark'] .editor-host::after,
+html[data-theme='dark'] .preview-shell::before,
+html[data-theme='dark'] .preview-shell::after {
+  display: none;
+}
+
+html[data-theme='dark'] .editor-host .cm-editor,
+html[data-theme='dark'] .editor-host .cm-scroller,
+html[data-theme='dark'] .editor-host .cm-content,
+html[data-theme='dark'] .editor-host .cm-gutters,
+html[data-theme='dark'] .preview-shell .preview {
+  background: transparent !important;
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .editor-host .cm-gutters {
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+html[data-theme='dark'] .editor-host .cm-activeLine,
+html[data-theme='dark'] .editor-host .cm-activeLineGutter {
+  background: var(--active-line);
+}
+
+html[data-theme='dark'] .editor-host .cm-cursor {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preview-shell .preview {
+  line-height: 1.76;
+  letter-spacing: 0;
+}
+
+html[data-theme='dark'] .preview-shell .preview h1,
+html[data-theme='dark'] .preview-shell .preview h2,
+html[data-theme='dark'] .preview-shell .preview h3,
+html[data-theme='dark'] .preview-shell .preview h4,
+html[data-theme='dark'] .preview-shell .preview h5,
+html[data-theme='dark'] .preview-shell .preview h6 {
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+html[data-theme='dark'] .preview-shell .preview h1 {
+  border-bottom-color: var(--border-strong);
+}
+
+html[data-theme='dark'] .preview-shell .preview a {
+  color: var(--hanji-teal-foreground);
+  text-decoration-color: rgb(85 180 189 / 42%);
+}
+
+html[data-theme='dark'] .preview-shell .preview blockquote {
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preview-shell .preview pre {
+  color: var(--text-primary);
+  background: rgb(0 0 0 / 18%);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .preview-shell .preview :not(pre) > code {
+  background: rgb(243 240 233 / 7%);
+}
+
+html[data-theme='dark'] .preview-shell .preview th {
+  color: var(--text-primary);
+  background: var(--hanji-teal-subtle);
+}
+
+html[data-theme='dark'] .preview-shell .preview hr {
+  border-top-color: var(--border-strong);
+}
+
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] .sidebar,
+html[data-theme='dark'] .tabbar,
+html[data-theme='dark'] .statusbar,
+html[data-theme='dark'] .file-error {
+  background: var(--surface-chrome);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-chrome);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark']
+  :where(.topbar, .sidebar, .tabbar, .statusbar, .file-error)::before {
+  display: none;
+}
+
+html[data-theme='dark'] .tabbar .tab {
+  border-right-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .tabbar .tab.active {
+  color: var(--text-primary);
+  background: var(--surface-tab-active);
+  box-shadow: inset 0 -2px 0 var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .tabbar .tab.active .tab-label {
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] .tabbar .close:hover,
+html[data-theme='dark'] .tabbar .new-tab:hover {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .sidebar-tabs {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .sidebar-tabs button.active {
+  color: var(--text-primary);
+  background: var(--surface-tab-active);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .outline-entry.active {
+  color: var(--text-primary);
+  background: var(--hanji-terracotta-subtle);
+  border-left-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .outline-entry:hover,
+html[data-theme='dark'] .outline-entry:focus-visible {
+  background: var(--state-hover);
+}
+
+html[data-theme='dark'] .command-palette,
+html[data-theme='dark'] .quick-open,
+html[data-theme='dark'] .help-dialog,
+html[data-theme='dark'] .close-dialog,
+html[data-theme='dark'] .preferences-dialog {
+  color: var(--text-primary);
+  background: var(--surface-floating);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-palette);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark']
+  :where(.command-palette, .quick-open, .help-dialog, .close-dialog)::before {
+  display: none;
+}
+
+html[data-theme='dark'] .command-palette .search-row,
+html[data-theme='dark'] .preferences-dialog-header,
+html[data-theme='dark'] .preferences-dialog-footer {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .command-palette .results button.selected {
+  background: var(--hanji-teal-subtle);
+}
+
+html[data-theme='dark'] .theme-picker .theme-trigger,
+html[data-theme='dark'] .transition-picker .transition-trigger,
+html[data-theme='dark'] .settings-field select,
+html[data-theme='dark'] .dictionary-add input,
+html[data-theme='dark'] .dictionary-search,
+html[data-theme='dark'] .editor-size-number {
+  color: var(--text-primary);
+  background-color: var(--surface-inset);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .theme-picker .theme-menu {
+  background: var(--surface-floating);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-floating);
+}
+
+html[data-theme='dark'] .theme-picker .theme-trigger:hover,
+html[data-theme='dark'] .theme-picker .theme-trigger[aria-expanded='true'],
+html[data-theme='dark'] .theme-picker .theme-option:hover,
+html[data-theme='dark'] .theme-picker .theme-option:focus-visible,
+html[data-theme='dark'] .theme-picker .theme-option[aria-checked='true'] {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .preferences-tabs {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .preferences-tabs button.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .preferences-dialog-footer {
+  background: var(--surface-floating);
+}
+
+html[data-theme='dark'] .settings-field select:focus-visible,
+html[data-theme='dark'] .dictionary-add input:focus-visible,
+html[data-theme='dark'] .dictionary-search:focus-visible,
+html[data-theme='dark'] .editor-size-number:focus-visible {
+  border-color: var(--hanji-teal-foreground);
+}
+
+html[data-theme='dark'] .dictionary-word-list li {
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .dictionary-word-list button {
+  color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .editor-size-controls input[type='range'] {
+  accent-color: var(--hanji-terracotta-foreground);
+}
+
+html[data-theme='dark'] .topbar .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  opacity: 1;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button:hover:not(:disabled),
+html[data-theme='dark'] .topbar .file-actions .icon-button:focus-visible {
+  color: var(--text-primary);
+  background: var(--state-hover);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .topbar .file-actions .icon-button:disabled {
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html[data-theme='dark'] .preferences-dialog .preferences-done {
+  color: #fff;
+  background: var(--hanji-brand-terracotta);
+  border-color: var(--hanji-brand-terracotta);
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+}
+
+html[data-theme='dark'] .preferences-dialog .preferences-done:hover {
+  background: #a94f32;
+  border-color: #a94f32;
+}
+
+html[data-theme='dark'][data-syntax-colors='true'] {
+  --syntax-heading: #d18a6e;
+  --syntax-link: #55b4bd;
+  --syntax-code: #8cbd87;
+  --syntax-list: #d6b77d;
+  --syntax-keyword: #d3a5c9;
+  --syntax-string: #b2d195;
+  --syntax-number: #e4b984;
+  --syntax-function: #93c7d0;
+  --syntax-type: #a0cec3;
+  --syntax-property: #d8c596;
+  --syntax-punctuation: var(--text-secondary);
+}
+
+/* Document tabs get a quiet hover surface without borrowing the active underline. */
+.tabbar .tab:not(.active):hover {
+  color: var(--text-primary);
+  background: var(--state-hover);
+}
+
+.tabbar .tab-label:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.tabbar .tab:not(.active):hover .tab-label {
+  color: var(--text-primary);
+}
+
+.tabbar .tab {
+  transition: background-color 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabbar .tab,
+  .tabbar .tab-label {
+    transition: none;
+  }
+}
+
+/* Keep native select affordances in Windows high-contrast modes. */
+@media (forced-colors: active) {
+  .settings-field select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+/* HANJI — optional theme transitions. Reduced motion always wins. */
+html[data-theme-transition-active='true'][data-theme-transition='soft'] body,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .topbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='soft'] .tabbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .statusbar,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preview-shell,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='soft']
+  .preferences-dialog-footer {
+  transition:
+    background-color 420ms ease,
+    color 420ms ease,
+    border-color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered'] body,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .editor-host,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preview-shell {
+  transition:
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .topbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .sidebar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .tabbar,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .statusbar {
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog-header,
+html[data-theme-transition-active='true'][data-theme-transition='layered']
+  .preferences-dialog-footer {
+  transition:
+    background-color 360ms ease 170ms,
+    color 360ms ease 170ms,
+    border-color 360ms ease 170ms;
+}
+
+@keyframes hanji-theme-circular-reveal {
+  from {
+    clip-path: circle(
+      0 at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
+  to {
+    clip-path: circle(
+      160vmax at var(--theme-reveal-x, 50vw) var(--theme-reveal-y, 50vh)
+    );
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+html[data-theme-view-transition='circular']::view-transition-new(root),
+html[data-theme-view-transition='circular-top-right']::view-transition-new(
+    root
+  ) {
+  animation: hanji-theme-circular-reveal
+    var(--theme-transition-duration, 1500ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-view-transition='crossfade']::view-transition-old(root) {
+  animation: hanji-theme-crossfade-out var(--theme-transition-duration, 520ms)
+    ease-in both;
+}
+
+html[data-theme-view-transition='crossfade']::view-transition-new(root) {
+  animation: hanji-theme-crossfade-in var(--theme-transition-duration, 520ms)
+    ease-out both;
+}
+
+@keyframes hanji-theme-crossfade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hanji-theme-crossfade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.theme-motion-note {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transition-active] *,
+  html[data-theme-transition-active] *::before,
+  html[data-theme-transition-active] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  html[data-theme-view-transition]::view-transition-old(root),
+  html[data-theme-view-transition]::view-transition-new(root) {
+    animation: none !important;
+  }
+}

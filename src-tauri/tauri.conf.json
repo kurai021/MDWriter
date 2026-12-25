@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "HANJI",
+  "version": "26.12.0",
+  "identifier": "io.github.kurai021.mdwriter",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "HANJI",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 768,
+        "center": true,
+        "resizable": true,
+        "maximized": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420 ws://localhost:1420; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": {
+      "resources/spellcheck/es.aff": "spellcheck/es.aff",
+      "resources/spellcheck/es.dic": "spellcheck/es.dic",
+      "resources/spellcheck/en_GB-large.aff": "spellcheck/en_GB-large.aff",
+      "resources/spellcheck/en_GB-large.dic": "spellcheck/en_GB-large.dic",
+      "resources/spellcheck/README.md": "spellcheck/README.md",
+      "resources/spellcheck/RLA-ES-MPL-1.1.txt": "spellcheck/RLA-ES-MPL-1.1.txt"
+    },
+    "targets": ["appimage", "deb"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Source-first Markdown editor",
+    "longDescription": "A local, keyboard-first Markdown editor with a clean writing experience.",
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "mimeType": "text/markdown",
+        "name": "Markdown document",
+        "role": "Editor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+
+> mdwriter@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/kurai021/Projects/MDWriter
+
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:123:4 Elements with the 'menu' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:291:2 Unused CSS selector "html[data-theme='light'] .theme-trigger"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:300:2 Unused CSS selector "html[data-theme='light'] .theme-trigger:hover"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:301:2 Unused CSS selector "html[data-theme='light'] .theme-trigger[aria-expanded='true']"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:307:2 Unused CSS selector "html[data-theme='light'] .theme-menu"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:317:2 Unused CSS selector "html[data-theme='light'] .theme-option:hover"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:318:2 Unused CSS selector "html[data-theme='light'] .theme-option:focus-visible"
+https://svelte.dev/e/css_unused_selector
+10:30:53 p.m. [vite-plugin-svelte] src/lib/components/ThemeSelector.svelte:319:2 Unused CSS selector "html[data-theme='light'] .theme-option[aria-checked='true']"
+https://svelte.dev/e/css_unused_selector
+
+ Test Files  30 passed (30)
+      Tests  143 passed (143)
+   Start at  22:30:51
+   Duration  3.55s (environment 53%, transform 19%, tests 14%, import 13%, setup 1%)
+
+Environment  jsdom was created 30 times · 13.73s total, 53% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

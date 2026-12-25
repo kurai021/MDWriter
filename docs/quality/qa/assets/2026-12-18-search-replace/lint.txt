@@ -1,0 +1,11 @@
+
+> mdwriter@0.1.0 lint
+> eslint . && prettier --check "src/**/*.{ts,svelte,css}" "*.{ts,js,json}"
+
+Checking formatting...
+[warn] src/app.css
+[warn] src/App.svelte
+[warn] src/lib/components/ThemeSelector.svelte
+[warn] src/lib/editor/search.test.ts
+[warn] src/lib/export/HtmlExportService.ts
+[warn] Code style issues found in 5 files. Run Prettier with --write to fix.
