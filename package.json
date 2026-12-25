@@ -8,6 +8,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.16.6"
+    "astro": "^5.16.6",
+    "@tailwindcss/vite": "^4.1.18",
+    "lucide-astro": "^0.468.0",
+    "tailwindcss": "^4.1.18"
   }
 }
