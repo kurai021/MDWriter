@@ -5,12 +5,15 @@ import {
   screen,
   waitFor,
 } from '@testing-library/svelte';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EditorView } from '@codemirror/view';
 import App from './App.svelte';
 import { MemoryPlatform } from './lib/platform';
 
-afterEach(() => cleanup());
+afterEach(() => {
+  vi.restoreAllMocks();
+  cleanup();
+});
 
 describe('HANJI application shell', () => {
   it('starts with one editable Markdown document', () => {
@@ -25,6 +28,12 @@ describe('HANJI application shell', () => {
   });
 
   it('shows transient Shift and persistent Caps Lock indicators', async () => {
+    vi.spyOn(EditorView.prototype, 'coordsAtPos').mockReturnValue({
+      left: 100,
+      right: 100,
+      top: 20,
+      bottom: 40,
+    });
     render(App);
 
     await fireEvent.keyDown(window, { key: 'A', shiftKey: true });
