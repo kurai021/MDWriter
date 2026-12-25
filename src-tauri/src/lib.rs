@@ -95,6 +95,11 @@ fn markdown_paths(args: impl IntoIterator<Item = String>, cwd: &Path) -> Vec<Str
 }
 
 #[tauri::command]
+fn exit_app(app: tauri::AppHandle) {
+    app.exit(0);
+}
+
+#[tauri::command]
 fn take_initial_files(files: tauri::State<'_, InitialFiles>) -> Vec<String> {
     std::mem::take(&mut *files.0.lock().expect("initial file queue poisoned"))
 }
@@ -315,8 +320,9 @@ pub fn run() {
             allow_document_asset,
             allow_opened_document,
             take_initial_files,
-            spellcheck_words
+            spellcheck_words,
+            exit_app
         ])
         .run(tauri::generate_context!())
-        .expect("error while running MDWriter");
+        .expect("error while running HANJI");
 }

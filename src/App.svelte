@@ -1173,7 +1173,9 @@
     window.addEventListener('beforeunload', flushRecovery);
     window.addEventListener('beforeunload', flushPreferences);
     void platform.window
-      .onCloseRequested(() => recovery.flush())
+      .onCloseRequested(async () => {
+        await Promise.all([recovery.flush(), preferencesService.flush()]);
+      })
       .then((unlisten) => {
         if (cancelled) unlisten();
         else detachClose = unlisten;

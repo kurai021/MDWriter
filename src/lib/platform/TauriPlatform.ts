@@ -37,6 +37,7 @@ import {
 
 class TauriWindowController implements WindowController {
   private readonly currentWindow = getCurrentWindow();
+  private closeRequested = false;
 
   minimize(): Promise<void> {
     return this.currentWindow.minimize();
@@ -57,10 +58,18 @@ class TauriWindowController implements WindowController {
   onCloseRequested(handler: () => void | Promise<void>): Promise<() => void> {
     return this.currentWindow.onCloseRequested(async (event) => {
       event.preventDefault();
+      if (this.closeRequested) return;
+
+      this.closeRequested = true;
       try {
         await handler();
       } finally {
-        await this.currentWindow.destroy();
+        try {
+          await invoke('exit_app');
+        } catch (error) {
+          this.closeRequested = false;
+          throw error;
+        }
       }
     });
   }
