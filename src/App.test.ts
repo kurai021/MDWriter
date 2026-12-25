@@ -12,11 +12,11 @@ import { MemoryPlatform } from './lib/platform';
 
 afterEach(() => cleanup());
 
-describe('MDWriter application shell', () => {
+describe('HANJI application shell', () => {
   it('starts with one editable Markdown document', () => {
     render(App);
 
-    expect(screen.getByText('MDWriter')).toBeTruthy();
+    expect(document.querySelector('.topbar .brand-logo')).not.toBeNull();
     expect(screen.getByRole('tab', { name: /Untitled-1/ })).toBeTruthy();
     expect(
       screen.getByRole('textbox', { name: 'Markdown editor' }),
@@ -260,13 +260,17 @@ describe('MDWriter application shell', () => {
     );
 
     await fireEvent.keyDown(window, { key: 'z', ctrlKey: true, altKey: true });
-    await waitFor(() => expect(screen.queryByText('MDWriter')).toBeNull());
+    await waitFor(() =>
+      expect(document.querySelector('.topbar .brand-logo')).toBeNull(),
+    );
     expect(
       screen.getByRole('textbox', { name: 'Markdown editor' }),
     ).toBeTruthy();
 
     await fireEvent.keyDown(window, { key: 'Escape' });
-    await waitFor(() => expect(screen.getByText('MDWriter')).toBeTruthy());
+    await waitFor(() =>
+      expect(document.querySelector('.topbar .brand-logo')).not.toBeNull(),
+    );
   });
 
   it('restores the previous session on startup', async () => {
