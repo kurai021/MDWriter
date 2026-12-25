@@ -1,4 +1,5 @@
 ---
+import "../styles/global.css";
 const { title = "HANJI — Made for people who ♥ to write.", description = "A local, keyboard-first Markdown editor. Writing should feel natural, and your words should remain yours." } = Astro.props;
 ---
 <!doctype html>
@@ -9,6 +10,7 @@ const { title = "HANJI — Made for people who ♥ to write.", description = "A 
     <meta name="theme-color" content="#f3f0e9" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;450;500;550;600;650;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
@@ -43,6 +45,17 @@ const { title = "HANJI — Made for people who ♥ to write.", description = "A 
           document.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
         });
       });
+      const header = document.querySelector<HTMLElement>(".site-header");
+      let previousCompact = false;
+      const updateHeader = () => {
+        const compact = window.scrollY > 90;
+        if (compact !== previousCompact) {
+          header?.classList.toggle("is-compact", compact);
+          previousCompact = compact;
+        }
+      };
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      updateHeader();
     </script>
   </body>
 </html>
