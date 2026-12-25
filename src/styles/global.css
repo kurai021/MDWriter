@@ -53,14 +53,14 @@ button {
 }
 .site-header {
   height: 82px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
   transition: height .25s,padding .25s;
 }
 .site-header.is-compact {
   height: 64px;
-  padding: 0 var(--gutter);
-  display: flex;
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
