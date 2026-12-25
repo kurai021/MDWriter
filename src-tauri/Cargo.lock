@@ -1337,6 +1337,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "hanji"
+version = "26.12.0"
+dependencies = [
+ "spellbook",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-persisted-scope",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-store",
+ "trash",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1946,23 +1963,6 @@ dependencies = [
  "log",
  "tendril",
  "web_atoms",
-]
-
-[[package]]
-name = "hanji"
-version = "26.12.0"
-dependencies = [
- "spellbook",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-persisted-scope",
- "tauri-plugin-single-instance",
- "tauri-plugin-store",
- "trash",
 ]
 
 [[package]]
