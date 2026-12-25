@@ -36,12 +36,22 @@
         class="about-close"
         aria-label="Close About"
         onclick={onclose}
-      >×</button>
+      >
+        ×
+      </button>
     </header>
 
     <div class="about-content">
-      <img class="about-logo about-logo-light" src="/brand/imagotipo.svg" alt="HANJI" />
-      <img class="about-logo about-logo-dark" src="/brand/imagotipo_negativo_paper.svg" alt="HANJI" />
+      <img
+        class="about-logo about-logo-light"
+        src="/brand/imagotipo.svg"
+        alt="HANJI"
+      />
+      <img
+        class="about-logo about-logo-dark"
+        src="/brand/imagotipo_negativo_paper.svg"
+        alt="HANJI"
+      />
       <p class="about-tagline">A Markdown editor for the joy of writing.</p>
       <p class="about-description">
         A thoughtful, keyboard-first writing space that keeps Markdown simple
@@ -52,7 +62,11 @@
 
     <footer class="about-footer">
       <span>Made for people who ❤️ to write.</span>
-      <a href="https://github.com/kurai021/MDWriter" target="_blank" rel="noreferrer">
+      <a
+        href="https://github.com/kurai021/MDWriter"
+        target="_blank"
+        rel="noreferrer"
+      >
         Source code
       </a>
       <span>Apache-2.0</span>
@@ -128,9 +142,15 @@
     object-fit: contain;
   }
 
-  .about-logo-dark { display: none; }
-  :global(html[data-theme='dark']) .about-logo-light { display: none; }
-  :global(html[data-theme='dark']) .about-logo-dark { display: block; }
+  .about-logo-dark {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .about-logo-light {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .about-logo-dark {
+    display: block;
+  }
 
   .about-tagline {
     margin: 0.45rem 0 0;
@@ -172,7 +192,9 @@
     text-decoration: none;
   }
 
-  .about-footer a:hover { text-decoration: underline; }
+  .about-footer a:hover {
+    text-decoration: underline;
+  }
 
   .about-close:focus-visible,
   .about-footer a:focus-visible {

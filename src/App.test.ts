@@ -45,9 +45,7 @@ describe('HANJI application shell', () => {
 
     await fireEvent.keyUp(window, { key: 'A', shiftKey: false });
     await waitFor(() => {
-      expect(
-        document.querySelector('.keyboard-case-indicator'),
-      ).toBeNull();
+      expect(document.querySelector('.keyboard-case-indicator')).toBeNull();
     });
 
     const capsLockEvent = new KeyboardEvent('keydown', {

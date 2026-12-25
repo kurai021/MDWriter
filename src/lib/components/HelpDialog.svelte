@@ -39,53 +39,78 @@
     <a
       href="#help-blocks"
       class:active={activeHelpSection === 'help-blocks'}
-      aria-current={activeHelpSection === 'help-blocks' ? 'location' : undefined}
+      aria-current={activeHelpSection === 'help-blocks'
+        ? 'location'
+        : undefined}
       onclick={() => (activeHelpSection = 'help-blocks')}
-    >Structure</a>
+    >
+      Structure
+    </a>
     <a
       href="#help-inline"
       class:active={activeHelpSection === 'help-inline'}
-      aria-current={activeHelpSection === 'help-inline' ? 'location' : undefined}
+      aria-current={activeHelpSection === 'help-inline'
+        ? 'location'
+        : undefined}
       onclick={() => (activeHelpSection = 'help-inline')}
-    >Formatting</a>
+    >
+      Formatting
+    </a>
     <a
       href="#help-lists"
       class:active={activeHelpSection === 'help-lists'}
       aria-current={activeHelpSection === 'help-lists' ? 'location' : undefined}
       onclick={() => (activeHelpSection = 'help-lists')}
-    >Lists</a>
+    >
+      Lists
+    </a>
     <a
       href="#help-tables"
       class:active={activeHelpSection === 'help-tables'}
-      aria-current={activeHelpSection === 'help-tables' ? 'location' : undefined}
+      aria-current={activeHelpSection === 'help-tables'
+        ? 'location'
+        : undefined}
       onclick={() => (activeHelpSection = 'help-tables')}
-    >Tables</a>
+    >
+      Tables
+    </a>
     <a
       href="#help-links"
       class:active={activeHelpSection === 'help-links'}
       aria-current={activeHelpSection === 'help-links' ? 'location' : undefined}
       onclick={() => (activeHelpSection = 'help-links')}
-    >Links and images</a>
+    >
+      Links and images
+    </a>
     <a
       href="#help-code"
       class:active={activeHelpSection === 'help-code'}
       aria-current={activeHelpSection === 'help-code' ? 'location' : undefined}
       onclick={() => (activeHelpSection = 'help-code')}
-    >Code</a>
+    >
+      Code
+    </a>
     <a
       href="#help-extended"
       class:active={activeHelpSection === 'help-extended'}
-      aria-current={activeHelpSection === 'help-extended' ? 'location' : undefined}
+      aria-current={activeHelpSection === 'help-extended'
+        ? 'location'
+        : undefined}
       onclick={() => (activeHelpSection = 'help-extended')}
-    >Extensions</a>
+    >
+      Extensions
+    </a>
   </nav>
 
   <div class="help-content">
     <section id="help-blocks">
       <h3>Document structure</h3>
-      <p>Use headings to organize a document. ATX headings use one to six
-        number signs; Setext headings use an underline.</p>
-      <pre><code># Heading 1
+      <p>
+        Use headings to organize a document. ATX headings use one to six number
+        signs; Setext headings use an underline.
+      </p>
+      <pre><code
+          ># Heading 1
 ## Heading 2
 ### Heading 3
 
@@ -95,20 +120,27 @@ Heading 1
 =========
 
 Heading 2
----------</code></pre>
-      <p>Separate paragraphs with a blank line. End a line with two spaces or
-        a backslash to force a line break. Three or more hyphens, asterisks, or
-        underscores create a thematic break.</p>
-      <pre><code>First line··
+---------</code
+        ></pre>
+      <p>
+        Separate paragraphs with a blank line. End a line with two spaces or a
+        backslash to force a line break. Three or more hyphens, asterisks, or
+        underscores create a thematic break.
+      </p>
+      <pre><code
+          >First line··
 Second line
 
 ---
 
-Another section</code></pre>
+Another section</code
+        ></pre>
       <p>Blockquotes can contain paragraphs and other Markdown blocks.</p>
-      <pre><code>&gt; A quoted paragraph.
+      <pre><code
+          >&gt; A quoted paragraph.
 &gt;
-&gt; &gt; A nested quotation.</code></pre>
+&gt; &gt; A nested quotation.</code
+        ></pre>
     </section>
 
     <section id="help-inline">
@@ -120,74 +152,104 @@ Another section</code></pre>
           <tr><th>Bold and italic</th><td><code>***both***</code></td></tr>
           <tr><th>Strikethrough</th><td><code>~~deleted~~</code></td></tr>
           <tr><th>Inline code</th><td><code>`code`</code></td></tr>
-          <tr><th>Escape syntax</th><td><code>\*literal asterisks\*</code></td></tr>
+          <tr>
+            <th>Escape syntax</th><td><code>\*literal asterisks\*</code></td>
+          </tr>
         </tbody>
       </table>
-      <p>Inline code displays Markdown characters literally. Backslash escapes
+      <p>
+        Inline code displays Markdown characters literally. Backslash escapes
         let you display punctuation that would otherwise be interpreted as
-        formatting.</p>
+        formatting.
+      </p>
     </section>
 
     <section id="help-lists">
       <h3>Lists and task lists</h3>
-      <p>Unordered lists accept hyphens, asterisks, or plus signs. Ordered
-        lists use numbers followed by a period. Indent nested items beneath
-        their parent.</p>
-      <pre><code>- First item
+      <p>
+        Unordered lists accept hyphens, asterisks, or plus signs. Ordered lists
+        use numbers followed by a period. Indent nested items beneath their
+        parent.
+      </p>
+      <pre><code
+          >- First item
 - Second item
   - Nested item
   - Another nested item
 
 1. First step
-2. Second step</code></pre>
-      <p>GFM task-list markers are rendered as visual checkboxes in the
-        preview. They are not interactive controls.</p>
-      <pre><code>- [x] Completed
-- [ ] Still to do</code></pre>
+2. Second step</code
+        ></pre>
+      <p>
+        GFM task-list markers are rendered as visual checkboxes in the preview.
+        They are not interactive controls.
+      </p>
+      <pre><code
+          >- [x] Completed
+- [ ] Still to do</code
+        ></pre>
     </section>
 
     <section id="help-tables">
       <h3>Tables</h3>
-      <p>Separate columns with pipes and add a delimiter row. Colons set
-        alignment: left, center, or right.</p>
-      <pre><code>| Left | Center | Right |
+      <p>
+        Separate columns with pipes and add a delimiter row. Colons set
+        alignment: left, center, or right.
+      </p>
+      <pre><code
+          >| Left | Center | Right |
 | :--- | :----: | ----: |
 | Text | Text   |  123  |
-| More | More   |   45  |</code></pre>
+| More | More   |   45  |</code
+        ></pre>
     </section>
 
     <section id="help-links">
       <h3>Links and images</h3>
-      <pre><code>[Link text](https://example.com)
+      <pre><code
+          >[Link text](https://example.com)
 [Link with title](https://example.com "A title")
 
-![Description](images/photo.png)</code></pre>
+![Description](images/photo.png)</code
+        ></pre>
       <p>Reference-style links are also supported:</p>
-      <pre><code>[Read the guide][guide]
+      <pre><code
+          >[Read the guide][guide]
 
-[guide]: https://example.com/guide</code></pre>
-      <p>HTTP(S) URLs and email addresses can be written directly and are
-        recognized as links. Images can use remote URLs or paths relative to
-        the Markdown document.</p>
+[guide]: https://example.com/guide</code
+        ></pre>
+      <p>
+        HTTP(S) URLs and email addresses can be written directly and are
+        recognized as links. Images can use remote URLs or paths relative to the
+        Markdown document.
+      </p>
     </section>
 
     <section id="help-code">
       <h3>Code blocks</h3>
-      <p>Use backticks for inline code and fenced blocks for multiline code.
-        Add a language after the opening fence to request syntax highlighting.</p>
-      <pre><code>```ts
+      <p>
+        Use backticks for inline code and fenced blocks for multiline code. Add
+        a language after the opening fence to request syntax highlighting.
+      </p>
+      <pre><code
+          >```ts
 function greet(name: string) &#123;
   return `Hello, $&#123;name}`;
 &#125;
-```</code></pre>
-      <p>Indented code blocks are supported too. Unknown or omitted languages
-        use automatic highlighting when possible.</p>
+```</code
+        ></pre>
+      <p>
+        Indented code blocks are supported too. Unknown or omitted languages use
+        automatic highlighting when possible.
+      </p>
     </section>
 
     <section id="help-extended">
       <h3>Additional extensions</h3>
-      <p>These features go beyond the GFM specification but are available in
-        HANJI's preview.</p>
+      <p>
+        These features go beyond the GFM specification but are available in
+        HANJI's preview.
+      </p>
       <table>
         <tbody>
           <tr>
@@ -200,13 +262,17 @@ function greet(name: string) &#123;
           </tr>
           <tr>
             <th>Display math</th>
-            <td><code>$$...$$</code> or <code>\[...\]</code> on separate lines.</td>
+            <td>
+              <code>$$...$$</code> or <code>\[...\]</code> on separate lines.
+            </td>
           </tr>
         </tbody>
       </table>
-      <p>Math is rendered with KaTeX. Mermaid diagrams and automatic tables of
+      <p>
+        Math is rendered with KaTeX. Mermaid diagrams and automatic tables of
         contents are not part of this reference because their support is not
-        currently considered complete.</p>
+        currently considered complete.
+      </p>
     </section>
   </div>
 </dialog>

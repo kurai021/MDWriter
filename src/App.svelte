@@ -236,7 +236,8 @@
   function getCommandContext(): CommandContext {
     if (quickOpenOpen) return 'quickOpen';
     if (paletteOpen) return 'palette';
-    if (helpOpen || aboutOpen || preferencesOpen || closeRequest) return 'dialog';
+    if (helpOpen || aboutOpen || preferencesOpen || closeRequest)
+      return 'dialog';
 
     const activeElement = document.activeElement;
     if (
@@ -1113,13 +1114,17 @@
       if (aboutOpen) {
         event.preventDefault();
         aboutOpen = false;
-        document.querySelector<HTMLButtonElement>('.topbar-about-trigger')?.focus();
+        document
+          .querySelector<HTMLButtonElement>('.topbar-about-trigger')
+          ?.focus();
         return;
       }
       if (!preferencesOpen) return;
       event.preventDefault();
       closePreferences();
-      document.querySelector<HTMLButtonElement>('.topbar-settings-trigger')?.focus();
+      document
+        .querySelector<HTMLButtonElement>('.topbar-settings-trigger')
+        ?.focus();
     };
     window.addEventListener('pointerdown', closeSpellingContext);
     window.addEventListener('keydown', closeSpellingContext);
@@ -1220,8 +1225,16 @@
 <div class="app-frame">
   {#if !zenMode}
     <header class="topbar">
-      <img class="brand-logo brand-logo-light" src="/brand/imagotipo.svg" alt="HANJI" />
-      <img class="brand-logo brand-logo-dark" src="/brand/imagotipo_negativo_paper.svg" alt="HANJI" />
+      <img
+        class="brand-logo brand-logo-light"
+        src="/brand/imagotipo.svg"
+        alt="HANJI"
+      />
+      <img
+        class="brand-logo brand-logo-dark"
+        src="/brand/imagotipo_negativo_paper.svg"
+        alt="HANJI"
+      />
       <div class="file-actions" aria-label="File actions">
         <button
           type="button"
@@ -1982,9 +1995,15 @@
     object-position: left center;
   }
 
-  .brand-logo-dark { display: none; }
-  :global(html[data-theme='dark']) .brand-logo-light { display: none; }
-  :global(html[data-theme='dark']) .brand-logo-dark { display: block; }
+  .brand-logo-dark {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .brand-logo-light {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .brand-logo-dark {
+    display: block;
+  }
 
   .file-actions,
   .topbar-tools {
