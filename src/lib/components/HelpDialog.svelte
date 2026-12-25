@@ -176,9 +176,9 @@ Another section</code></pre>
       <p>Use backticks for inline code and fenced blocks for multiline code.
         Add a language after the opening fence to request syntax highlighting.</p>
       <pre><code>```ts
-function greet(name: string) {'{'}
-  return `Hello, ${'{'}name}`;
-{'}'}
+function greet(name: string) &#123;
+  return `Hello, $&#123;name}`;
+&#125;
 ```</code></pre>
       <p>Indented code blocks are supported too. Unknown or omitted languages
         use automatic highlighting when possible.</p>
