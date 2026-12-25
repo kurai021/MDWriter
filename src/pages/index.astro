@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="HANJI home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>HANJI</span>
+    </a>
+    <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+    <nav class="nav-links" data-nav aria-label="Main navigation">
+      <a href="#experience">The experience</a>
+      <a href="#details">The details</a>
+      <a href="#philosophy">Our thinking</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle light and dark theme"><span class="sun">☼</span><span class="moon">☾</span></button>
+      <a class="nav-download" href="https://github.com/kurai021/HANJI/releases/latest">Download <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A Markdown editor for the writing-minded</p>
+        <h1>Made for people<br />who <span class="heart">♥</span> to write.</h1>
+        <p class="hero-lede">A quiet, considered space for your words. Write in Markdown, see your work take shape, and keep everything close.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/kurai021/HANJI/releases/latest">Download HANJI <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#experience">Take a closer look <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">Free · Open source · Local files</p>
+      </div>
+      <figure class="hero-visual">
+        <div class="visual-index"><span>01 / THE WRITING SPACE</span><span>LIGHT · DARK</span></div>
+        <img src="./images/editor-light.svg" alt="Placeholder for a real HANJI screenshot showing Markdown source and live preview side by side" />
+        <figcaption><span>Words on one side.</span> <span>A clear view on the other.</span></figcaption>
+        <span class="visual-stamp" aria-hidden="true">H.</span>
+      </figure>
+    </section>
+
+    <section class="intro-band">
+      <p>Writing should feel natural.</p>
+      <span>Not like managing software.</span>
+    </section>
+
+    <section class="story-section section-wrap" id="experience">
+      <div class="section-heading">
+        <p class="eyebrow">01 — THE EXPERIENCE</p>
+        <h2>Your words, in<br /><em>their natural form.</em></h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-copy">
+          <p class="large-copy">Markdown stays yours. HANJI gives you a clear place to write and a live view of how it reads.</p>
+          <p>No mode-switching between a document and its source. No hidden structure to fight. Just your text, and the shape it takes.</p>
+          <a class="text-link" href="https://github.com/kurai021/HANJI">Explore the project <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="image-frame image-frame-wide">
+          <img src="./images/editor-dark.svg" alt="Placeholder for a real HANJI dark-theme editor screenshot" loading="lazy" />
+          <figcaption><span>THE WRITING SPACE</span><span>Source-first, with live preview</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details-section" id="details">
+      <div class="section-wrap details-inner">
+        <div class="details-heading">
+          <p class="eyebrow">02 — THOUGHTFUL DETAILS</p>
+          <h2>Room to make<br /><em>it your own.</em></h2>
+          <p>Settle into a writing space that feels right. Adjust the atmosphere, choose your reading and editing type, and keep the tools you need close at hand.</p>
+        </div>
+        <figure class="image-frame preferences-frame">
+          <img src="./images/preferences.svg" alt="Placeholder for a real HANJI preferences screenshot" loading="lazy" />
+          <figcaption><span>YOUR SPACE, YOUR WAY</span><span>Appearance · Typography · Editor</span></figcaption>
+        </figure>
+        <div class="detail-notes">
+          <article><span class="detail-number">01</span><h3>A space that fits.</h3><p>Light or dark. Focused or full-featured. Make the writing space yours.</p></article>
+          <article><span class="detail-number">02</span><h3>Tools, within reach.</h3><p>Keyboard-first commands and a clear outline help you stay with the work.</p></article>
+          <article><span class="detail-number">03</span><h3>Words that stay readable.</h3><p>Thoughtful typography gives your source and your finished prose room to breathe.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="philosophy-section section-wrap" id="philosophy">
+      <p class="eyebrow">03 — A SIMPLE BELIEF</p>
+      <div class="philosophy-content">
+        <h2>Your words<br />remain <em>yours.</em></h2>
+        <div class="philosophy-aside">
+          <p class="large-copy">Your documents are local files. Your writing belongs to you.</p>
+          <p>HANJI is built around a simple idea: the tools should support your writing, not get between you and it.</p>
+          <span class="signature">Made for people who ♥ to write.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta section-wrap">
+      <div class="closing-rule"></div>
+      <p class="eyebrow">A LITTLE MORE ROOM FOR WRITING</p>
+      <h2>Make room<br /><em>for writing.</em></h2>
+      <a class="button button-primary" href="https://github.com/kurai021/HANJI/releases/latest">Get HANJI <span aria-hidden="true">↗</span></a>
+      <p class="closing-footnote">Open source. Made with care.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>HANJI</span></a>
+    <p>Made for people who ♥ to write.</p>
+    <div><a href="https://github.com/kurai021/HANJI">GitHub</a><a href="https://github.com/kurai021/HANJI/blob/master/LICENSE">License</a><span>© 2026 HANJI</span></div>
+  </footer>
+</BaseLayout>
+
+<style>
+@import "../styles/global.css";
+</style>

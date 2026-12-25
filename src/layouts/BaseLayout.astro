@@ -1,0 +1,48 @@
+---
+const { title = "HANJI — Made for people who ♥ to write.", description = "A local, keyboard-first Markdown editor. Writing should feel natural, and your words should remain yours." } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e9" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;450;500;550;600;650;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("hanji-theme");
+        const theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const root = document.documentElement;
+      toggle?.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        localStorage.setItem("hanji-theme", next);
+      });
+      const menu = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      menu?.addEventListener("click", () => {
+        const nav = document.querySelector<HTMLElement>("[data-nav]");
+        const open = menu.getAttribute("aria-expanded") === "true";
+        menu.setAttribute("aria-expanded", String(!open));
+        nav?.classList.toggle("is-open", !open);
+      });
+      document.querySelectorAll<HTMLAnchorElement>("[data-nav] a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.querySelector("[data-nav]")?.classList.remove("is-open");
+          document.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -19,23 +19,25 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-22.04
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build Astro site
+        run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      # La web será estática. Ajustaremos la ruta
-      # si finalmente usamos un generador con directorio de build.
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
