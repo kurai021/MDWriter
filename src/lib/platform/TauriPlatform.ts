@@ -61,15 +61,13 @@ class TauriWindowController implements WindowController {
       if (this.closeRequested) return;
 
       this.closeRequested = true;
+
       try {
         await handler();
-      } finally {
-        try {
-          await invoke('exit_app');
-        } catch (error) {
-          this.closeRequested = false;
-          throw error;
-        }
+        await invoke('exit_app');
+      } catch (error) {
+        this.closeRequested = false;
+        console.error('Failed to close HANJI cleanly:', error);
       }
     });
   }
