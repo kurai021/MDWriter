@@ -50,9 +50,11 @@ describe('HANJI application shell', () => {
     });
     document.body.dispatchEvent(capsLockEvent);
 
-    await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toContain('CAPS'),
-    );
+    await waitFor(() => {
+      expect(
+        document.querySelector('.keyboard-case-indicator')?.textContent,
+      ).toContain('CAPS');
+    });
   });
 
   it('formats toolbar shortcut hints for the detected platform', () => {
@@ -343,6 +345,8 @@ describe('HANJI application shell', () => {
       const stored = await platform.readJson<{ theme?: string }>('preferences');
       expect(stored?.theme).toBe('light');
     });
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Preferences' }));
     expect(screen.getByRole('button', { name: 'Theme: Light' })).toBeTruthy();
   });
 
