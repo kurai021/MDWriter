@@ -28,14 +28,18 @@ describe('HANJI application shell', () => {
     render(App);
 
     await fireEvent.keyDown(window, { key: 'A', shiftKey: true });
-    await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toContain('SHIFT'),
-    );
+    await waitFor(() => {
+      expect(
+        document.querySelector('.keyboard-case-indicator')?.textContent,
+      ).toContain('SHIFT');
+    });
 
     await fireEvent.keyUp(window, { key: 'A', shiftKey: false });
-    await waitFor(() =>
-      expect(screen.getByRole('status').textContent).not.toContain('SHIFT'),
-    );
+    await waitFor(() => {
+      expect(
+        document.querySelector('.keyboard-case-indicator'),
+      ).toBeNull();
+    });
 
     const capsLockEvent = new KeyboardEvent('keydown', {
       key: 'a',
@@ -323,6 +327,8 @@ describe('HANJI application shell', () => {
       expect(document.documentElement.dataset.theme).toBe('dark'),
     );
     expect(document.documentElement.style.colorScheme).toBe('dark');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Done' }));
 
     await fireEvent.keyDown(window, {
       key: 'L',
