@@ -77,8 +77,8 @@ button {
   letter-spacing: .12em;
 }
 .brand-mark {
-  width: 27px;
-  height: 27px;
+  width: 140px;
+  height: auto;
   object-fit: contain;
   flex: none;
   transition: filter .25s;
@@ -97,8 +97,8 @@ button {
   opacity: .82;
 }
 .site-header.is-compact .brand-mark {
-  width: 22px;
-  height: 22px;
+  width: 100px;
+  height: auto;
 }
 .nav-links {
   display: flex;
