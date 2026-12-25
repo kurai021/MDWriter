@@ -1,38 +1,51 @@
-# MDWriter
+![hanji_isotipo](public/brand/isotipo_nombre.svg)
 
-A local, keyboard-first, source-first Markdown editor.
+# HANJI
 
-MDWriter is being rewritten from its legacy NW.js/AngularJS/jQuery codebase
-to Tauri 2, Svelte 5, CodeMirror 6, and TypeScript. The first Linux MVP
-candidate is implemented; see [rewrite status](docs/status.md) for the exact
-scope and release caveats.
+**Made for people who ♥ to write.**
 
-## Highlights
+HANJI is a local, keyboard-first Markdown editor built around a simple idea: writing should feel natural, and your words should remain yours.
 
-- Markdown source is always visible while writing.
-- The Markdown file is the source of truth.
-- Split preview with GFM, tables, tasks, emoji, math, Mermaid, and code
-  highlighting.
-- Tabs, local file tree, CRUD, recents, and Quick Open.
-- Zen, Focus, and Typewriter writing modes.
-- Curated, offline editor and reading typefaces with persistent independent selectors.
-- Command palette, conventional keymaps, and configurable keymap overrides.
-- In-document search and replace, including regular expressions and replace all.
-- Dirty-state protection, external change detection, and session recovery.
-- Self-contained HTML export and system Print/Save as PDF.
-- Linux x86_64 and ARM64 packages.
+It keeps Markdown source at the heart of the experience, with a live preview alongside it. No hidden document structure, no heavyweight workspace, and no unnecessary distractions. Just a focused environment for writing, editing, and shaping ideas.
 
-## Development
+## Features
 
-Prerequisites: Node.js 24, Rust stable, and the
-[Tauri Linux system dependencies](https://v2.tauri.app/start/prerequisites/).
+- **Source-first editing:** Markdown remains visible and is always the source of truth.
+- **Live preview:** A side-by-side reading experience with GitHub Flavored Markdown, tables, task lists, emoji, math, Mermaid diagrams, and syntax highlighting.
+- **File management:** Tabs, local file tree, file creation and management, recent files, and Quick Open.
+- **Writing modes:** Zen, Focus, and Typewriter modes to adapt the workspace to your writing flow.
+- **Typography:** Curated offline typefaces with independent, persistent selectors for the editor and reading preview.
+- **Keyboard-first workflow:** Command palette, conventional keybindings, and configurable shortcuts.
+- **Editing tools:** In-document search and replace, regular expressions, and replace all.
+- **Document safety:** Unsaved-change protection, external file change detection, and session recovery.
+- **Export and printing:** Self-contained HTML export and system Print / Save as PDF.
+- **Spellbook:** Optional spellchecking for a more confident writing experience.
+
+## Platforms
+
+HANJI currently targets Linux, with packages for:
+
+- x86_64
+- ARM64 / aarch64
+
+The application is built with Tauri 2, Svelte 5, CodeMirror 6, and TypeScript.
+
+## Getting started
+
+### Requirements
+
+- Node.js 24
+- Rust stable
+- [Tauri Linux system dependencies](https://v2.tauri.app/start/prerequisites/)
+
+### Development
 
 ```sh
 npm ci
 npm run tauri dev
 ```
 
-## Quality checks
+### Quality checks
 
 ```sh
 npm run typecheck
@@ -42,15 +55,17 @@ cargo test --manifest-path src-tauri/Cargo.toml
 cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 ```
 
+### Building
+
 Build Linux AppImage and `.deb` packages for the host architecture:
 
 ```sh
 npm run tauri build
 ```
 
-## Project documentation
+## Documentation
 
-- [Rewrite status](docs/status.md)
+- [Project status](docs/status.md)
 - [Implementation roadmap](docs/roadmap.md)
 - [Architecture decisions](docs/decisions/)
 - [Acceptance criteria](docs/quality/acceptance-criteria.md)
@@ -58,8 +73,7 @@ npm run tauri build
 - [Writing-mode contract](docs/quality/writing-modes.md)
 - [PDF and print evaluation](docs/quality/pdf-evaluation.md)
 
-The legacy application is preserved in Git under the
-`legacy-nwjs-18.09.1` tag.
+The original MDWriter application is preserved in Git under the `legacy-nwjs-18.09.1` tag.
 
 ## License
 
