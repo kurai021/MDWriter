@@ -12,7 +12,7 @@
   onMount(() => {
     void getVersion()
       .then((value) => (version = value.replace(/\.0$/, '')))
-      .catch(() => (version = '26.12'));
+      .catch(() => (version = '26.12.1'));
   });
 </script>
 

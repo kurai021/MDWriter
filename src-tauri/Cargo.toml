@@ -1,6 +1,6 @@
 [package]
 name = "hanji"
-version = "26.12.0"
+version = "26.12.1"
 description = "A local, keyboard-first, source-first Markdown editor"
 authors = ["Richard Armuelles"]
 edition = "2024"
