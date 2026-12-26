@@ -34,7 +34,9 @@ import { asset } from "../utils/path";
         <div class="visual-index"><span>01 / THE WRITING SPACE</span><span>LIGHT · DARK</span></div>
         <img src={asset("/images/editor-light.svg")} alt="HANJI screenshot showing Markdown source and live preview side by side" />
         <figcaption><span>Words on one side.</span> <span>A clear view on the other.</span></figcaption>
-        <span class="visual-stamp" aria-hidden="true">H.</span>
+        <span class="visual-stamp clay" aria-hidden="true">
+          <img class="mascot" src={asset("/brand/hanji_happy.png")} alt="HANJI mascot" />
+        </span>
       </figure>
     </section>
 
@@ -57,6 +59,9 @@ import { asset } from "../utils/path";
         <figure class="image-frame image-frame-wide">
           <img src={asset("/images/editor-dark.svg")} alt="HANJI dark-theme editor screenshot" loading="lazy" />
           <figcaption><span>THE WRITING SPACE</span><span>Source-first, with live preview</span></figcaption>
+          <span class="visual-stamp teal" aria-hidden="true">
+            <img class="mascot" src={asset("/brand/hanji_talking.png")} alt="HANJI mascot" />
+          </span>
         </figure>
       </div>
     </section>
@@ -71,6 +76,9 @@ import { asset } from "../utils/path";
         <figure class="image-frame preferences-frame">
           <img src={asset("/images/preferences.svg")} alt="HANJI preferences screenshot" loading="lazy" />
           <figcaption><span>YOUR SPACE, YOUR WAY</span><span>Appearance · Typography · Editor</span></figcaption>
+          <span class="visual-stamp sage" aria-hidden="true">
+            <img class="mascot" src={asset("/brand/hanji_surprised.png")} alt="HANJI mascot" />
+          </span>
         </figure>
         <div class="detail-notes">
           <article><span class="detail-number">01</span><h3>A space that fits.</h3><p>Light or dark. Focused or full-featured. Make the writing space yours.</p></article>
@@ -85,6 +93,7 @@ import { asset } from "../utils/path";
       <div class="philosophy-content">
         <h2>Your words<br />remain <em>yours.</em></h2>
         <div class="philosophy-aside">
+          <img class="mascot" src={asset("/brand/hanji_ashamed.png")} alt="HANJI mascot" />
           <p class="large-copy">Your documents are local files. Your writing belongs to you.</p>
           <p>HANJI is built around a simple idea: the tools should support your writing, not get between you and it.</p>
           <span class="signature">Made for people who ♥ to write.</span>

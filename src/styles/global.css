@@ -12,6 +12,7 @@
   --line: #d7d2c8;
   --clay: #b65c3c;
   --teal: #087e8b;
+  --sage: #6BA368;
   --serif: "Source Serif 4",Georgia,serif;
   --sans: "IBM Plex Sans",sans-serif;
   --content: 1320px;
@@ -26,6 +27,7 @@
   --line: #414548;
   --clay: #d17a59;
   --teal: #63b5bb;
+  --sage: #517651;
 }
 * {
   box-sizing: border-box;
@@ -267,18 +269,43 @@ h1 .heart {
 }
 .visual-stamp {
   position: absolute;
-  right: -23px;
-  top: 50%;
-  width: 54px;
-  height: 54px;
+  right: -45px;
+  top: 40%;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--clay);
   color: #fff;
   font-family: var(--serif);
   font-size: 25px;
   transform: rotate(10deg);
+}
+.visual-stamp.clay {
+  background: var(--clay);
+}
+.visual-stamp.teal {
+  background: var(--teal);
+}
+.visual-stamp.sage {
+  background: var(--sage);
+}
+.visual-stamp .mascot {
+  border: none;
+  box-shadow: none;
+  width: 90px;
+}
+.mascot {
+  animation: mascot-float 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes mascot-float {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 .intro-band {
   padding: 44px var(--gutter);
@@ -333,6 +360,7 @@ h1 .heart {
   margin-top: 22px;
 }
 .image-frame {
+  position: relative;
   margin: 0;
   min-width: 0;
 }
@@ -413,6 +441,13 @@ h1 .heart {
 .philosophy-aside {
   padding-bottom: 10px;
   max-width: 370px;
+}
+.philosophy-aside .mascot {
+  width: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 15px;
+  margin-bottom: 15px;
 }
 .philosophy-aside .large-copy {
   font-size: 26px;
@@ -631,6 +666,7 @@ h1 .heart {
   *,*::before,*::after {
     scroll-behavior: auto!important;
     transition: none!important;
+    animation: none!important;
   }
 
 }
