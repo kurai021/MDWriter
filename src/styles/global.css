@@ -120,6 +120,9 @@ button {
   margin-left: 14px;
   color: var(--clay);
 }
+.nav-download svg {
+  display: inline;
+}
 .theme-toggle {
   border: 1px solid var(--line);
   background: transparent;
@@ -204,6 +207,9 @@ h1 .heart {
 .button:hover {
   transform: translateY(-2px);
 }
+.button svg {
+  display: inline;
+}
 .button-primary {
   background: var(--ink);
   color: var(--paper);
@@ -215,6 +221,9 @@ h1 .heart {
   font-size: 13px;
   border-bottom: 1px solid var(--clay);
   padding-bottom: 5px;
+}
+.text-link svg {
+  display: inline;
 }
 .text-link span {
   color: var(--clay);
@@ -450,8 +459,8 @@ h1 .heart {
   font-size: 14px;
 }
 .footer-brand .brand-mark {
-  width: 21px;
-  height: 21px;
+  width: 80px;
+  height: auto;
 }
 .site-footer>p,.site-footer>div {
   font-size: 11px;
